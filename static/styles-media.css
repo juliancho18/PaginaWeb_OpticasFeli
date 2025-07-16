@@ -1,0 +1,137 @@
+/* styles-media.css */
+
+/* ── Escritorio grande (ancho >= 1024px) ── */
+@media (min-width: 1024px) {
+  h1.glitch {
+    font-size: 5rem;
+  }
+  .intro-title {
+    font-size: 2.5rem;
+  }
+  .slogan {
+    font-size: 2rem;
+    max-width: 75%;
+  }
+  .subintro {
+    font-size: 1.3rem;
+    max-width: 75%;
+  }
+  .service-card h3 {
+    font-size: 1.8rem;
+  }
+  .cta-button {
+    font-size: 1.4rem;
+    padding: 1.2rem 2.8rem;
+  }
+}
+
+/* ── Tablets (ancho entre 768px y 1023px) ── */
+@media (min-width: 768px) and (max-width: 1023px) {
+  h1.glitch {
+    font-size: 4.5rem;
+  }
+  .intro-title {
+    font-size: 2.2rem;
+  }
+  .slogan {
+    font-size: 1.8rem;
+    max-width: 80%;
+  }
+  .subintro {
+    font-size: 1.2rem;
+    max-width: 80%;
+  }
+  .service-card h3 {
+    font-size: 1.6rem;
+  }
+  .cta-button {
+    font-size: 1.2rem;
+    padding: 1rem 2.5rem;
+  }
+}
+
+/* ── Móviles grandes (ancho entre 480px y 767px) ── */
+@media (min-width: 480px) and (max-width: 767px) {
+  h1.glitch {
+    font-size: 3.8rem;
+  }
+  .intro-title {
+    font-size: 2rem;
+  }
+  .slogan {
+    font-size: 1.6rem;
+    max-width: 90%;
+  }
+  .subintro {
+    font-size: 1.15rem;
+    max-width: 90%;
+  }
+  .service-card h3 {
+    font-size: 1.4rem;
+  }
+  .cta-button {
+    font-size: 1.1rem;
+    padding: 0.9rem 2.2rem;
+  }
+}
+
+/* ── Móviles pequeños (ancho < 480px) ── */
+@media (max-width: 479px) {
+  h1.glitch {
+    font-size: 3rem;
+  }
+  .intro-title {
+    font-size: 1.8rem;
+  }
+  .slogan {
+    font-size: 1.4rem;
+    max-width: 95%;
+  }
+  .subintro {
+    font-size: 1rem;
+    max-width: 95%;
+  }
+  .service-card h3 {
+    font-size: 1.2rem;
+  }
+  .cta-button {
+    font-size: 1rem;
+    padding: 0.8rem 2rem;
+  }
+}
+/* ── Móviles pequeños (ancho < 480px) ── */
+@media (max-width: 479px) {
+  .services-grid {
+    display: grid;
+    grid-template-columns: 1fr !important;
+  }
+}
+/* ==== Corrección definitiva para pantallas pequeñas ==== */
+@media (max-width: 768px){
+  /* 1. Elimina el centrado del BODY en móviles */
+  body{
+    display:block;          /* flujo estándar */
+    align-items: initial;   /* anula flex-align */
+    justify-content: initial;
+  }
+
+  /* 2. Contenedor: deja que crezca todo lo que necesite */
+  .container{
+    display:block;          /* ya no flex vertical */
+    min-height:auto;        /* quita el 100vh que recorta */
+    padding:1.5rem 1rem;    /* un pequeño margen superior */
+  }
+
+  /* 3. Ajustes tipográficos para que quepan en pantalla */
+  h1.glitch{
+    font-size:2.2rem;
+    margin-top:0;
+  }
+  h2.glitch{
+    font-size:1.3rem;
+  }
+  .subintro{
+    font-size:1rem;
+    line-height:1.4;
+  }
+}
