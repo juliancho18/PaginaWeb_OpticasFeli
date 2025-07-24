@@ -1,44 +1,43 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CLAN | Landing Page</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CLAN | Abogados y Asociados</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Open+Sans&display=swap" rel="stylesheet">
 </head>
 <body>
-  <!-- Hero / Logo + Texto -->
-  <div class="hero">
-    <img
-      src="{{ url_for('static', filename='Banner_CLAN.jpeg') }}"
-      alt="Logo CLAN"
-      class="logo-image"
-    />
-    <div class="hero-text">ABOGADOS Y ASOCIADOS</div>
-  </div>
+  <header class="hero">
+    <div class="overlay">
+      <div class="hero-content">
+      </div>
+    </div>
+    <img src="{{ url_for('static', filename='Banner_CLAN.jpeg') }}" alt="Banner" class="banner-image">
+  </header>
 
-  <!-- Contenido principal -->
-  <main>
+  <main class="main-content">
     <section class="card">
       <h2>Misión</h2>
       <p>
-        Nuestra misión es ofrecer contenido de alta calidad y construir una comunidad
-        comprometida con la innovación, la colaboración y la excelencia.
+        Brindar soluciones jurídicas integrales, éticas y eficaces, defendiendo los derechos e intereses de nuestros clientes con responsabilidad, profesionalismo y compromiso.
       </p>
     </section>
 
     <section class="card">
       <h2>Visión</h2>
       <p>
-        Ser líderes reconocidos en nuestra industria, inspirando a otras organizaciones
-        a alcanzar estándares superiores de profesionalismo y creatividad.
+        Ser una firma jurídica reconocida a nivel nacional por su excelencia, confianza y resultados, consolidando relaciones duraderas basadas en el respeto y la transparencia.
       </p>
     </section>
-
-    <!-- Botón Sobre Nosotros -->
-    <div class="button-container">
-      <button class="about-btn">Sobre Nosotros</button>
-    </div>
   </main>
+  <div class="button-container">
+    <a href="https://wa.me/573154961310?text=Hola%2C%20quiero%20agendar%20una%20cita%20jur%C3%ADdica" target="_blank" class="btn-agendar">
+      Agendar Cita
+    </a>
+  </div>
+  <footer class="footer">
+    <p>© 2025 CLAN Abogados. Todos los derechos reservados.</p>
+  </footer>
 </body>
 </html>
