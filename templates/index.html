@@ -15,6 +15,17 @@
     </div>
     <img src="{{ url_for('static', filename='Banner_CLAN.jpeg') }}" alt="Banner" class="banner-image">
   </header>
+  <!-- SLIDER -->
+  <section class="slider">
+    <button class="arrow prev">&lsaquo;</button>
+    <div class="slider-track">
+      <div class="slide">Contenido 1</div>
+      <div class="slide">Contenido 2</div>
+      <div class="slide">Contenido 3</div>
+      <!-- ...añade más .slide según necesites -->
+    </div>
+    <button class="arrow next">&rsaquo;</button>
+  </section>
 
   <main class="main-content">
     <section class="card">
@@ -39,5 +50,28 @@
   <footer class="footer">
     <p>© 2025 CLAN Abogados. Todos los derechos reservados.</p>
   </footer>
+
+  <script>
+  const track = document.querySelector('.slider-track');
+  const slides = Array.from(track.children);
+  const prevBtn = document.querySelector('.prev');
+  const nextBtn = document.querySelector('.next');
+  const slideWidth = slides[0].getBoundingClientRect().width + 20; // + margen
+
+  let index = 0;
+  function moveTo(idx) {
+    track.style.transform = `translateX(-${idx * slideWidth}px)`;
+  }
+
+  prevBtn.addEventListener('click', () => {
+    index = (index === 0) ? slides.length - 1 : index - 1;
+    moveTo(index);
+  });
+  nextBtn.addEventListener('click', () => {
+    index = (index === slides.length - 1) ? 0 : index + 1;
+    moveTo(index);
+  });
+</script>
+
 </body>
 </html>
