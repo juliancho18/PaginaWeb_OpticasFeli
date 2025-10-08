@@ -1,361 +1,563 @@
-/* =============================
-   Reset & base
-============================= */
-* { margin: 0; padding: 0; box-sizing: border-box; }
+/* ===== Tipografías ===== */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Orbitron:wght@400;600;700&display=swap');
 
 :root{
-  /* Cortina del fondo (0..1) */
-  --overlay-max: 0.78;
-  --overlay-color: 18,20,22; /* gris oscuro (R,G,B) */
+  --space-bg: rgba(0,0,0,0.35);
+  --gold: #f5d26c;
+  --violet: #a67cff;
+  --electric: #caa9ff;
+  --soft: rgba(255,255,255,0.92);
 }
 
-html, body { height: 100%; }
+/* ===== Reset mínimo ===== */
+*{ box-sizing: border-box; }
+html, body { height: 100%; margin:0; }
 body{
-  font-family: 'Open Sans', sans-serif;
-  background: transparent; /* deja ver el fondo ajedrez */
-  color: #333;
-  line-height: 1.6;
+  color:#fff;
+  background:#000 fixed center/cover no-repeat;
 }
+a{ color:#eadcff; }
+a:hover{ color:#fff; }
 
-/* =============================
-   Fondo fijo + cortina
-============================= */
-.bg{
-  position: fixed;
-  inset: 0;
-  z-index: 0;               /* detrás del sitio */
-  pointer-events: none;
-}
-.bg-image{
-  position: absolute; inset: 0;
-  background: url('/static/ajedrez.jpg') center / cover no-repeat fixed;
-  filter: saturate(0.9) brightness(0.98);
-}
+/* ===== Overlay del fondo + cortina de luz que “respira” ===== */
 .bg-overlay{
-  position: absolute; inset: 0;
-  background-color: rgba(var(--overlay-color), 0); /* JS ajusta alpha */
-  transition: background-color .12s linear;
+  position: fixed; inset: 0;
+  background:
+    radial-gradient(ellipse at 30% 10%, rgba(166,124,255,.10), transparent 60%),
+    radial-gradient(ellipse at 80% 80%, rgba(197,173,255,.10), transparent 55%),
+    rgba(0,0,0,.35);
+  z-index: 0; pointer-events: none;
+  animation: breathe 10s ease-in-out infinite;
+}
+@keyframes breathe{
+  0%{ filter: brightness(0.85); }
+  50%{ filter: brightness(1.05); }
+  100%{ filter: brightness(0.85); }
 }
 
-/* El sitio siempre delante del fondo */
-.site{ position: relative; z-index: 1; }
-
-/* =============================
-   Hero
-============================= */
-.hero {
-  position: relative;
-  width: 100%;
-  padding-top: 35%;             /* altura proporcional al ancho */
-  background-color: #1e1e1e;
-  overflow: hidden;
-}
-.banner-image{
-  position: absolute; top: 0; left: 0;
-  width: 100%; height: 100%;
-  object-fit: cover;
-  opacity: 0.35;
-  z-index: 1;
-}
-.overlay{
-  position: absolute; top: 50%; left: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 2;
-  text-align: center; color: #fff; padding: 1rem;
-}
-.hero-content{ text-align: center; color: #fff; }
-.hero-content h1{
-  font-family: 'Merriweather', serif;
-  font-size: 3rem; margin-bottom: .5rem;
-}
-.hero-content p{ font-size: 1.5rem; font-weight: 300; }
-
-/* =============================
-   Slider sobre el hero
-============================= */
-.hero .slider{
-  position: absolute;
-  bottom: 10%;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 90%;
-  max-width: 1000px;
-  z-index: 3;                 /* sobre banner y overlay del hero */
-  overflow: hidden;
-}
-.hero .slider-track{
-  display: flex;
-  transition: transform .4s ease;
-}
-.hero .slide{
-  flex: 0 0 auto;
-  width: 300px;
-  margin-right: 20px;
-  background: rgba(255,255,255,.9);
-  padding: 20px;
-  border-radius: 6px;
-  box-shadow: 0 3px 10px rgba(0,0,0,.1);
-  text-align: center;
-  cursor: pointer; user-select: none;
-}
-.hero .slide.active{
-  outline: 2px solid #d69512;
-  outline-offset: 2px;
-}
-.hero .arrow{
-  position: absolute; top: 50%;
-  transform: translateY(-50%);
-  background: rgba(0,0,0,.5);
-  color: #fff; border: none;
-  width: 40px; height: 40px;
-  border-radius: 50%;
-  cursor: pointer; font-size: 1.5rem;
-  z-index: 4;
-}
-.hero .prev{ left: 5px; }
-.hero .next{ right: 5px; }
-.hero .arrow:hover{ background: rgba(0,0,0,.7); }
-
-/* =============================
-   Panel dinámico (debajo del hero)
-============================= */
-.content-panel{
-  background: #fff;
-  border-left: 5px solid #444;
-  margin: 60px auto;
-  padding: 30px;
-  max-width: 900px;
-  box-shadow: 0 3px 10px rgba(0,0,0,.05);
-  border-radius: 6px;
-}
-.content-panel h2{
-  font-family: 'Merriweather', serif;
-  font-size: 2rem; color: #222; margin-bottom: 12px;
-}
-.content-panel p{ font-size: 1.1rem; color: #444; }
-
-/* Animaciones del panel */
-@keyframes slideFadeUp {
-  from { opacity: 0; transform: translateY(12px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-.animate-enter{
-  opacity: 0;
-  will-change: opacity, transform;
-  animation: slideFadeUp .55s cubic-bezier(.2,.7,.2,1) forwards;
-}
-#panel-body > *{ opacity: 0; }
-#panel-body > *.stagger-in{
-  animation: slideFadeUp .55s cubic-bezier(.2,.7,.2,1) forwards;
+/* ===== Header fijo + controles ===== */
+header.sticky{
+  position: sticky; top:0; z-index:10;
+  backdrop-filter: blur(8px);
+  background: rgba(0,0,0,0.40);
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+  padding: 12px 16px 10px;
 }
 
-/* =============================
-   Botón Agendar
-============================= */
-.button-container{ text-align: center; margin: 60px 0; }
-.btn-agendar{
-  display: inline-block;
-  background: #d69512; color: #000;
-  text-decoration: none;
-  padding: 14px 28px;
-  font-size: 1.1rem; font-weight: 700;
-  border-radius: 6px;
-  transition: background-color .3s ease;
+/* Controles del player */
+.header-controls{
+  display:flex; gap:8px; align-items:center; justify-content:center; margin-bottom:6px;
 }
-.btn-agendar:hover{ background: #3a3a3a; color: #fff; }
+.h-btn{
+  appearance:none; border:1px solid rgba(255,255,255,0.18);
+  background:rgba(255,255,255,0.08); color:#fff;
+  font-family:"Orbitron",sans-serif; font-weight:700;
+  padding:6px 10px; border-radius:10px; cursor:pointer;
+  transition:transform .15s ease, background .15s ease;
+}
+.h-btn:hover{ transform:translateY(-1px); background:rgba(255,255,255,0.16); }
+.h-btn.active{ box-shadow:0 0 0 2px rgba(255,255,255,0.18) inset; }
 
-/* =============================
-   Sección: Abogados
-============================= */
-.section-title{
-  text-align: center;
-  font-family: 'Merriweather', serif;
-  font-size: 1.9rem;
-  letter-spacing: .06em;
-  color: #222;
-  margin: 10px auto 24px;
+.now-playing{
+  font-size:.95rem; opacity:.92; text-align:center;
+  font-family:"Orbitron",sans-serif;
+  margin-bottom:6px;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
 }
-.team{
-  max-width: 1100px;
-  margin: 0 auto 80px;
-  padding: 0 20px;
+
+/* Título “místico” */
+.h-mystic, .title, .title-mystic{
+  margin:6px 0 4px; font-size: clamp(1.6rem, 2.2vw + 1.2rem, 2.4rem);
+  letter-spacing:.8px; text-align:center;
+  font-family:"Cinzel",serif; font-weight:800;
+  background: linear-gradient(90deg,#fff,var(--gold),var(--violet),#fff);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  text-shadow:0 0 18px rgba(166,124,255,0.25);
 }
-.team-grid{
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0,1fr));
-  gap: 24px;
+
+/* Marquee */
+.marquee{ white-space:nowrap; overflow:hidden; text-align:center; }
+.marquee span{ display:inline-block; padding-left:100%; }
+.marquee.playing span{ animation:scroll-left 15s linear infinite; }
+@keyframes scroll-left{ from{transform:translateX(0)} to{transform:translateX(-100%)} }
+
+/* ===== Layout principal ===== */
+.page-wrap{ max-width: 980px; margin:24px auto 72px; padding: 0 16px; position:relative; z-index:1; }
+section{ margin: 28px 0; }
+section p{
+  line-height: 1.95; opacity:.96;
+  font-size: clamp(1.02rem, .6vw + .9rem, 1.18rem);
 }
-.lawyer-card{
-  background: #fff;
-  border-radius: 10px;
-  overflow: hidden;
-  box-shadow: 0 6px 18px rgba(0,0,0,.08);
-  transition: transform .2s ease, box-shadow .2s ease;
+.h-sub{
+  font-family:"Orbitron",sans-serif; font-weight:700;
+  letter-spacing:.8px; color: var(--soft);
+  display:inline-block; margin-bottom: 8px;
+  transform: translateY(0); transition: transform .35s ease, text-shadow .35s ease;
 }
-.lawyer-card:hover{
-  transform: translateY(-4px);
-  box-shadow: 0 12px 24px rgba(0,0,0,.12);
-}
-/* Marco para fotos sin recorte */
-.lawyer-card .thumb{
-  width: 100%;
-  aspect-ratio: 4 / 5;       /* retrato (móvil abajo ajusta) */
-  background: #f5f5f5;
-  display: flex; align-items: center; justify-content: center;
-  overflow: hidden;
-}
-.lawyer-card .thumb img{
-  max-width: 100%; max-height: 100%;
-  width: auto; height: auto;
-  object-fit: contain; object-position: center;
-}
-.lawyer-info{ padding: 16px 16px 18px; }
-.lawyer-info h3{ margin: 0 0 4px; font-size: 1.2rem; color: #222; }
-.role{ margin: 0 0 8px; font-weight: 700; color: #d69512; }
-.bio{ color: #444; font-size: .98rem; margin-bottom: 12px; }
-.mini-cta{
-  display: inline-block; padding: 8px 14px;
-  font-weight: 700; font-size: .95rem;
-  background: #3a3a3a; color: #fff;
-  border-radius: 6px; text-decoration: none;
-}
-.mini-cta:hover{ background: #d69512; color: #fff; }
+.h-sub:hover{ transform: translateY(-2px) scale(1.02); text-shadow:0 0 10px var(--electric); }
 
 /* Reveal on scroll */
-.reveal{ opacity: 0; transform: translateY(16px); }
-.reveal.in{
-  opacity: 1; transform: none;
-  transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1);
+.reveal{ opacity:0; transform:translateY(14px); transition:opacity .7s ease, transform .7s ease; }
+.reveal.in-view{ opacity:1; transform:translateY(0); }
+
+/* Botones genéricos */
+.btn{
+  display: inline-block; padding: .7rem 1.3rem; border-radius: 12px;
+  text-decoration: none; color: #fff; font-weight: 700;
+  font-family: "Orbitron", sans-serif;
+  background: linear-gradient(145deg,#3a3a3a,#1c1c1c);
+  border: 1px solid rgba(255,255,255,0.18);
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.btn:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(166,124,255,0.35);
+  background: linear-gradient(145deg,#444,#1c1c1c);
 }
 
-/* =============================
-   Footer
-============================= */
-.footer{
-  background: #1e1e1e; color: #ccc;
-  text-align: center; padding: 20px;
-  font-size: .95rem;
+/* Tarjeta y landing */
+.wrap{
+  min-height: 60vh; display:grid; place-items:center; padding:24px;
+  position:relative; z-index:1;
+}
+.card{
+  background: rgba(0,0,0,0.45);
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 16px; padding: 28px 28px 32px;
+  box-shadow: 0 12px 34px rgba(0,0,0,0.35); text-align:center; max-width: 640px;
+}
+.landing-wrap{ min-height: 70vh; display:grid; place-items:center; padding: 24px; position:relative; z-index:1; }
+.landing-card{
+  background: rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 16px; padding: 24px 22px; box-shadow: 0 12px 34px rgba(0,0,0,0.35); text-align: center;
+}
+.btn-group{ display:grid; gap:12px; }
+@media (min-width: 560px){ .btn-group{ grid-auto-flow: column; grid-auto-columns: 1fr; } }
+
+/* Estrella fugaz encima del fondo, debajo de UI */
+#shootingStar{ position: fixed; left:12px; top:8px; width:42px; height:auto; z-index:6; }
+
+/* Galería / imágenes de secciones */
+.gallery-grid{
+  display:grid; gap:14px; grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+}
+.picture{
+  border-radius:16px; overflow:hidden; border:1px solid rgba(255,255,255,0.12);
+  background:rgba(255,255,255,0.04);
+  box-shadow:0 10px 28px rgba(0,0,0,0.35);
+}
+.picture img{ width:100%; height:220px; object-fit:cover; display:block; }
+.picture small{
+  display:block; text-align:center; padding:8px 8px 10px;
+  font-family:"Orbitron",sans-serif; opacity:.9;
 }
 
-/* =============================
-   Responsive
-============================= */
-@media (max-width: 1024px){
-  .team-grid{ grid-template-columns: repeat(2, 1fr); }
+/* Imagen destacada (si la usas) */
+.hero-photo{ display:grid; place-items:center; gap:8px; margin: 14px 0; }
+.photo-frame{
+  width:min(92vw, 820px); aspect-ratio: 16/9; border-radius: 18px; overflow:hidden;
+  border:1px solid rgba(255,255,255,0.12); background:rgba(255,255,255,0.05);
+  box-shadow: 0 12px 34px rgba(0,0,0,0.35); position:relative;
 }
-@media (max-width: 768px){
-  .hero-content h1{ font-size: 2.2rem; }
-  .hero-content p{ font-size: 1.2rem; }
-  .content-panel{ padding: 20px; }
-  .content-panel h2{ font-size: 1.5rem; }
-
-  /* sube un poco el slider y reduce ancho en pantallas pequeñas */
-  .hero .slider{ bottom: 6%; width: 94%; }
-}
-@media (max-width: 600px){
-  .team-grid{ grid-template-columns: 1fr; }
-  .lawyer-card .thumb{ aspect-ratio: 3 / 4; }
+.photo-frame img{ width:100%; height:100%; object-fit:cover; transition: transform 220ms ease; }
+@media (hover:hover) and (pointer:fine){ .photo-frame:hover img{ transform: scale(1.03); } }
+@media (hover:none), (pointer:coarse){
+  .photo-frame img.pulse{ animation: pulseZoom 650ms ease both; }
+  @keyframes pulseZoom{ 0%{transform:scale(1);} 45%{transform:scale(1.06);} 100%{transform:scale(1);} }
 }
 
-/* Accesibilidad: reduce motion */
-@media (prefers-reduced-motion: reduce){
-  .bg-overlay{ transition: none; }
-  .hero .slider-track, .reveal.in{ transition: none; }
-}
-/* Hover suave en la foto del abogado */
-.lawyer-card .thumb{
-  overflow: hidden; /* por si la imagen se sale al hacer zoom */
+/* Enlaces normales del contenido */
+.page-wrap a:not(.btn){ text-decoration:underline; color:#cdb8ff; }
+.page-wrap a:not(.btn):hover{ color:#eadcff; }
+/* ===== Atardeceres 3D (duo) ===== */
+.duo-3d{
+  --card-w: min(46vw, 520px);
+  display:grid;
+  gap:18px;
+  grid-template-columns: repeat(2, minmax(260px, var(--card-w)));
+  justify-content:center;
+  align-items:start;
+  perspective: 1200px;           /* profundidad para el 3D */
+  margin: 6px auto 24px;
 }
 
-.lawyer-card .thumb img{
-  transition: transform .35s cubic-bezier(.2,.7,.2,1);
+/* Marco / tarjeta */
+.spin-card{
+  margin:0; padding:0;
+  border-radius:18px;
+  background: rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.12);
+  box-shadow: 0 14px 36px rgba(0,0,0,0.38);
+  overflow:hidden;
+}
+
+/* Contenedor que rota */
+.spin3d{
+  position:relative;
+  transform-style: preserve-3d;
   will-change: transform;
+  animation-play-state: paused;     /* se activa al entrar en vista */
   backface-visibility: hidden;
 }
 
-/* Solo cuando pasas el mouse por la imagen */
-.lawyer-card .thumb:hover img{
-  transform: scale(1.06);
-}
-
-/* Accesible: si la imagen/contendor recibe foco por teclado */
-.lawyer-card .thumb:focus-within img{
-  transform: scale(1.06);
-}
-
-@media (prefers-reduced-motion: reduce){
-  .lawyer-card .thumb img{ transition: none; }
-}
-/* Título dorado profesional */
-.section-title{
-  font-family:'Merriweather', serif;
-  font-weight: 800;
-  letter-spacing:.06em;
-  text-align:center;
-
-  /* Fallback sólido */
-  color: #d4af37;
-
-  /* Dorado con degradé (navegadores modernos) */
-  background: linear-gradient(180deg, #f7e7a3 0%, #e2c260 35%, #d4af37 65%, #9c7b19 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-
-  /* Sutileza para legibilidad sobre fondos variados */
-  text-shadow: 0 1px 0 rgba(0,0,0,0.05);
-  margin: 10px auto 24px;
-}
-
-/* Línea decorativa discreta debajo del título */
-.section-title::after{
-  content:"";
+.spin3d img{
   display:block;
-  width: 140px;
-  height: 3px;
-  margin: 10px auto 0;
-  background: linear-gradient(90deg, #9c7b19, #d4af37, #9c7b19);
-  border-radius: 999px;
+  width:100%;
+  height: min(60vh, 380px);
+  object-fit: cover;
+  transform: translateZ(0);
 }
 
-/* ===== Fondo crema-dorado corporativo para las fotos ===== */
-:root{
-  --gold-500: #d4af37;  /* dorado corporativo */
-  --gold-300: #e2c260;
-  --cream-50:  #57615bb2; /* cremas suaves */
-  --cream-100: #57615bb2;
+/* Leyenda sobre imagen */
+.spin-caption{
+  position:absolute; left:0; right:0; bottom:0;
+  padding:12px 16px;
+  text-align:center;
+  font-family:"Orbitron",sans-serif;
+  font-size:1.0rem; line-height:1.35;
+  color: rgba(255,255,255,.95);
+  background: linear-gradient(to top, rgba(0,0,0,.55), rgba(0,0,0,.08));
+  text-shadow: 0 1px 2px rgba(0,0,0,.5);
+  pointer-events:none;
 }
 
-/* Sobrescribe el fondo de la “marco” de la foto */
-.lawyer-card .thumb{
-  background:
-    linear-gradient(135deg,
-      var(--cream-50) 0%,
-      var(--cream-100) 60%,
-      rgba(212, 175, 55, .10) 100%);   /* toque dorado sutil */
-  border: 1px solid rgba(212, 175, 55, .25);          /* filo elegante */
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.6),               /* relieve suave arriba */
-    inset 0 -1px 0 rgba(212,175,55,.12);              /* y abajo con dorado */
+/* Animaciones (opuestos) */
+@keyframes spinY {
+  0%   { transform: rotateY(0deg); }
+  100% { transform: rotateY(360deg); }
+}
+@keyframes spinYrev {
+  0%   { transform: rotateY(0deg); }
+  100% { transform: rotateY(-360deg); }
 }
 
-/* (Opcional) al pasar el mouse, un pelín más “premium” */
-.lawyer-card .thumb:hover{
-  border-color: rgba(212, 175, 55, .35);
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.7),
-    inset 0 -1px 0 rgba(212,175,55,.18);
+/* Aplicación de animación */
+.spinY{
+  animation: spinY 14s linear infinite;
+}
+.spinY-rev{
+  animation: spinYrev 16s linear infinite;
 }
 
-/* Slides más responsivos en móvil */
-.hero .slide{
-  width: clamp(240px, 78vw, 320px);
-  margin-right: var(--slide-gap, 20px);
+/* Activa animación cuando el bloque aparece en viewport
+   (tu página ya usa .reveal.in-view con IntersectionObserver) */
+.reveal.in-view .spin3d{
+  animation-play-state: running;
 }
 
-/* Botones más “tocables” en móvil */
-@media (max-width: 768px){
-  .hero .arrow{
-    width: 48px; height: 48px; font-size: 1.8rem;
+/* Pausa suave al pasar el mouse (desktop) */
+@media (hover:hover) and (pointer:fine){
+  .spin3d:hover{
+    animation-play-state: paused;
+    filter: brightness(1.02);
   }
+}
+
+/* Responsive: una columna en móviles */
+@media (max-width: 820px){
+  .duo-3d{
+    grid-template-columns: minmax(260px, 92vw);
+  }
+}
+
+/* === Fila de botones inferior (responsive) === */
+.home-bar .btn-row{
+  display:inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap:12px;
+  align-items:center;
+}
+@media (max-width: 560px){
+  .home-bar .btn-row{
+    grid-auto-flow: row;
+    width:min(92vw, 520px);
+    margin: 0 auto;
+  }
+}
+
+/* === Botón "Reclama una sorpresa" con brillo === */
+.btn-surprise{
+  position: relative;
+  background: linear-gradient(135deg, #5b2d82, var(--violet), var(--gold));
+  border: 1px solid rgba(255,255,255,0.22);
+  box-shadow: 0 8px 24px rgba(166,124,255,0.35);
+  overflow: hidden;
+}
+.btn-surprise:hover{
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 10px 28px rgba(245,210,108,0.35);
+}
+
+/* Efecto “sheen” diagonal al pasar el mouse o al activarlo */
+.btn-surprise::after{
+  content:"";
+  position:absolute; inset:0;
+  background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.35) 50%, transparent 70%);
+  transform: translateX(-120%);
+  pointer-events:none;
+}
+.btn-surprise:hover::after{
+  animation: btnSheen 850ms ease forwards;
+}
+@keyframes btnSheen{
+  to { transform: translateX(120%); }
+}
+/* Modal genérico */
+.modal.hidden { display: none; }
+.modal{
+  position: fixed; inset: 0; z-index: 50;
+  display: grid; place-items: center;
+}
+.modal-backdrop{
+  position: absolute; inset: 0;
+  background: rgba(0,0,0,.55);
+  backdrop-filter: blur(4px);
+}
+.modal-card{
+  position: relative; z-index: 1;
+  width: min(92vw, 560px);
+  background: rgba(0,0,0,0.60);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 16px;
+  padding: 18px 18px 16px;
+  box-shadow: 0 18px 48px rgba(0,0,0,0.45);
+  text-align: center;
+}
+.gift-list{
+  text-align: left; max-width: 420px; margin: 8px auto 14px; line-height: 1.7;
+}
+.modal-actions{
+  display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;
+}
+
+
+/* ====== CLAN | Estilos generales ====== */
+:root{
+  --bg: #0b0d12;
+  --ink: #e7edf6;
+  --muted: #9aa8bf;
+  --panel: #111622;
+  --line: #1a2130;
+  --brand: #7c8cff;
+  --brand-2: #7cf3ff;
+  --glass: rgba(17, 22, 34, .55);
+  --glass-strong: rgba(17, 22, 34, .8);
+  --ring: rgba(124,243,255,.35);
+  --overlay-max: .78; /* usado por tu script */
+}
+
+*{ box-sizing: border-box; }
+html, body { height: 100%; }
+body{
+  margin:0;
+  color: var(--ink);
+  background: radial-gradient(1200px 600px at 70% -10%, rgba(124,195,255,.06), transparent 60%),
+              radial-gradient(1000px 500px at 10% 110%, rgba(124,243,255,.05), transparent 55%),
+              var(--bg);
+  font: 400 16px/1.6 'Open Sans', ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+}
+
+/* ====== Fondo fijo + cortina ====== */
+.bg{ position: fixed; inset: 0; z-index: -2; }
+.bg-image{
+  position:absolute; inset:0;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,.35)),
+    /* si quieres poner una imagen de fondo global, cámbiala aquí */
+    radial-gradient(900px 520px at 50% 30%, rgba(124, 243, 255, .06), transparent 60%);
+  background-size: cover;
+  background-position: center;
+  filter: saturate(1.05);
+}
+.bg-overlay{
+  position:absolute; inset:0;
+  background: rgba(18,20,22, .35); /* el alpha lo ajusta tu script con --overlay-max */
+  transition: background-color .15s linear;
+}
+
+/* ====== Contenedor del sitio ====== */
+.site{
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+/* ====== Hero / Banner ====== */
+.hero{
+  position: relative;
+  overflow: hidden;
+}
+
+.banner-image{
+  width: 100%;
+  height: clamp(220px, 42vw, 420px);
+  object-fit: cover;
+  display:block;
+  filter: contrast(1.05) brightness(.92);
+  border-bottom: 1px solid rgba(124,140,255,.12);
+}
+
+.hero .overlay{
+  position:absolute; inset:0;
+  background: linear-gradient(180deg, rgba(11,13,18, .35), rgba(11,13,18,.6) 60%, rgba(11,13,18, .9));
+  pointer-events: none;
+}
+.hero-content{
+  position:absolute; inset:0;
+  display:grid; place-items:end start;
+  padding: 18px;
+}
+
+/* ====== Slider ====== */
+.slider{
+  position: relative;
+  margin: clamp(12px, 3vw, 18px) auto 0;
+  max-width: min(1100px, 96%);
+  overflow: hidden;
+  padding: 10px 42px; /* espacio para flechas */
+}
+.slider-track{
+  display: flex;
+  align-items: stretch;
+  transition: transform .35s ease;
+}
+.slide{
+  flex: 0 0 auto;
+  width: clamp(220px, 35vw, 320px);
+  margin-right: 20px;
+  background: linear-gradient(180deg, rgba(17,22,34,.75), rgba(17,22,34,.55));
+  border: 1px solid rgba(124,243,255,.12);
+  border-radius: 16px;
+  color: var(--ink);
+  padding: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.25), inset 0 0 0 1px rgba(124,140,255,.06);
+  backdrop-filter: blur(4px);
+}
+.slide.active{
+  outline: 2px solid transparent;
+  box-shadow: 0 0 0 4px var(--ring), 0 16px 34px rgba(0,0,0,.28);
+}
+.arrow{
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 36px; height: 36px; border-radius: 50%;
+  display:grid; place-items:center;
+  background: rgba(20,24,35,.65);
+  color: var(--ink);
+  border: 1px solid rgba(124,243,255,.2);
+  cursor: pointer;
+  transition: transform .15s ease, background .2s ease;
+  user-select: none;
+}
+.arrow:hover{ transform: translateY(-50%) scale(1.05); background: rgba(20,24,35,.8); }
+.arrow:active{ transform: translateY(-50%) scale(.98); }
+.prev{ left: 10px; }
+.next{ right: 10px; }
+
+/* ====== Panel dinámico ====== */
+.main-content{
+  display: grid;
+  place-items: center;
+  padding: 24px 16px 40px;
+}
+.content-panel{
+  width: min(1100px, 96%);
+  background: linear-gradient(180deg, rgba(15,18,26,.8), rgba(15,18,26,.6));
+  border: 1px solid rgba(124,243,255,.12);
+  border-radius: 18px;
+  padding: 18px 18px 22px;
+  box-shadow: 0 10px 28px rgba(0,0,0,.28);
+}
+.content-panel h2{
+  margin: 0 0 8px;
+  font: 700 clamp(20px, 3.4vw, 28px)/1.2 'Merriweather', serif;
+}
+.content-panel p{ color: var(--muted); margin: 0; }
+
+/* Animaciones del panel (coinciden con tu JS) */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-enter{ animation: fadeUp .35s ease both; }
+.stagger-in{ animation: fadeUp .4s ease both; }
+
+/* ====== CTA flotante (WhatsApp) ====== */
+.button-container{
+  display:grid; place-items:center;
+  margin: 18px 0 8px;
+}
+.btn-agendar{
+  display:inline-block; text-decoration: none;
+  padding: 12px 18px; border-radius: 14px;
+  background: linear-gradient(180deg, rgba(124,243,255,.18), rgba(38,44,73,.6));
+  color: var(--ink);
+  border: 1px solid rgba(124,243,255,.28);
+  box-shadow: inset 0 0 0 1px rgba(124,140,255,.06), 0 8px 22px rgba(0,0,0,.28);
+  transition: transform .15s ease, background .2s ease, box-shadow .2s ease;
+}
+.btn-agendar:hover{
+  transform: translateY(-1px);
+  background: linear-gradient(180deg, rgba(124,243,255,.22), rgba(38,44,73,.66));
+  box-shadow: 0 12px 26px rgba(124,243,255,.12), inset 0 0 0 1px rgba(124,243,255,.18);
+}
+
+/* ====== Equipo ====== */
+.section-title{
+  width:min(1100px,96%); margin: 28px auto 10px;
+  font: 700 clamp(18px, 3.2vw, 22px)/1.2 'Merriweather', serif;
+  letter-spacing:.2px;
+}
+.team{
+  display:grid; place-items:center;
+  padding: 6px 16px 36px;
+}
+.team-grid{
+  width:min(1100px,96%);
+  display:grid; gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+.lawyer-card{
+  background: linear-gradient(180deg, rgba(18,22,33,.85), rgba(18,22,33,.65));
+  border:1px solid rgba(124,243,255,.12);
+  border-radius:16px;
+  padding:12px;
+  box-shadow: 0 10px 28px rgba(0,0,0,.25);
+  display:grid; grid-template-columns: 90px 1fr; gap:12px;
+}
+.lawyer-card .thumb img{
+  width:100%; height:100%; object-fit:cover; border-radius:12px;
+  border:1px solid rgba(124,243,255,.14);
+}
+.lawyer-info h3{ margin:0 0 2px; font-weight:700; }
+.role{ margin:.1rem 0 .3rem; color:#c8d6ee; font-size:.92rem; }
+.bio{ margin:0 0 .4rem; color:var(--muted); font-size:.92rem; }
+.mini-cta{
+  display:inline-block; padding:8px 10px; border-radius:10px;
+  text-decoration:none; color:var(--ink);
+  background: rgba(124,140,255,.18);
+  border:1px solid rgba(124,243,255,.18);
+}
+.mini-cta:hover{ background: rgba(124,243,255,.22); }
+
+/* Reveal on scroll (usa tu IntersectionObserver) */
+.reveal{ opacity:0; transform: translateY(8px); transition: opacity .4s ease, transform .4s ease; }
+.reveal.in{ opacity:1; transform: translateY(0); }
+
+/* ====== Footer ====== */
+.footer{
+  border-top:1px solid rgba(124,243,255,.1);
+  background: linear-gradient(180deg, rgba(11,13,18,.0), rgba(11,13,18,.6));
+  color: var(--muted);
+  text-align:center;
+  padding: 12px 10px 22px;
+  font-size:.92rem;
+}
+
+/* ====== Responsivo ====== */
+@media (max-width: 768px){
+  .lawyer-card{
+    grid-template-columns: 72px 1fr;
+  }
+  .arrow{ display:none; } /* flechas opcionalmente ocultas en móvil */
 }

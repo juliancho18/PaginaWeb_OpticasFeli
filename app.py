@@ -1,14 +1,25 @@
-# app.py
 from flask import Flask, render_template
-import os
-
 app = Flask(__name__)
 
-@app.route('/')
+@app.route("/")
 def home():
-    return render_template('index.html')
+    return render_template("index.html")
 
+@app.route("/agendar")
+def agendar():
+    return "Agenda tu consulta (placeholder)."
 
-if __name__ == '__main__':
-    port = int(os.environ.get("PORT", 5000))
-    app.run(debug=True, host='0.0.0.0', port=port)
+@app.route("/servicios")
+def servicios():
+    return render_template("inicio_abogados.html")   # nombre del archivo de la página de servicios
+
+@app.route("/fundacion")
+def fundacion():
+    return render_template("fundacion.html")   # nombre del archivo de la página de fundacion
+
+@app.route("/privacidad")
+def privacidad():
+    return "Política de privacidad (placeholder)."
+
+if __name__ == "__main__":
+    app.run(host="127.0.0.1", port=5055, debug=False, use_reloader=False)

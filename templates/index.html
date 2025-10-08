@@ -2,376 +2,202 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CLAN | Abogados y Asociados</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
-  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Open+Sans&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ titulo or "Estudio Jurídico" }}</title>
+  <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='pitbull.ico') }}">
+  <meta name="description" content="Asesoría legal moderna, ágil y confiable. Agenda tu consulta o explora nuestros servicios."/>
+  <style>
+    :root{
+      --bg:#0b0d12;            /* Base fondo */
+      --panel:#0f121a;         /* Panel cards */
+      --ink:#dfe6f0;           /* Texto principal */
+      --muted:#93a0b4;         /* Texto tenue */
+      --brand:#7c8cff;         /* Acento frío */
+      --brand-2:#7cf3ff;       /* Acento cian */
+      --grid:#1a2030;          /* Líneas de rejilla */
+      --ring: rgba(124, 243, 255, .35);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; color:var(--ink); background: var(--bg);
+      font: 400 16px/1.6 ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      display:grid; place-items:center;
+      overflow:hidden;
+    }
+
+    /* Fondo futurista: gradiente + rejilla sutil + brillo radial */
+    .scene{
+      position:fixed; inset:0; pointer-events:none; z-index:-2;
+      background:
+        radial-gradient(1200px 600px at 70% -10%, rgba(124,195,255,.08), transparent 60%),
+        radial-gradient(1000px 500px at 20% 110%, rgba(124,243,255,.06), transparent 55%),
+        linear-gradient(180deg, #0b0d12 0%, #0b0d12 40%, #0b0d12 100%);
+    }
+    .grid{
+      position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.45;
+      background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 40px 40px, 40px 40px;
+      mask-image: radial-gradient(900px 520px at 50% 30%, #000 45%, transparent 100%);
+    }
+
+    header{
+      position:fixed; top:0; left:0; right:0; height:64px; display:flex; align-items:center; gap:14px;
+      padding:0 18px; background: linear-gradient(to bottom, rgba(11,13,18,.85), rgba(11,13,18,.55), transparent);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid rgba(124,140,255,.08);
+    }
+    .brand{display:flex; align-items:center; gap:10px}
+    .brand svg{width:28px; height:28px; filter: drop-shadow(0 0 10px rgba(124,243,255,.15));}
+    .brand .t1{font-weight:600; letter-spacing:.4px}
+    .brand .t2{color:var(--muted); font-size:.9rem}
+
+    main{max-width:980px; width:100%; padding:120px 20px 80px;}
+
+    .hero{
+      display:grid; grid-template-columns:1.2fr .8fr; gap:28px; align-items:center;
+    }
+    @media (max-width:900px){.hero{grid-template-columns:1fr;}}
+
+    .panel{
+      background: linear-gradient(180deg, rgba(15,18,26,.8), rgba(15,18,26,.65));
+      border:1px solid rgba(124, 243, 255, .10);
+      border-radius:20px; padding:28px; position:relative; overflow:hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,.35), inset 0 0 0 1px rgba(124,140,255,.06);
+    }
+    .panel::after{ /* borde de luz */
+      content:""; position:absolute; inset:-1px; border-radius:20px; pointer-events:none;
+      background: conic-gradient(from 0deg at 50% 50%, rgba(124,243,255,0.15), rgba(124,140,255,0.12), rgba(0,0,0,0) 35%, rgba(0,0,0,0) 65%, rgba(124,243,255,0.15));
+      mask: linear-gradient(#000, #000) content-box, linear-gradient(#000, #000);
+      -webkit-mask-composite: xor; mask-composite: exclude; padding:1px;
+    }
+
+    h1{margin:.2rem 0 0; font-weight:700; font-size: clamp(28px, 5vw, 44px); line-height:1.15}
+    p.lead{margin:.6rem 0 1.2rem; color:var(--muted); font-size: clamp(15px, 3.2vw, 18px)}
+
+    .badges{display:flex; flex-wrap:wrap; gap:10px; margin: 14px 0 8px}
+    .badge{font-size:.8rem; color:#b7c4d9; padding:6px 10px; border:1px solid rgba(124,243,255,.14); border-radius:999px; background:rgba(124,140,255,.06)}
+
+    .cta{display:flex; gap:14px; margin-top:18px; flex-wrap:wrap}
+    .btn{
+      --outline: rgba(124,243,255,.25);
+      --bgbtn: linear-gradient(180deg, rgba(124,140,255,.16), rgba(38,44,73,.6));
+      --bgbtn-hover: linear-gradient(180deg, rgba(124,243,255,.2), rgba(38,44,73,.66));
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      padding:13px 18px; border-radius:14px; border:1px solid var(--outline); text-decoration:none; color:var(--ink);
+      background: var(--bgbtn);
+      box-shadow: inset 0 0 0 1px rgba(124,140,255,.06), 0 6px 18px rgba(0,0,0,.35);
+      transition: transform .15s ease, background .2s ease, box-shadow .2s ease;
+    }
+    .btn:hover{ background: var(--bgbtn-hover); box-shadow: 0 10px 24px rgba(124,243,255,.10), inset 0 0 0 1px rgba(124,243,255,.18); transform: translateY(-1px);}
+    .btn:active{ transform: translateY(0);}
+    .btn.primary{ border-color: rgba(124,140,255,.35);}
+    .btn .hint{font-size:.88rem; color:#cfe7ff; opacity:.85}
+
+    /* Tarjeta lateral con sello de confianza */
+    .side{
+      display:grid; gap:12px; align-content:start; height:100%;
+    }
+    .seal{
+      display:flex; align-items:center; gap:12px; padding:12px 14px; border-radius:14px;
+      background:linear-gradient(180deg, rgba(18,22,33,.85), rgba(18,22,33,.6));
+      border:1px solid rgba(124,243,255,.12);
+    }
+    .seal svg{width:22px; height:22px}
+    .muted{color:var(--muted)}
+
+    /* Micro-animación en foco accesible */
+    .btn:focus{outline: 2px solid transparent; box-shadow: 0 0 0 4px var(--ring)}
+
+    /* Footer mini */
+    footer{position:fixed; bottom:0; left:0; right:0; padding:10px 18px; font-size:.86rem; color:var(--muted); display:flex; justify-content:space-between; align-items:center; background:linear-gradient(to top, rgba(11,13,18,.8), transparent)}
+    footer a{color:var(--brand-2); text-decoration:none}
+  </style>
 </head>
 <body>
+  <!-- Fondos -->
+  <div class="scene" aria-hidden="true"></div>
+  <div class="grid" aria-hidden="true"></div>
 
-    <!-- Fondo fijo + cortina -->
-  <div class="bg" aria-hidden="true">
-    <div class="bg-image"></div>
-    <div class="bg-overlay"></div>
-  </div>
-  <div class="site">
-    <header class="hero">
-      <div class="overlay">
-        <div class="hero-content">
-        </div>
+  <header>
+    <div class="brand" aria-label="Marca">
+      <!-- Ícono balanza (legal) -->
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M5 4h14" stroke="url(#g1)" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M12 4v15" stroke="url(#g2)" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M6 7l-3 6a4 4 0 0 0 8 0L8 7" stroke="url(#g2)" stroke-width="1.4"/>
+        <path d="M18 7l-3 6a4 4 0 0 0 8 0l-3-6" stroke="url(#g2)" stroke-width="1.4"/>
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="24" y2="0">
+            <stop stop-color="#7cf3ff"/>
+            <stop offset="1" stop-color="#7c8cff"/>
+          </linearGradient>
+          <linearGradient id="g2" x1="0" y1="0" x2="0" y2="24">
+            <stop stop-color="#7cf3ff"/>
+            <stop offset="1" stop-color="#7c8cff"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <div>
+        <div class="t1">{{ marca or "Estudio Jurídico" }}</div>
+        <div class="t2">Asesoría legal moderna y confiable</div>
       </div>
-      <img src="{{ url_for('static', filename='Banner_CLAN.jpeg') }}" alt="Banner" class="banner-image">
-      <!-- SLIDER -->
-      <section class="slider">
-        <button class="arrow prev">&lsaquo;</button>
-        <div class="slider-track">
-          <div class="slide">Contenido 1</div>
-          <div class="slide">Contenido 2</div>
-          <div class="slide">Contenido 3</div>
-          <div class="slide">Contenido 4</div>
-          <div class="slide">Contenido 5</div>
-          <div class="slide">Contenido 6</div>
-          <!-- ...añade más .slide según necesites -->
-        </div>
-        <button class="arrow next">&rsaquo;</button>
-      </section>
-    </header>
-
-
-    <main class="main-content">
-      <section id="dynamic-panel" class="content-panel" aria-live="polite">
-        <h2 id="panel-title">Contenido 1</h2>
-        <div id="panel-body">
-          <p>Este es el detalle del Contenido 1. Cámbialo a tu gusto.</p>
-        </div>
-      </section>
-    </main>
-    
-    <div class="button-container">
-      <a href="https://wa.me/573222473405?text=Hola%2C%20quiero%20agendar%20una%20cita%20jur%C3%ADdica" target="_blank" class="btn-agendar">
-        Agendar Cita
-      </a>
     </div>
+  </header>
 
-    <section class="team" id="abogados">
-      <h2 class="section-title">CONOCE NUESTROS ABOGADOS</h2>
-
-      <div class="team-grid">
-
-        <article class="lawyer-card reveal">
-          <div class="thumb">
-            <img src="{{ url_for('static', filename='abogados/claudia.png') }}" alt="Abogada Claudia Niño">
-          </div>
-          <div class="lawyer-info">
-            <h3>Claudia Niño</h3>
-            <p class="role">Derecho de familia</p>
-            <p class="bio">10+ años en divorcios, custodias y cuotas alimentarias.</p>
-            <a class="mini-cta" target="_blank" href="https://wa.me/573222473405?text=Hola%2C%20quiero%20asesor%C3%ADa%20con%20Claudia">Contactar</a>
-          </div>
-        </article>
-
-        <article class="lawyer-card reveal">
-          <div class="thumb">
-            <img src="{{ url_for('static', filename='abogados/abogado2.png') }}" alt="Abogado Camilo Rojas">
-          </div>
-          <div class="lawyer-info">
-            <h3>Camilo Rojas</h3>
-            <p class="role">Derecho de familia</p>
-            <p class="bio">10+ años en divorcios, custodias y cuotas alimentarias.</p>
-            <a class="mini-cta" target="_blank" href="https://wa.me/573222473405?text=Hola%2C%20quiero%20asesor%C3%ADa%20con%20Camilo">Contactar</a>
-          </div>
-        </article>
-
-        <article class="lawyer-card reveal">
-          <div class="thumb">
-            <img src="{{ url_for('static', filename='abogados/abogado1.png') }}" alt="Abogada Laura Gómez">
-          </div>
-          <div class="lawyer-info">
-            <h3>Laura Gómez</h3>
-            <p class="role">Derecho de familia</p>
-            <p class="bio">10+ años en divorcios, custodias y cuotas alimentarias.</p>
-            <a class="mini-cta" target="_blank" href="https://wa.me/573222473405?text=Hola%2C%20quiero%20asesor%C3%ADa%20con%20Laura">Contactar</a>
-          </div>
-        </article>
-
-
-        <!-- Duplica más <article> según tu equipo -->
+  <main>
+    <section class="hero">
+      <div class="panel">
+        <h1>{{ eslogan or "Tu caso, resuelto con precisión" }}</h1>
+        <p class="lead">Estrategia, claridad y acción. Te acompañamos desde la primera consulta hasta la solución definitiva, con transparencia y enfoque en resultados.</p>
+        <div class="badges" aria-hidden="true">
+          <span class="badge">+ Confidencialidad</span>
+          <span class="badge">+ Respuesta ágil</span>
+          <span class="badge">+ Lenguaje claro</span>
+        </div>
+        <div class="cta" role="group" aria-label="Acciones principales">
+          <!-- BOTÓN 2: Ver servicios -->
+          <a class="btn" href="{{ url_for('servicios') }}">
+            <span>Ver servicios</span>
+            <span class="hint">Civil, laboral, penal…</span>
+          </a>
+          <a class="btn" href="/fundacion">
+            <span>Conoce nuestra fundación</span>
+            <span class="hint"></span>
+          </a>
+        </div>
       </div>
+
+      <aside class="side">
+        <div class="seal">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2l3 6 6 .9-4.5 4.4L17.8 20 12 16.9 6.2 20l1.3-6.7L3 8.9 9 8l3-6z" stroke="#7cf3ff" stroke-width="1.2"/></svg>
+          <div>
+            <div style="font-weight:600">Confianza verificada</div>
+            <div class="muted">Atención personalizada y cumplimiento estricto de la ética profesional.</div>
+          </div>
+        </div>
+        <div class="seal">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#7c8cff" stroke-width="1.2"/><path d="M8 12h8M12 8v8" stroke="#7c8cff" stroke-width="1.2" stroke-linecap="round"/></svg>
+          <div>
+            <div style="font-weight:600">Soluciones claras</div>
+            <div class="muted">Explicamos escenarios y costos antes de iniciar cualquier gestión.</div>
+          </div>
+        </div>
+      </aside>
     </section>
+  </main>
 
+  <footer>
+    <span>© {{ year or 2025 }} {{ marca or "Estudio Jurídico" }}</span>
+    <span><a href="/privacidad">Política de privacidad</a></span>
+  </footer>
 
-
-
-    <footer class="footer">
-      <p>© 2025 CLAN Abogados. Todos los derechos reservados.</p>
-    </footer>
- </div>
-<script>
-  // ----- Slider base -----
-  const track   = document.querySelector('.slider-track');
-  const slides  = Array.from(track.children);
-  const prevBtn = document.querySelector('.prev');
-  const nextBtn = document.querySelector('.next');
-
-  // Calcula ancho (incl. margen) de un slide:
-  const slideGap   = 20; // el margin-right que definiste
-  const slideWidth = slides[0].getBoundingClientRect().width + slideGap;
-
-  // ----- Panel dinámico -----
-  const panelTitle = document.getElementById('panel-title');
-  const panelBody  = document.getElementById('panel-body');
-
-  const contents = [
-    { title: 'Contenido 1', body: '<p>Detalle del Contenido 1: texto</p>' },
-    { title: 'Contenido 2', body: '<p>Detalle del Contenido 2: texto</p>' },
-    { title: 'Contenido 3', body: '<p>Detalle del Contenido 3: texto</p>' },
-    { title: 'Contenido 4', body: '<p>Detalle del Contenido 4: texto</p>' },
-    { title: 'Contenido 5', body: '<p>Detalle del Contenido 5: texto</p>' },
-    { title: 'Contenido 6', body: '<p>Detalle del Contenido 6: texto</p>' }
-  ];
-
-  let index = 0;
-
-  function moveTo(idx) {
-    track.style.transform = `translateX(-${idx * slideWidth}px)`;
-  }
-
-  function setActive(idx){
-    slides.forEach(s => s.classList.remove('active'));
-    if (slides[idx]) slides[idx].classList.add('active');
-  }
-
-  // ---- Animación del panel en cada cambio ----
-  function animatePanel() {
-    // Reinicia animaciones del título
-    panelTitle.classList.remove('animate-enter');
-    void panelTitle.offsetWidth; // reflow para reiniciar animación
-    panelTitle.classList.add('animate-enter');
-
-    // Reinicia y escalona hijos del body
-    const kids = Array.from(panelBody.children);
-    kids.forEach(el => {
-      el.classList.remove('stagger-in');
-      el.style.animationDelay = '0s';
+  <script>
+    // Foco inicial accesible en el botón primario
+    window.addEventListener('DOMContentLoaded', ()=>{
+      const primaryBtn = document.querySelector('.btn.primary');
+      primaryBtn && primaryBtn.focus();
     });
-    void panelBody.offsetWidth; // reflow
-    kids.forEach((el, i) => {
-      el.style.animationDelay = `${i * 0.08}s`; // escalonado
-      el.classList.add('stagger-in');
-    });
-
-    // Si no hay hijos (puro texto), anima el contenedor
-    if (!kids.length) {
-      panelBody.classList.remove('animate-enter');
-      void panelBody.offsetWidth;
-      panelBody.classList.add('animate-enter');
-    }
-  }
-
-  function updatePanel(idx) {
-    const c = contents[idx] || { title: `Contenido ${idx+1}`, body: `<p>Contenido ${idx+1}</p>` };
-    panelTitle.textContent = c.title;
-    panelBody.innerHTML = c.body;
-    animatePanel();
-
-    // En móviles, baja suavemente al panel
-    if (window.matchMedia('(max-width: 768px)').matches) {
-      document.getElementById('dynamic-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }
-
-  // Click en flechas
-  prevBtn.addEventListener('click', () => {
-    index = (index === 0) ? slides.length - 1 : index - 1;
-    moveTo(index); setActive(index); updatePanel(index);
-  });
-  nextBtn.addEventListener('click', () => {
-    index = (index === slides.length - 1) ? 0 : index + 1;
-    moveTo(index); setActive(index); updatePanel(index);
-  });
-
-  // Click en cada slide
-  slides.forEach((slide, i) => {
-    slide.addEventListener('click', () => {
-      index = i;
-      moveTo(index); setActive(index); updatePanel(index);
-    });
-  });
-
-  // Deep-link opcional: #c1, #c2, etc.
-  const hash = location.hash.match(/^#c(\d+)$/i);
-  if (hash) {
-    const target = Math.max(0, Math.min(slides.length - 1, parseInt(hash[1], 10) - 1));
-    index = target;
-  }
-
-  // Estado inicial
-  moveTo(index);
-  setActive(index);
-  updatePanel(index);
-</script>
-
-<script>
-// Animación al hacer scroll (tarjetas de abogados)
-const revealEls = document.querySelectorAll('.reveal');
-const obs = new IntersectionObserver((entries)=>{
-  entries.forEach(e=>{
-    if(e.isIntersecting){
-      e.target.classList.add('in');
-      obs.unobserve(e.target);
-    }
-  });
-}, { threshold: 0.15 });
-revealEls.forEach(el=>obs.observe(el));
-</script>
-<script>
-  // Cortina que sube con el scroll (solo cambia el alpha)
-  const overlay = document.querySelector('.bg-overlay');
-
-  // Easing suave (S-curve)
-  const ease = t => t * t * (3 - 2 * t);
-
-  function setOverlay() {
-    const doc = document.documentElement;
-    const max = Math.max(1, doc.scrollHeight - window.innerHeight);
-    const p = Math.min(1, window.scrollY / max);       // 0..1
-    const a = ease(p) * parseFloat(getComputedStyle(document.documentElement)
-             .getPropertyValue('--overlay-max') || 0.78);
-    overlay.style.backgroundColor = `rgba(18,20,22, ${a})`;
-  }
-
-  // rAF para performance
-  let ticking = false;
-  window.addEventListener('scroll', () => {
-    if (!ticking) {
-      requestAnimationFrame(() => { setOverlay(); ticking = false; });
-      ticking = true;
-    }
-  }, { passive: true });
-
-  // Ajusta al cargar y al redimensionar
-  window.addEventListener('load', setOverlay);
-  window.addEventListener('resize', setOverlay);
-</script>
-<script>
-  // ===== Autoplay + Swipe (mobile friendly) =====
-  (function () {
-    const slider   = document.querySelector('.slider');
-    const track    = document.querySelector('.slider-track');
-    const slides   = Array.from(track.children);
-    const nextBtn  = document.querySelector('.next');
-    const prevBtn  = document.querySelector('.prev');
-    if (!slider || !track || !slides.length) return;
-
-    // --- helpers de medidas (soporta rotación / resize) ---
-    let slideWidth = 0;
-    function computeMeasures(){
-      const style = getComputedStyle(slides[0]);
-      const gap = parseFloat(style.marginRight) || 0;
-      slideWidth = slides[0].getBoundingClientRect().width + gap;
-      // reajusta posición actual tras resize
-      moveTo(index);
-    }
-    window.addEventListener('resize', () => {
-      // throttle con rAF para rendimiento
-      if (resizeTick) return;
-      resizeTick = true;
-      requestAnimationFrame(() => { computeMeasures(); resizeTick = false; });
-    });
-    let resizeTick = false;
-    computeMeasures();
-
-    // --- autoplay con pausas inteligentes ---
-    let interval = null;
-    const INTERVAL_MS = 3000;
-
-    function start() {
-      stop();
-      interval = setInterval(() => nextBtn.click(), INTERVAL_MS);
-    }
-    function stop() {
-      if (interval) { clearInterval(interval); interval = null; }
-    }
-    function restart(){ start(); }
-
-    // Pausa cuando no está visible
-    const io = new IntersectionObserver(([entry]) => {
-      entry && entry.isIntersecting ? start() : stop();
-    }, { threshold: 0.25 });
-    io.observe(slider);
-
-    // Pausa si la pestaña está oculta
-    document.addEventListener('visibilitychange', () => {
-      document.hidden ? stop() : start();
-    });
-
-    // Reinicia temporizador si el usuario interactúa (clic/touch)
-    ['click','touchstart'].forEach(ev => {
-      slider.addEventListener(ev, () => { restart(); }, { passive: true });
-    });
-
-    // --- gestos de swipe en móvil ---
-    let startX = 0, startY = 0, swiping = false;
-
-    slider.addEventListener('touchstart', (e) => {
-      if (!e.touches || !e.touches[0]) return;
-      startX = e.touches[0].clientX;
-      startY = e.touches[0].clientY;
-      swiping = false;
-      stop(); // no pelear con el usuario
-    }, { passive: true });
-
-    slider.addEventListener('touchmove', (e) => {
-      if (!e.touches || !e.touches[0]) return;
-      const dx = e.touches[0].clientX - startX;
-      const dy = e.touches[0].clientY - startY;
-      // activa swipe solo si el movimiento horizontal domina
-      if (!swiping && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-        swiping = true;
-        // prevenimos scroll horizontal accidental si ya es swipe
-        e.preventDefault();
-      }
-    }, { passive: false });
-
-    slider.addEventListener('touchend', (e) => {
-      if (!e.changedTouches || !e.changedTouches[0]) { start(); return; }
-      const dx = e.changedTouches[0].clientX - startX;
-      const threshold = Math.min(60, slideWidth * 0.15); // sensible pero no exagerado
-      if (swiping) {
-        if (dx <= -threshold) { nextBtn.click(); }
-        else if (dx >= threshold) { prevBtn.click(); }
-      }
-      start(); // reanuda autoplay
-    });
-
-    // Arranque
-    start();
-
-    // IMPORTANTE: usa las funciones existentes de tu slider
-    // (asumimos que tienes 'moveTo' e 'index' en scope global)
-    // Si no, ajusta: track.style.transform = `translateX(-${index * slideWidth}px)`;
-    window.addEventListener('load', computeMeasures);
-  })();
-</script>
-<script>
-  // Activa/desactiva el auto-scroll en móvil
-  const AUTO_SCROLL_MOBILE = false;
-
-  function updatePanel(idx) {
-    const c = contents[idx] || { title: `Contenido ${idx+1}`, body: `<p>Contenido ${idx+1}</p>` };
-    panelTitle.textContent = c.title;
-    panelBody.innerHTML = c.body;
-    animatePanel();
-
-    // Solo si quieres que en móvil haga scroll automático
-    if (AUTO_SCROLL_MOBILE && window.matchMedia('(max-width: 768px)').matches) {
-      document.getElementById('dynamic-panel')
-        .scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }
-</script>
-
-
-
+  </script>
 </body>
 </html>
