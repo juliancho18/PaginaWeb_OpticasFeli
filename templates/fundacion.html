@@ -3,375 +3,366 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FUNDACION</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
-  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Open+Sans&display=swap" rel="stylesheet">
+  <title>FUNDACIÓN CLAN • Educación y Oportunidad</title>
+
+  <!-- Tipografías -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Hoja base existente (si ya la usas en otras páginas) -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css', v=1) }}">
+
+  <!-- Hoja DEDICADA a fundación (nombre nuevo => cache miss) -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='fundacion.css', v=1) }}">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='pitbull.ico') }}">
+
+  <!-- Metadatos -->
+  <meta name="description" content="Fundación CLAN: impulsamos talento académico y brindamos apoyo a personas de bajos recursos con mentorías, becas y asesoría integral." />
+  <meta property="og:title" content="Fundación CLAN • Educación y Oportunidad">
+  <meta property="og:description" content="Mentorías, becas, talleres y asesoría para transformar vidas con educación.">
+  <meta property="og:image" content="{{ url_for('static', filename='Banner_CLAN.jpeg') }}">
+  <meta property="og:type" content="website">
+
+  <!-- JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "NGO",
+    "name": "Fundación CLAN",
+    "url": "{{ request.url_root|trim }}fundacion",
+    "logo": "{{ url_for('static', filename='logo_REV.png') }}",
+    "sameAs": ["https://www.facebook.com/","https://www.instagram.com/","https://www.linkedin.com/"],
+    "areaServed": "CO",
+    "missionStatement": "Impulsar el talento académico y ofrecer apoyo integral a personas de bajos recursos."
+  }
+  </script>
+
+  <!-- FRANJA DE VERIFICACIÓN (quítala cuando confirmes) -->
+  <style>
+    #fundacion-debugbar{
+      position:fixed; inset:auto 0 0 0; z-index:9999;
+      background:#7a00ff; color:#fff; font:700 14px/1.2 system-ui, Arial;
+      text-align:center; padding:.4rem .6rem; letter-spacing:.3px;
+      box-shadow:0 -6px 16px rgba(0,0,0,.35);
+    }
+  </style>
 </head>
 <body>
 
-    <!-- Fondo fijo + cortina -->
+  <div id="fundacion-debugbar">FUNDACIÓN CLAN — plantilla & CSS cargando OK ✅ (quita esta franja en fundacion.html)</div>
+
+  <!-- Fondo futurista -->
   <div class="bg" aria-hidden="true">
     <div class="bg-image"></div>
     <div class="bg-overlay"></div>
+    <div class="grid-glow"></div>
   </div>
-  <div class="site">
+
+  <!-- id raíz para escopar estilos -->
+  <div class="site" id="fundacion-root">
     <header class="hero">
       <div class="overlay">
         <div class="hero-content">
+          <h1 class="headline">
+            Educación que <span class="accent">transforma</span> vidas
+          </h1>
+          <p class="subhead">
+            Mentorías, becas, asesoría y tecnología social para que más jóvenes y familias construyan su futuro. ¡Sumemos fuerzas!
+          </p>
+          <div class="cta-row">
+            <a class="btn primary" href="https://wa.me/573222473405?text=Hola%2C%20quiero%20orientaci%C3%B3n%20acad%C3%A9mica" target="_blank" rel="noopener">Agendar orientación</a>
+            <a class="btn ghost" href="#programas">Ver programas</a>
+            <a class="btn donate" href="https://wa.me/573222473405?text=Hola%2C%20quiero%20donar%20a%20la%20Fundaci%C3%B3n%20CLAN" target="_blank" rel="noopener">Donar</a>
+          </div>
         </div>
       </div>
-      <img src="{{ url_for('static', filename='Banner_CLAN.jpeg') }}" alt="Banner" class="banner-image">
-      <!-- SLIDER -->
-      <section class="slider">
-        <button class="arrow prev">&lsaquo;</button>
+
+      <!-- Banner -->
+      <img src="{{ url_for('static', filename='Banner_CLAN.jpeg') }}" alt="Fundación CLAN - Educación y Oportunidad" class="banner-image">
+
+      <!-- SLIDER: Programas -->
+      <section class="slider" id="programas" aria-label="Programas destacados">
+        <button class="arrow prev" aria-label="Programa anterior">&lsaquo;</button>
         <div class="slider-track">
-          <div class="slide">Contenido 1</div>
-          <div class="slide">Contenido 2</div>
-          <div class="slide">Contenido 3</div>
-          <div class="slide">Contenido 4</div>
-          <div class="slide">Contenido 5</div>
-          <div class="slide">Contenido 6</div>
-          <!-- ...añade más .slide según necesites -->
+          <div class="slide">Becas &amp; estímulos</div>
+          <div class="slide">Mentorías STEM</div>
+          <div class="slide">Lectoescritura &amp; Idiomas</div>
+          <div class="slide">Habilidades para la vida</div>
+          <div class="slide">Alfabetización digital</div>
+          <div class="slide">Empleabilidad &amp; Emprendimiento</div>
         </div>
-        <button class="arrow next">&rsaquo;</button>
+        <button class="arrow next" aria-label="Programa siguiente">&rsaquo;</button>
       </section>
     </header>
 
-
     <main class="main-content">
-      <section id="dynamic-panel" class="content-panel" aria-live="polite">
-        <h2 id="panel-title">Contenido 1</h2>
+      <section id="dynamic-panel" class="content-panel card" aria-live="polite">
+        <h2 id="panel-title">Becas & estímulos</h2>
         <div id="panel-body">
-          <p>Este es el detalle del Contenido 1. Cámbialo a tu gusto.</p>
+          <ul class="bullets">
+            <li>Convocatorias trimestrales para primaria, bachillerato y educación superior.</li>
+            <li>Acompañamiento en postulación y carta de motivación.</li>
+            <li>Bolsa semilla para transporte, materiales y conectividad.</li>
+          </ul>
+          <div class="panel-ctas">
+            <a class="btn primary sm" href="https://wa.me/573222473405?text=Quiero%20postular%20a%20beca" target="_blank" rel="noopener">Postular a beca</a>
+            <a class="btn ghost sm" href="#impacto">Ver impacto</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="button-container">
+        <a href="https://wa.me/573222473405?text=Hola%2C%20quiero%20agendar%20orientaci%C3%B3n" target="_blank" class="btn-agendar" rel="noopener">
+          Agendar orientación
+        </a>
+      </div>
+
+      <section class="impact" id="impacto" aria-label="Indicadores de impacto">
+        <h2 class="section-title">Impacto real</h2>
+        <div class="stats">
+          <div class="stat">
+            <span class="num" data-count="1200">0</span>
+            <span class="label">Mentorías brindadas</span>
+          </div>
+          <div class="stat">
+            <span class="num" data-count="350">0</span>
+            <span class="label">Becas otorgadas</span>
+          </div>
+          <div class="stat">
+            <span class="num" data-count="45">0</span>
+            <span class="label">Aliados &amp; colegios</span>
+          </div>
+          <div class="stat">
+            <span class="num" data-count="85">0</span>
+            <span class="label">% retención escolar</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="team" id="mentores">
+        <h2 class="section-title">Conoce a nuestros mentores</h2>
+
+        <div class="team-grid">
+          <article class="mentor-card reveal">
+            <div class="thumb">
+              <img src="{{ url_for('static', filename='abogados/claudia.png') }}" alt="Mentora Ana - STEM">
+            </div>
+            <div class="mentor-info">
+              <h3>Ana Torres</h3>
+              <p class="role">STEM • Robótica</p>
+              <p class="bio">Ingeniera electrónica, 8+ años enseñando robótica educativa y pensamiento computacional.</p>
+              <a class="mini-cta" target="_blank" rel="noopener"
+                 href="https://wa.me/573222473405?text=Quiero%20mentor%C3%ADa%20STEM%20con%20Ana">Agendar</a>
+            </div>
+          </article>
+
+          <article class="mentor-card reveal">
+            <div class="thumb">
+              <img src="{{ url_for('static', filename='abogados/abogado2.png') }}" alt="Mentor Carlos - Idiomas">
+            </div>
+            <div class="mentor-info">
+              <h3>Carlos Rojas</h3>
+              <p class="role">Idiomas • Inglés</p>
+              <p class="bio">Docente bilingüe. Preparación para entrevistas, TOEFL/IELTS y programas de intercambio.</p>
+              <a class="mini-cta" target="_blank" rel="noopener"
+                 href="https://wa.me/573222473405?text=Quiero%20mentor%C3%ADa%20de%20ingl%C3%A9s%20con%20Carlos">Agendar</a>
+            </div>
+          </article>
+
+          <article class="mentor-card reveal">
+            <div class="thumb">
+              <img src="{{ url_for('static', filename='abogados/abogado1.png') }}" alt="Mentora Laura - Habilidades">
+            </div>
+            <div class="mentor-info">
+              <h3>Laura Gómez</h3>
+              <p class="role">Habilidades para la vida</p>
+              <p class="bio">Psicopedagoga. Rutinas de estudio, manejo del tiempo y proyecto de vida.</p>
+              <a class="mini-cta" target="_blank" rel="noopener"
+                 href="https://wa.me/573222473405?text=Quiero%20mentor%C3%ADa%20con%20Laura">Agendar</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="vol-row" style="display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1rem;">
+          <a class="btn outline" target="_blank" rel="noopener"
+            href="https://wa.me/573222473405?text=Quiero%20ser%20mentor%2Fvoluntario">Ser mentor/voluntario</a>
+          <a class="btn donate" target="_blank" rel="noopener"
+            href="https://wa.me/573222473405?text=Quiero%20donar%20a%20la%20Fundaci%C3%B3n%20CLAN">Donar ahora</a>
         </div>
       </section>
     </main>
-    
-    <div class="button-container">
-      <a href="https://wa.me/573222473405?text=Hola%2C%20quiero%20agendar%20una%20cita%20jur%C3%ADdica" target="_blank" class="btn-agendar">
-        Agendar Cita
-      </a>
-    </div>
-
-    <section class="team" id="abogados">
-      <h2 class="section-title">CONOCE NUESTROS ABOGADOS</h2>
-
-      <div class="team-grid">
-
-        <article class="lawyer-card reveal">
-          <div class="thumb">
-            <img src="{{ url_for('static', filename='abogados/claudia.png') }}" alt="Abogada Claudia Niño">
-          </div>
-          <div class="lawyer-info">
-            <h3>Claudia Niño</h3>
-            <p class="role">Derecho de familia</p>
-            <p class="bio">10+ años en divorcios, custodias y cuotas alimentarias.</p>
-            <a class="mini-cta" target="_blank" href="https://wa.me/573222473405?text=Hola%2C%20quiero%20asesor%C3%ADa%20con%20Claudia">Contactar</a>
-          </div>
-        </article>
-
-        <article class="lawyer-card reveal">
-          <div class="thumb">
-            <img src="{{ url_for('static', filename='abogados/abogado2.png') }}" alt="Abogado Camilo Rojas">
-          </div>
-          <div class="lawyer-info">
-            <h3>Camilo Rojas</h3>
-            <p class="role">Derecho de familia</p>
-            <p class="bio">10+ años en divorcios, custodias y cuotas alimentarias.</p>
-            <a class="mini-cta" target="_blank" href="https://wa.me/573222473405?text=Hola%2C%20quiero%20asesor%C3%ADa%20con%20Camilo">Contactar</a>
-          </div>
-        </article>
-
-        <article class="lawyer-card reveal">
-          <div class="thumb">
-            <img src="{{ url_for('static', filename='abogados/abogado1.png') }}" alt="Abogada Laura Gómez">
-          </div>
-          <div class="lawyer-info">
-            <h3>Laura Gómez</h3>
-            <p class="role">Derecho de familia</p>
-            <p class="bio">10+ años en divorcios, custodias y cuotas alimentarias.</p>
-            <a class="mini-cta" target="_blank" href="https://wa.me/573222473405?text=Hola%2C%20quiero%20asesor%C3%ADa%20con%20Laura">Contactar</a>
-          </div>
-        </article>
-
-
-        <!-- Duplica más <article> según tu equipo -->
-      </div>
-    </section>
-
-
-
 
     <footer class="footer">
-      <p>© 2025 CLAN Abogados. Todos los derechos reservados.</p>
+      <p>© 2025 Fundación CLAN. Educación y Oportunidad.</p>
+      <nav class="footer-nav">
+        <a href="#programas">Programas</a>
+        <a href="#impacto">Impacto</a>
+        <a href="#mentores">Mentores</a>
+        <a target="_blank" rel="noopener"
+           href="https://wa.me/573222473405?text=Quiero%20contactarme%20con%20la%20Fundaci%C3%B3n">Contacto</a>
+      </nav>
     </footer>
- </div>
-<script>
-  // ----- Slider base -----
-  const track   = document.querySelector('.slider-track');
-  const slides  = Array.from(track.children);
-  const prevBtn = document.querySelector('.prev');
-  const nextBtn = document.querySelector('.next');
+  </div>
 
-  // Calcula ancho (incl. margen) de un slide:
-  const slideGap   = 20; // el margin-right que definiste
-  const slideWidth = slides[0].getBoundingClientRect().width + slideGap;
+  <!-- ======= JS ======= -->
+  <script>
+    // Slider
+    const track   = document.querySelector('.slider-track');
+    const slides  = Array.from(track.children);
+    const prevBtn = document.querySelector('.prev');
+    const nextBtn = document.querySelector('.next');
 
-  // ----- Panel dinámico -----
-  const panelTitle = document.getElementById('panel-title');
-  const panelBody  = document.getElementById('panel-body');
+    const slideGap = 20;
+    let slideWidth = slides[0].getBoundingClientRect().width + slideGap;
 
-  const contents = [
-    { title: 'Contenido 1', body: '<p>Detalle del Contenido 1: texto</p>' },
-    { title: 'Contenido 2', body: '<p>Detalle del Contenido 2: texto</p>' },
-    { title: 'Contenido 3', body: '<p>Detalle del Contenido 3: texto</p>' },
-    { title: 'Contenido 4', body: '<p>Detalle del Contenido 4: texto</p>' },
-    { title: 'Contenido 5', body: '<p>Detalle del Contenido 5: texto</p>' },
-    { title: 'Contenido 6', body: '<p>Detalle del Contenido 6: texto</p>' }
-  ];
+    // Panel dinámico
+    const panelTitle = document.getElementById('panel-title');
+    const panelBody  = document.getElementById('panel-body');
 
-  let index = 0;
+    const contents = [
+      { title: 'Becas & estímulos', body: `
+        <ul class="bullets">
+          <li>Convocatorias trimestrales (primaria, media y educación superior).</li>
+          <li>Mentoría para metas y ensayos de postulación.</li>
+          <li>Apoyos para transporte, datos y materiales.</li>
+        </ul>
+        <div class="panel-ctas">
+          <a class="btn primary sm" target="_blank" rel="noopener" href="https://wa.me/573222473405?text=Quiero%20postular%20a%20beca">Postular a beca</a>
+          <a class="btn ghost sm" href="#impacto">Ver impacto</a>
+        </div>` },
+      { title: 'Mentorías STEM', body: `
+        <ul class="bullets">
+          <li>Matemáticas, robótica, programación y ciencia de datos.</li>
+          <li>Rutas personalizadas por nivel y objetivos.</li>
+          <li>Talleres con kits de bajo costo y software libre.</li>
+        </ul>
+        <div class="panel-ctas">
+          <a class="btn primary sm" target="_blank" rel="noopener" href="https://wa.me/573222473405?text=Quiero%20mentor%C3%ADa%20STEM">Solicitar mentoría</a>
+        </div>` },
+      { title: 'Lectoescritura & idiomas', body: `
+        <ul class="bullets">
+          <li>Comprensión lectora y escritura académica.</li>
+          <li>Club de conversación en inglés (A1–B2).</li>
+          <li>Preparación de exámenes y entrevistas.</li>
+        </ul>
+        <div class="panel-ctas">
+          <a class="btn primary sm" target="_blank" rel="noopener" href="https://wa.me/573222473405?text=Quiero%20refuerzo%20en%20lectoescritura%20o%20ingl%C3%A9s">Unirme</a>
+        </div>` },
+      { title: 'Habilidades para la vida', body: `
+        <ul class="bullets">
+          <li>Hábitos de estudio y manejo del tiempo.</li>
+          <li>Inteligencia emocional y trabajo en equipo.</li>
+          <li>Orientación psicoeducativa y bienestar.</li>
+        </ul>
+        <div class="panel-ctas">
+          <a class="btn primary sm" target="_blank" rel="noopener" href="https://wa.me/573222473405?text=Quiero%20habilidades%20para%20la%20vida">Agendar taller</a>
+        </div>` },
+      { title: 'Alfabetización digital', body: `
+        <ul class="bullets">
+          <li>Ofimática, internet seguro y ciudadanía digital.</li>
+          <li>Portafolio en la nube para tareas y empleo.</li>
+          <li>Uso responsable de IA generativa en estudio.</li>
+        </ul>
+        <div class="panel-ctas">
+          <a class="btn primary sm" target="_blank" rel="noopener" href="https://wa.me/573222473405?text=Quiero%20alfabetizaci%C3%B3n%20digital">Inscribirme</a>
+        </div>` },
+      { title: 'Empleabilidad & emprendimiento', body: `
+        <ul class="bullets">
+          <li>Hoja de vida, pitch y simulación de entrevistas.</li>
+          <li>Educación financiera básica y modelos de negocio.</li>
+          <li>Conexiones con aliados y ferias de empleo.</li>
+        </ul>
+        <div class="panel-ctas">
+          <a class="btn primary sm" target="_blank" rel="noopener" href="https://wa.me/573222473405?text=Quiero%20mejorar%20mi%20empleabilidad">Mejorar perfil</a>
+        </div>` }
+    ];
 
-  function moveTo(idx) {
-    track.style.transform = `translateX(-${idx * slideWidth}px)`;
-  }
+    let index = 0;
 
-  function setActive(idx){
-    slides.forEach(s => s.classList.remove('active'));
-    if (slides[idx]) slides[idx].classList.add('active');
-  }
+    function moveTo(idx) { track.style.transform = `translateX(-${idx * slideWidth}px)`; }
+    function setActive(idx){ slides.forEach(s => s.classList.remove('active')); slides[idx] && slides[idx].classList.add('active'); }
 
-  // ---- Animación del panel en cada cambio ----
-  function animatePanel() {
-    // Reinicia animaciones del título
-    panelTitle.classList.remove('animate-enter');
-    void panelTitle.offsetWidth; // reflow para reiniciar animación
-    panelTitle.classList.add('animate-enter');
-
-    // Reinicia y escalona hijos del body
-    const kids = Array.from(panelBody.children);
-    kids.forEach(el => {
-      el.classList.remove('stagger-in');
-      el.style.animationDelay = '0s';
-    });
-    void panelBody.offsetWidth; // reflow
-    kids.forEach((el, i) => {
-      el.style.animationDelay = `${i * 0.08}s`; // escalonado
-      el.classList.add('stagger-in');
-    });
-
-    // Si no hay hijos (puro texto), anima el contenedor
-    if (!kids.length) {
-      panelBody.classList.remove('animate-enter');
+    function animatePanel() {
+      panelTitle.classList.remove('animate-enter'); void panelTitle.offsetWidth; panelTitle.classList.add('animate-enter');
+      const kids = Array.from(panelBody.children);
+      kids.forEach(el => { el.classList.remove('stagger-in'); el.style.animationDelay = '0s'; });
       void panelBody.offsetWidth;
-      panelBody.classList.add('animate-enter');
+      kids.forEach((el, i) => { el.style.animationDelay = `${i * 0.08}s`; el.classList.add('stagger-in'); });
+      if (!kids.length) { panelBody.classList.remove('animate-enter'); void panelBody.offsetWidth; panelBody.classList.add('animate-enter'); }
     }
-  }
-
-  function updatePanel(idx) {
-    const c = contents[idx] || { title: `Contenido ${idx+1}`, body: `<p>Contenido ${idx+1}</p>` };
-    panelTitle.textContent = c.title;
-    panelBody.innerHTML = c.body;
-    animatePanel();
-
-    // En móviles, baja suavemente al panel
-    if (window.matchMedia('(max-width: 768px)').matches) {
-      document.getElementById('dynamic-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    function updatePanel(idx) {
+      const c = contents[idx] || { title: `Programa ${idx+1}`, body: `<p>Programa ${idx+1}</p>` };
+      panelTitle.textContent = c.title;
+      panelBody.innerHTML = c.body;
+      animatePanel();
+      if (window.matchMedia('(max-width: 768px)').matches) {
+        document.getElementById('dynamic-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     }
-  }
 
-  // Click en flechas
-  prevBtn.addEventListener('click', () => {
-    index = (index === 0) ? slides.length - 1 : index - 1;
-    moveTo(index); setActive(index); updatePanel(index);
-  });
-  nextBtn.addEventListener('click', () => {
-    index = (index === slides.length - 1) ? 0 : index + 1;
-    moveTo(index); setActive(index); updatePanel(index);
-  });
+    prevBtn.addEventListener('click', () => { index = (index === 0) ? slides.length - 1 : index - 1; moveTo(index); setActive(index); updatePanel(index); });
+    nextBtn.addEventListener('click', () => { index = (index === slides.length - 1) ? 0 : index + 1; moveTo(index); setActive(index); updatePanel(index); });
+    slides.forEach((slide, i) => slide.addEventListener('click', () => { index = i; moveTo(index); setActive(index); updatePanel(index); }));
 
-  // Click en cada slide
-  slides.forEach((slide, i) => {
-    slide.addEventListener('click', () => {
-      index = i;
-      moveTo(index); setActive(index); updatePanel(index);
-    });
-  });
-
-  // Deep-link opcional: #c1, #c2, etc.
-  const hash = location.hash.match(/^#c(\d+)$/i);
-  if (hash) {
-    const target = Math.max(0, Math.min(slides.length - 1, parseInt(hash[1], 10) - 1));
-    index = target;
-  }
-
-  // Estado inicial
-  moveTo(index);
-  setActive(index);
-  updatePanel(index);
-</script>
-
-<script>
-// Animación al hacer scroll (tarjetas de abogados)
-const revealEls = document.querySelectorAll('.reveal');
-const obs = new IntersectionObserver((entries)=>{
-  entries.forEach(e=>{
-    if(e.isIntersecting){
-      e.target.classList.add('in');
-      obs.unobserve(e.target);
-    }
-  });
-}, { threshold: 0.15 });
-revealEls.forEach(el=>obs.observe(el));
-</script>
-<script>
-  // Cortina que sube con el scroll (solo cambia el alpha)
-  const overlay = document.querySelector('.bg-overlay');
-
-  // Easing suave (S-curve)
-  const ease = t => t * t * (3 - 2 * t);
-
-  function setOverlay() {
-    const doc = document.documentElement;
-    const max = Math.max(1, doc.scrollHeight - window.innerHeight);
-    const p = Math.min(1, window.scrollY / max);       // 0..1
-    const a = ease(p) * parseFloat(getComputedStyle(document.documentElement)
-             .getPropertyValue('--overlay-max') || 0.78);
-    overlay.style.backgroundColor = `rgba(18,20,22, ${a})`;
-  }
-
-  // rAF para performance
-  let ticking = false;
-  window.addEventListener('scroll', () => {
-    if (!ticking) {
-      requestAnimationFrame(() => { setOverlay(); ticking = false; });
-      ticking = true;
-    }
-  }, { passive: true });
-
-  // Ajusta al cargar y al redimensionar
-  window.addEventListener('load', setOverlay);
-  window.addEventListener('resize', setOverlay);
-</script>
-<script>
-  // ===== Autoplay + Swipe (mobile friendly) =====
-  (function () {
-    const slider   = document.querySelector('.slider');
-    const track    = document.querySelector('.slider-track');
-    const slides   = Array.from(track.children);
-    const nextBtn  = document.querySelector('.next');
-    const prevBtn  = document.querySelector('.prev');
-    if (!slider || !track || !slides.length) return;
-
-    // --- helpers de medidas (soporta rotación / resize) ---
-    let slideWidth = 0;
-    function computeMeasures(){
+    window.addEventListener('resize', () => {
       const style = getComputedStyle(slides[0]);
       const gap = parseFloat(style.marginRight) || 0;
       slideWidth = slides[0].getBoundingClientRect().width + gap;
-      // reajusta posición actual tras resize
       moveTo(index);
-    }
-    window.addEventListener('resize', () => {
-      // throttle con rAF para rendimiento
-      if (resizeTick) return;
-      resizeTick = true;
-      requestAnimationFrame(() => { computeMeasures(); resizeTick = false; });
-    });
-    let resizeTick = false;
-    computeMeasures();
-
-    // --- autoplay con pausas inteligentes ---
-    let interval = null;
-    const INTERVAL_MS = 3000;
-
-    function start() {
-      stop();
-      interval = setInterval(() => nextBtn.click(), INTERVAL_MS);
-    }
-    function stop() {
-      if (interval) { clearInterval(interval); interval = null; }
-    }
-    function restart(){ start(); }
-
-    // Pausa cuando no está visible
-    const io = new IntersectionObserver(([entry]) => {
-      entry && entry.isIntersecting ? start() : stop();
-    }, { threshold: 0.25 });
-    io.observe(slider);
-
-    // Pausa si la pestaña está oculta
-    document.addEventListener('visibilitychange', () => {
-      document.hidden ? stop() : start();
     });
 
-    // Reinicia temporizador si el usuario interactúa (clic/touch)
-    ['click','touchstart'].forEach(ev => {
-      slider.addEventListener(ev, () => { restart(); }, { passive: true });
-    });
+    const hash = location.hash && location.hash.match(/^#c(\d+)$/i);
+    if (hash) { const target = Math.max(0, Math.min(slides.length - 1, parseInt(hash[1], 10) - 1)); index = target; }
 
-    // --- gestos de swipe en móvil ---
-    let startX = 0, startY = 0, swiping = false;
+    moveTo(index); setActive(index); updatePanel(index);
+  </script>
 
-    slider.addEventListener('touchstart', (e) => {
-      if (!e.touches || !e.touches[0]) return;
-      startX = e.touches[0].clientX;
-      startY = e.touches[0].clientY;
-      swiping = false;
-      stop(); // no pelear con el usuario
-    }, { passive: true });
+  <!-- Reveal on scroll -->
+  <script>
+    const revealEls = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el=>obs.observe(el));
+  </script>
 
-    slider.addEventListener('touchmove', (e) => {
-      if (!e.touches || !e.touches[0]) return;
-      const dx = e.touches[0].clientX - startX;
-      const dy = e.touches[0].clientY - startY;
-      // activa swipe solo si el movimiento horizontal domina
-      if (!swiping && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-        swiping = true;
-        // prevenimos scroll horizontal accidental si ya es swipe
-        e.preventDefault();
-      }
-    }, { passive: false });
-
-    slider.addEventListener('touchend', (e) => {
-      if (!e.changedTouches || !e.changedTouches[0]) { start(); return; }
-      const dx = e.changedTouches[0].clientX - startX;
-      const threshold = Math.min(60, slideWidth * 0.15); // sensible pero no exagerado
-      if (swiping) {
-        if (dx <= -threshold) { nextBtn.click(); }
-        else if (dx >= threshold) { prevBtn.click(); }
-      }
-      start(); // reanuda autoplay
-    });
-
-    // Arranque
-    start();
-
-    // IMPORTANTE: usa las funciones existentes de tu slider
-    // (asumimos que tienes 'moveTo' e 'index' en scope global)
-    // Si no, ajusta: track.style.transform = `translateX(-${index * slideWidth}px)`;
-    window.addEventListener('load', computeMeasures);
-  })();
-</script>
-<script>
-  // Activa/desactiva el auto-scroll en móvil
-  const AUTO_SCROLL_MOBILE = false;
-
-  function updatePanel(idx) {
-    const c = contents[idx] || { title: `Contenido ${idx+1}`, body: `<p>Contenido ${idx+1}</p>` };
-    panelTitle.textContent = c.title;
-    panelBody.innerHTML = c.body;
-    animatePanel();
-
-    // Solo si quieres que en móvil haga scroll automático
-    if (AUTO_SCROLL_MOBILE && window.matchMedia('(max-width: 768px)').matches) {
-      document.getElementById('dynamic-panel')
-        .scrollIntoView({ behavior: 'smooth', block: 'start' });
+  <!-- Cortina del fondo -->
+  <script>
+    const overlay = document.querySelector('.bg-overlay');
+    const ease = t => t * t * (3 - 2 * t);
+    let ticking = false;
+    function setOverlay() {
+      const doc = document.documentElement;
+      const max = Math.max(1, doc.scrollHeight - window.innerHeight);
+      const p = Math.min(1, window.scrollY / max);
+      const a = ease(p) * parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--overlay-max') || 0.78);
+      overlay.style.backgroundColor = `rgba(10,12,16, ${a})`;
     }
-  }
-</script>
+    window.addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(() => { setOverlay(); ticking = false; }); ticking = true; } }, { passive: true });
+    window.addEventListener('load', setOverlay);
+    window.addEventListener('resize', setOverlay);
+  </script>
 
-
-
+  <!-- Contador animado -->
+  <script>
+    const nums = document.querySelectorAll('.num');
+    const ioNums = new IntersectionObserver((entries)=>{
+      entries.forEach(({isIntersecting, target})=>{
+        if(!isIntersecting) return;
+        const goal = parseInt(target.dataset.count,10) || 0;
+        const duration = 1200;
+        const start = performance.now();
+        function tick(now){
+          const p = Math.min(1, (now - start)/duration);
+          target.textContent = Math.floor(goal * (p<0.5 ? 2*p*p : -1+(4-2*p)*p));
+          if(p<1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+        ioNums.unobserve(target);
+      });
+    }, {threshold: 0.4});
+    nums.forEach(n=>ioNums.observe(n));
+  </script>
 </body>
 </html>
