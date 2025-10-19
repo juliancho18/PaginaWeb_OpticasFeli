@@ -146,7 +146,23 @@
   </header>
 
   <main>
-    <section class="hero">
+  <section class="hero">
+    <!-- Columna izquierda: imagen centrada -->
+    <div class="hero-media">
+      <figure class="media-frame">
+        <img
+          class="hero-img"
+          src="{{ url_for('static', filename='static/claudianinofondo.png') }}"
+          alt="Atención legal profesional"
+          loading="eager"
+          decoding="async"
+        />
+        <figcaption class="sr-only">Equipo jurídico en sesión de trabajo</figcaption>
+      </figure>
+    </div>
+
+    <!-- Columna derecha: lo que ya existía (panel + sellos) -->
+    <div class="hero-stack">
       <div class="panel">
         <h1>{{ eslogan or "Tu caso, resuelto con precisión" }}</h1>
         <p class="lead">Estrategia, claridad y acción. Te acompañamos desde la primera consulta hasta la solución definitiva, con transparencia y enfoque en resultados.</p>
@@ -156,7 +172,6 @@
           <span class="badge">+ Lenguaje claro</span>
         </div>
         <div class="cta" role="group" aria-label="Acciones principales">
-          <!-- BOTÓN 2: Ver servicios -->
           <a class="btn" href="{{ url_for('servicios') }}">
             <span>Ver servicios</span>
             <span class="hint">Civil, laboral, penal…</span>
@@ -168,23 +183,25 @@
         </div>
       </div>
 
+      <!-- Tarjetas de confianza (las que tenías en el <aside class="side">) -->
       <aside class="side">
         <div class="seal">
-          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2l3 6 6 .9-4.5 4.4L17.8 20 12 16.9 6.2 20l1.3-6.7L3 8.9 9 8l3-6z" stroke="#7cf3ff" stroke-width="1.2"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l3 6 6 .9-4.5 4.4L17.8 20 12 16.9 6.2 20l1.3-6.7L3 8.9 9 8l3-6z" stroke="#7cf3ff" stroke-width="1.2"/></svg>
           <div>
             <div style="font-weight:600">Confianza verificada</div>
             <div class="muted">Atención personalizada y cumplimiento estricto de la ética profesional.</div>
           </div>
         </div>
         <div class="seal">
-          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#7c8cff" stroke-width="1.2"/><path d="M8 12h8M12 8v8" stroke="#7c8cff" stroke-width="1.2" stroke-linecap="round"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#7c8cff" stroke-width="1.2"/><path d="M8 12h8M12 8v8" stroke="#7c8cff" stroke-width="1.2" stroke-linecap="round"/></svg>
           <div>
             <div style="font-weight:600">Soluciones claras</div>
             <div class="muted">Explicamos escenarios y costos antes de iniciar cualquier gestión.</div>
           </div>
         </div>
       </aside>
-    </section>
+    </div>
+  </section>
   </main>
 
   <footer>
