@@ -5,123 +5,223 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{{ titulo or "Estudio Jurídico" }}</title>
   <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='pitbull.ico') }}">
-  <meta name="description" content="Asesoría legal moderna, ágil y confiable. Agenda tu consulta o explora nuestros servicios."/>
+  <!-- Fuentes futuristas -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Audiowide&display=swap" rel="stylesheet">
+  <!-- Preload para verificar rutas -->
+  <link rel="preload" as="image" href="{{ url_for('static', filename='static/ajedrez.jpg') }}">
+  <link rel="preload" as="image" href="{{ url_for('static', filename='static/claudianinofondo.png') }}">
+
   <style>
     :root{
-      --bg:#0b0d12;            /* Base fondo */
-      --panel:#0f121a;         /* Panel cards */
-      --ink:#dfe6f0;           /* Texto principal */
-      --muted:#93a0b4;         /* Texto tenue */
-      --brand:#7c8cff;         /* Acento frío */
-      --brand-2:#7cf3ff;       /* Acento cian */
-      --grid:#1a2030;          /* Líneas de rejilla */
-      --ring: rgba(124, 243, 255, .35);
+      --bg:#070707; --panel:#0c0e12; --ink:#e9eef6; --muted:#9aa6bc;
+      --brand:#c6a56b; --brand-2:#e2c995; --ring:rgba(198,165,107,.35); --grid:#10151f;
+      --bg-img:url('{{ url_for("static", filename="static/ajedrez.jpg") }}');
     }
     *{box-sizing:border-box}
     html,body{height:100%}
     body{
-      margin:0; color:var(--ink); background: var(--bg);
-      font: 400 16px/1.6 ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
-      display:grid; place-items:center;
-      overflow:hidden;
+      margin:0; color:var(--ink); background:var(--bg);
+      font:400 16px/1.6 ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      display:grid; grid-template-rows:auto 1fr auto; overflow-x:hidden;
     }
 
-    /* Fondo futurista: gradiente + rejilla sutil + brillo radial */
-    .scene{
-      position:fixed; inset:0; pointer-events:none; z-index:-2;
-      background:
-        radial-gradient(1200px 600px at 70% -10%, rgba(124,195,255,.08), transparent 60%),
-        radial-gradient(1000px 500px at 20% 110%, rgba(124,243,255,.06), transparent 55%),
-        linear-gradient(180deg, #0b0d12 0%, #0b0d12 40%, #0b0d12 100%);
+    /* ===== Fondo ajedrez + cortina ===== */
+    .bg{ position:fixed; inset:0; z-index:-3; }
+    .bg-image{
+      position:absolute; inset:0; z-index:-3;
+      background-image:var(--bg-img);
+      background-repeat:no-repeat; background-position:center; background-size:contain;
+      filter:brightness(.35) blur(2px) saturate(.95);
     }
     .grid{
-      position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.45;
-      background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-      background-size: 40px 40px, 40px 40px;
-      mask-image: radial-gradient(900px 520px at 50% 30%, #000 45%, transparent 100%);
+      position:fixed; inset:0; z-index:-2; pointer-events:none; opacity:.28;
+      background-image:linear-gradient(var(--grid)1px,transparent 1px),
+                       linear-gradient(90deg,var(--grid)1px,transparent 1px);
+      background-size:60px 60px,60px 60px;
+      mask-image:radial-gradient(900px 520px at 50% 30%,#000 45%,transparent 100%);
+    }
+    .bg-overlay{
+      position:fixed; inset:0; z-index:-1; pointer-events:none;
+      background:
+        radial-gradient(1200px 600px at 70% -10%, rgba(198,165,107,.10), transparent 60%),
+        radial-gradient(1000px 500px at 20% 110%, rgba(226,201,149,.08), transparent 55%),
+        rgba(7,7,7,.40);
+      animation:breathe 10s ease-in-out infinite;
+    }
+    @keyframes breathe{
+      0%{background-color:rgba(7,7,7,.38)}
+      50%{background-color:rgba(7,7,7,.52)}
+      100%{background-color:rgba(7,7,7,.38)}
     }
 
+    /* ===== Header + Marquesina ===== */
     header{
-      position:fixed; top:0; left:0; right:0; height:64px; display:flex; align-items:center; gap:14px;
-      padding:0 18px; background: linear-gradient(to bottom, rgba(11,13,18,.85), rgba(11,13,18,.55), transparent);
-      backdrop-filter: blur(6px);
-      border-bottom: 1px solid rgba(124,140,255,.08);
+      position:sticky; top:0; z-index:10;
+      background:linear-gradient(to bottom,rgba(7,7,7,.92),rgba(7,7,7,.65),transparent);
+      backdrop-filter:blur(6px);
+      border-bottom:1px solid rgba(198,165,107,.28);
+      padding:10px 18px 10px;
+      overflow:hidden;            /* evita desbordes del título */
     }
     .brand{display:flex; align-items:center; gap:10px}
-    .brand svg{width:28px; height:28px; filter: drop-shadow(0 0 10px rgba(124,243,255,.15));}
-    .brand .t1{font-weight:600; letter-spacing:.4px}
+    .brand svg{width:28px; height:28px; filter:drop-shadow(0 0 10px rgba(198,165,107,.22))}
+    .brand .t1{font-weight:700; letter-spacing:.4px}
     .brand .t2{color:var(--muted); font-size:.9rem}
 
-    main{max-width:980px; width:100%; padding:120px 20px 80px;}
-
-    .hero{
-      display:grid; grid-template-columns:1.2fr .8fr; gap:28px; align-items:center;
+    /* ===== TÍTULO FUTURISTA con “cortina” dorados/blanco ===== */
+    .titulo-futurista{
+      max-width: 96%;
+      margin: 6px auto 4px;
+      line-height: 1.12;
+      overflow: hidden;                /* nunca scroll */
+      text-align: center;
+      text-transform: uppercase;
+      font-family: 'Audiowide','Orbitron',ui-sans-serif,system-ui;
+      font-weight: 400;                /* Audiowide es display */
+      letter-spacing: 1px;
+      /* tamaño ajustado para evitar scroll horizontal en cualquier ancho */
+      font-size: clamp(20px, 4.2vw, 40px);
+      /* Gradiente ancho que se desliza: cada letra cambia progresivamente */
+      background-image: linear-gradient(
+        90deg,
+        #ffffff 0%,
+        #f8f3e3 10%,
+        #eeddb4 22%,
+        #e2c995 34%,
+        #d6b879 48%,
+        #c6a56b 62%,
+        #e2c995 76%,
+        #f8f3e3 88%,
+        #ffffff 100%
+      );
+      background-size: 500% 100%;
+      background-position: 0% 50%;
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 14px rgba(198,165,107,.18);
+      animation: curtainSlide 45s linear infinite; /* muy lento y continuo */
     }
-    @media (max-width:900px){.hero{grid-template-columns:1fr;}}
+    @keyframes curtainSlide{
+      from{ background-position: 0% 50%; }
+      to  { background-position: 100% 50%; }
+    }
+
+    .top-marquee{
+      position:relative; overflow:hidden; white-space:nowrap;
+      border:1px solid rgba(198,165,107,.28);
+      background:linear-gradient(180deg, rgba(198,165,107,.12), rgba(198,165,107,.06));
+      color:#f8ecd1; border-radius:10px; margin-top:8px;
+    }
+    .top-marquee .track{
+      display:inline-block; padding:6px 0;
+      will-change:transform; animation:mscroll 22s linear infinite;
+    }
+    .top-marquee .bullet{color:var(--brand-2); margin:0 .8rem}
+    @keyframes mscroll{from{transform:translateX(0)} to{transform:translateX(-50%)}}
+
+    main{max-width:1100px; width:100%; padding:22px 20px 80px; margin:0 auto;}
+
+    /* ===== Hero ===== */
+    .hero{display:grid; grid-template-columns:1.25fr .9fr; gap:32px; align-items:center;}
+    @media (max-width:980px){ .hero{grid-template-columns:1fr; gap:22px;} }
 
     .panel{
-      background: linear-gradient(180deg, rgba(15,18,26,.8), rgba(15,18,26,.65));
-      border:1px solid rgba(124, 243, 255, .10);
+      background:linear-gradient(180deg,rgba(20,24,32,.86),rgba(20,24,32,.66));
+      border:1px solid rgba(198,165,107,.24);
       border-radius:20px; padding:28px; position:relative; overflow:hidden;
-      box-shadow: 0 10px 30px rgba(0,0,0,.35), inset 0 0 0 1px rgba(124,140,255,.06);
+      box-shadow:0 10px 30px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.05);
     }
-    .panel::after{ /* borde de luz */
+    .panel::after{
       content:""; position:absolute; inset:-1px; border-radius:20px; pointer-events:none;
-      background: conic-gradient(from 0deg at 50% 50%, rgba(124,243,255,0.15), rgba(124,140,255,0.12), rgba(0,0,0,0) 35%, rgba(0,0,0,0) 65%, rgba(124,243,255,0.15));
-      mask: linear-gradient(#000, #000) content-box, linear-gradient(#000, #000);
-      -webkit-mask-composite: xor; mask-composite: exclude; padding:1px;
+      background:conic-gradient(from 0deg at 50% 50%, rgba(198,165,107,.28), rgba(226,201,149,.18), rgba(0,0,0,0) 35%, rgba(0,0,0,0) 65%, rgba(198,165,107,.28));
+      mask:linear-gradient(#000,#000) content-box, linear-gradient(#000,#000);
+      -webkit-mask-composite:xor; mask-composite:exclude; padding:1px;
     }
-
-    h1{margin:.2rem 0 0; font-weight:700; font-size: clamp(28px, 5vw, 44px); line-height:1.15}
-    p.lead{margin:.6rem 0 1.2rem; color:var(--muted); font-size: clamp(15px, 3.2vw, 18px)}
-
-    .badges{display:flex; flex-wrap:wrap; gap:10px; margin: 14px 0 8px}
-    .badge{font-size:.8rem; color:#b7c4d9; padding:6px 10px; border:1px solid rgba(124,243,255,.14); border-radius:999px; background:rgba(124,140,255,.06)}
-
-    .cta{display:flex; gap:14px; margin-top:18px; flex-wrap:wrap}
+    h1{margin:.2rem 0 0; font-weight:800; font-size:clamp(30px,5.2vw,46px); line-height:1.15}
+    p.lead{margin:.6rem 0 1.2rem; color:var(--muted); font-size:clamp(15px,3.2vw,18px)}
+    .badges{display:flex; flex-wrap:wrap; gap:10px; margin:14px 0 8px}
+    .badge{font-size:.82rem; color:#f6eddc; padding:6px 10px; border:1px solid rgba(198,165,107,.35); border-radius:999px; background:rgba(198,165,107,.14)}
+    .cta{display:flex; gap:12px; margin-top:16px; flex-wrap:wrap}
     .btn{
-      --outline: rgba(124,243,255,.25);
-      --bgbtn: linear-gradient(180deg, rgba(124,140,255,.16), rgba(38,44,73,.6));
-      --bgbtn-hover: linear-gradient(180deg, rgba(124,243,255,.2), rgba(38,44,73,.66));
+      border:1px solid rgba(198,165,107,.38);
       display:inline-flex; align-items:center; justify-content:center; gap:10px;
-      padding:13px 18px; border-radius:14px; border:1px solid var(--outline); text-decoration:none; color:var(--ink);
-      background: var(--bgbtn);
-      box-shadow: inset 0 0 0 1px rgba(124,140,255,.06), 0 6px 18px rgba(0,0,0,.35);
-      transition: transform .15s ease, background .2s ease, box-shadow .2s ease;
+      padding:12px 18px; border-radius:14px; color:var(--ink); text-decoration:none;
+      background:linear-gradient(180deg, rgba(198,165,107,.18), rgba(21,26,34,.7));
+      box-shadow:inset 0 0 0 1px rgba(255,255,255,.05), 0 6px 18px rgba(0,0,0,.4);
+      transition:transform .15s, background .2s, box-shadow .2s;
     }
-    .btn:hover{ background: var(--bgbtn-hover); box-shadow: 0 10px 24px rgba(124,243,255,.10), inset 0 0 0 1px rgba(124,243,255,.18); transform: translateY(-1px);}
-    .btn:active{ transform: translateY(0);}
-    .btn.primary{ border-color: rgba(124,140,255,.35);}
-    .btn .hint{font-size:.88rem; color:#cfe7ff; opacity:.85}
-
-    /* Tarjeta lateral con sello de confianza */
-    .side{
-      display:grid; gap:12px; align-content:start; height:100%;
-    }
-    .seal{
-      display:flex; align-items:center; gap:12px; padding:12px 14px; border-radius:14px;
-      background:linear-gradient(180deg, rgba(18,22,33,.85), rgba(18,22,33,.6));
-      border:1px solid rgba(124,243,255,.12);
-    }
-    .seal svg{width:22px; height:22px}
+    .btn:hover{ transform:translateY(-1px); background:linear-gradient(180deg, rgba(226,201,149,.22), rgba(21,26,34,.75)); box-shadow:0 10px 24px rgba(198,165,107,.18) }
     .muted{color:var(--muted)}
 
-    /* Micro-animación en foco accesible */
-    .btn:focus{outline: 2px solid transparent; box-shadow: 0 0 0 4px var(--ring)}
+    .side{display:grid; gap:12px; align-content:start; height:100%;}
+    .seal{
+      display:flex; align-items:center; gap:12px; padding:12px 14px; border-radius:14px;
+      background:linear-gradient(180deg, rgba(20,24,32,.85), rgba(20,24,32,.6));
+      border:1px solid rgba(198,165,107,.24);
+    }
+    .seal svg{width:22px; height:22px}
 
-    /* Footer mini */
-    footer{position:fixed; bottom:0; left:0; right:0; padding:10px 18px; font-size:.86rem; color:var(--muted); display:flex; justify-content:space-between; align-items:center; background:linear-gradient(to top, rgba(11,13,18,.8), transparent)}
+    /* ===== Foto grande (ahora se ve COMPLETA) + animación ===== */
+    .hero-media{min-height:360px; display:grid; place-items:center;}
+    .media-frame{
+      width:min(98%, 720px);
+      max-height:70vh;                       /* altura segura en viewport */
+      margin:0;
+      border-radius:24px; overflow:hidden; position:relative;
+      display:flex; align-items:center; justify-content:center; /* centra la imagen */
+      background:linear-gradient(180deg, rgba(21,26,34,.65), rgba(21,26,34,.45));
+      border:1px solid rgba(198,165,107,.32);
+      box-shadow:0 18px 42px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.05);
+      transform:perspective(1200px) rotateX(0deg) rotateY(0deg);
+      transition:filter .2s ease;
+    }
+    /* halo + barrido */
+    .media-frame::before{
+      content:""; position:absolute; inset:-15%; border-radius:32px; z-index:0;
+      background:
+        radial-gradient(60% 60% at 50% 40%, rgba(198,165,107,.22), transparent 60%),
+        conic-gradient(from 0deg, rgba(198,165,107,.22), rgba(226,201,149,.14), rgba(0,0,0,0) 35%, rgba(0,0,0,0) 65%, rgba(198,165,107,.22));
+      filter:blur(14px) saturate(1.05);
+      animation:spinHalo 18s linear infinite;
+    }
+    @keyframes spinHalo{to{transform:rotate(360deg)}}
+    .media-frame::after{
+      content:""; position:absolute; left:-40%; right:-40%; top:-20%; height:45%; transform:rotate(-8deg);
+      background:linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,0));
+      mix-blend-mode:screen; z-index:2; animation:sweep 6s ease-in-out infinite;
+    }
+    @keyframes sweep{0%,20%{transform:translateY(-140%) rotate(-8deg);opacity:0}35%{opacity:1}60%,100%{transform:translateY(220%) rotate(-8deg);opacity:0}}
+    .hero-img{
+      position:relative; z-index:1; display:block;
+      width:100%; height:auto;                 /* << muestra toda la imagen */
+      max-height:calc(70vh - 20px);
+      object-fit:contain;
+      filter:contrast(1.03) saturate(1.02);
+      animation:floatY 6.5s ease-in-out infinite;
+    }
+    @keyframes floatY{0%,100%{transform:translateY(0) scale(1.01)}50%{transform:translateY(-6px) scale(1.015)}}
+
+    .media-frame.noimg{
+      background:radial-gradient(50% 40% at 50% 45%, rgba(198,165,107,.18), rgba(0,0,0,.25) 70%), linear-gradient(180deg, rgba(21,26,34,.65), rgba(21,26,34,.45));
+    }
+    .media-frame.noimg::before{display:none}
+
+    footer{padding:12px 18px; font-size:.9rem; color:var(--muted); display:flex; justify-content:space-between; align-items:center; background:linear-gradient(to top, rgba(7,7,7,.85), transparent)}
     footer a{color:var(--brand-2); text-decoration:none}
+
+    @media (max-width:980px){ .media-frame{width:min(100%,580px)} }
+    @media (max-width:560px){ .media-frame{width:100%; border-radius:18px} .top-marquee{border-radius:8px} }
   </style>
 </head>
 <body>
-  <!-- Fondos -->
-  <div class="scene" aria-hidden="true"></div>
+  <!-- Fondo con imagen + cortina -->
+  <div class="bg"></div>
+  <div class="bg-image" aria-hidden="true"></div>
   <div class="grid" aria-hidden="true"></div>
+  <div class="bg-overlay" aria-hidden="true"></div>
 
   <header>
     <div class="brand" aria-label="Marca">
-      <!-- Ícono balanza (legal) -->
+      <!-- Ícono balanza en dorado -->
       <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <path d="M5 4h14" stroke="url(#g1)" stroke-width="1.6" stroke-linecap="round"/>
         <path d="M12 4v15" stroke="url(#g2)" stroke-width="1.6" stroke-linecap="round"/>
@@ -129,12 +229,10 @@
         <path d="M18 7l-3 6a4 4 0 0 0 8 0l-3-6" stroke="url(#g2)" stroke-width="1.4"/>
         <defs>
           <linearGradient id="g1" x1="0" y1="0" x2="24" y2="0">
-            <stop stop-color="#7cf3ff"/>
-            <stop offset="1" stop-color="#7c8cff"/>
+            <stop stop-color="#e2c995"/><stop offset="1" stop-color="#c6a56b"/>
           </linearGradient>
           <linearGradient id="g2" x1="0" y1="0" x2="0" y2="24">
-            <stop stop-color="#7cf3ff"/>
-            <stop offset="1" stop-color="#7c8cff"/>
+            <stop stop-color="#e2c995"/><stop offset="1" stop-color="#c6a56b"/>
           </linearGradient>
         </defs>
       </svg>
@@ -143,65 +241,82 @@
         <div class="t2">Asesoría legal moderna y confiable</div>
       </div>
     </div>
+
+    <!-- Título futurista con “cortina” -->
+    <div class="titulo-futurista">
+      Fundación Colombiana y Latinoamericana de Ayuda al Núcleo Social
+    </div>
+
+    <!-- Marquesina superior -->
+    <div class="top-marquee" aria-label="Frase institucional en movimiento">
+      <div class="track">
+        &nbsp;<span class="bullet">◆</span> Transformamos comunidades con justicia, inclusión y esperanza.
+        <span class="bullet">◆</span> Transformamos comunidades con justicia, inclusión y esperanza.
+        <span class="bullet">◆</span> Transformamos comunidades con justicia, inclusión y esperanza. &nbsp;
+      </div>
+    </div>
   </header>
 
   <main>
-  <section class="hero">
-    <!-- Columna izquierda: imagen centrada -->
-    <div class="hero-media">
-      <figure class="media-frame">
-        <img
-          class="hero-img"
-          src="{{ url_for('static', filename='static/claudianinofondo.png') }}"
-          alt="Atención legal profesional"
-          loading="eager"
-          decoding="async"
-        />
-        <figcaption class="sr-only">Equipo jurídico en sesión de trabajo</figcaption>
-      </figure>
-    </div>
-
-    <!-- Columna derecha: lo que ya existía (panel + sellos) -->
-    <div class="hero-stack">
-      <div class="panel">
-        <h1>{{ eslogan or "Tu caso, resuelto con precisión" }}</h1>
-        <p class="lead">Estrategia, claridad y acción. Te acompañamos desde la primera consulta hasta la solución definitiva, con transparencia y enfoque en resultados.</p>
-        <div class="badges" aria-hidden="true">
-          <span class="badge">+ Confidencialidad</span>
-          <span class="badge">+ Respuesta ágil</span>
-          <span class="badge">+ Lenguaje claro</span>
-        </div>
-        <div class="cta" role="group" aria-label="Acciones principales">
-          <a class="btn" href="{{ url_for('servicios') }}">
-            <span>Ver servicios</span>
-            <span class="hint">Civil, laboral, penal…</span>
-          </a>
-          <a class="btn" href="/fundacion">
-            <span>Conoce nuestra fundación</span>
-            <span class="hint"></span>
-          </a>
-        </div>
+    <section class="hero">
+      <!-- Columna izquierda: FOTO animada -->
+      <div class="hero-media">
+        <figure class="media-frame" id="tilt-card" aria-label="Retrato del equipo jurídico">
+          <img
+            class="hero-img"
+            src="{{ url_for('static', filename='static/claudianinofondo.png') }}"
+            alt="Atención legal profesional"
+            loading="eager"
+            decoding="async"
+            onerror="this.style.display='none'; this.closest('.media-frame').classList.add('noimg');"
+          />
+        </figure>
       </div>
 
-      <!-- Tarjetas de confianza (las que tenías en el <aside class="side">) -->
-      <aside class="side">
-        <div class="seal">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l3 6 6 .9-4.5 4.4L17.8 20 12 16.9 6.2 20l1.3-6.7L3 8.9 9 8l3-6z" stroke="#7cf3ff" stroke-width="1.2"/></svg>
-          <div>
-            <div style="font-weight:600">Confianza verificada</div>
-            <div class="muted">Atención personalizada y cumplimiento estricto de la ética profesional.</div>
+      <!-- Columna derecha: panel + sellos -->
+      <div class="hero-stack">
+        <div class="panel">
+          <h1>{{ eslogan or "Tu caso, resuelto con precisión" }}</h1>
+          <p class="lead">Estrategia, claridad y acción. Te acompañamos desde la primera consulta hasta la solución definitiva, con transparencia y enfoque en resultados.</p>
+          <div class="badges" aria-hidden="true">
+            <span class="badge">+ Confidencialidad</span>
+            <span class="badge">+ Respuesta ágil</span>
+            <span class="badge">+ Lenguaje claro</span>
+          </div>
+          <div class="cta" role="group" aria-label="Acciones principales">
+            <a class="btn" href="{{ url_for('servicios') }}">
+              <span>Ver servicios</span>
+              <span class="hint">Civil, laboral, penal…</span>
+            </a>
+            <a class="btn" href="/fundacion">
+              <span>Conoce nuestra fundación</span>
+            </a>
           </div>
         </div>
-        <div class="seal">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#7c8cff" stroke-width="1.2"/><path d="M8 12h8M12 8v8" stroke="#7c8cff" stroke-width="1.2" stroke-linecap="round"/></svg>
-          <div>
-            <div style="font-weight:600">Soluciones claras</div>
-            <div class="muted">Explicamos escenarios y costos antes de iniciar cualquier gestión.</div>
+
+        <aside class="side">
+          <div class="seal">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 2l3 6 6 .9-4.5 4.4L17.8 20 12 16.9 6.2 20l1.3-6.7L3 8.9 9 8l3-6z" stroke="#e2c995" stroke-width="1.2"/>
+            </svg>
+            <div>
+              <div style="font-weight:600">Confianza verificada</div>
+              <div class="muted">Atención personalizada y cumplimiento estricto de la ética profesional.</div>
+            </div>
           </div>
-        </div>
-      </aside>
-    </div>
-  </section>
+          <div class="seal">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" stroke="#c6a56b" stroke-width="1.2"/>
+              <path d="M8 12h8M12 8v8" stroke="#c6a56b" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+            <div>
+              <div style="font-weight:600">Soluciones claras</div>
+              <div class="muted">Explicamos escenarios y costos antes de iniciar cualquier gestión.</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -209,12 +324,31 @@
     <span><a href="/privacidad">Política de privacidad</a></span>
   </footer>
 
+  <!-- Tilt parallax suave -->
   <script>
-    // Foco inicial accesible en el botón primario
-    window.addEventListener('DOMContentLoaded', ()=>{
-      const primaryBtn = document.querySelector('.btn.primary');
-      primaryBtn && primaryBtn.focus();
-    });
+    (function(){
+      const card = document.getElementById('tilt-card');
+      let raf;
+      function handle(e){
+        const r = card.getBoundingClientRect();
+        const cx = r.left + r.width/2, cy = r.top + r.height/2;
+        const dx = (e.clientX - cx) / r.width;
+        const dy = (e.clientY - cy) / r.height;
+        const rotY = 10 * dx, rotX = -8 * dy;
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(()=>{
+          card.style.transform =
+            `perspective(1200px) rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+        });
+      }
+      function reset(){
+        card.style.transform = 'perspective(1200px) rotateX(0deg) rotateY(0deg)';
+      }
+      if(card){
+        card.addEventListener('mousemove', handle);
+        card.addEventListener('mouseleave', reset);
+      }
+    })();
   </script>
 </body>
 </html>
