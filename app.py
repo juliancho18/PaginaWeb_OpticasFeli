@@ -1,8 +1,9 @@
 from flask import Flask, render_template
+import os
 
 app = Flask(__name__, static_folder="static", template_folder="templates")
 
-# No caché en dev
+# Desactivar caché en desarrollo
 app.config.update(
     TEMPLATES_AUTO_RELOAD=True,
     SEND_FILE_MAX_AGE_DEFAULT=0
@@ -31,7 +32,7 @@ def servicios():
 def fundacion():
     return render_template("fundacion.html")  # ruta original
 
-# >>> Ruta nueva para el smoke test <<<
+# Ruta adicional (opcional)
 @app.route("/fundacion2")
 def fundacion2():
     return render_template("fundacion.html")
@@ -41,4 +42,5 @@ def privacidad():
     return "Política de privacidad (placeholder)."
 
 if __name__ == "__main__":
-    app.run(host="127.0.0.1", port=5055, debug=True)
+    port = int(os.environ.get("PORT", 5000))
+    app.run(debug=True, host="0.0.0.0", port=port)
