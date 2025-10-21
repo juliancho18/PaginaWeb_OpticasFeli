@@ -4,374 +4,485 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CLAN | Abogados y Asociados</title>
+
+  <!-- Preload de la imagen de fondo -->
+  <link rel="preload" as="image" href="{{ url_for('static', filename='abogados_agruapadosD.jpg') }}">
+
   <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
   <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Open+Sans&display=swap" rel="stylesheet">
-</head>
-<body>
 
-    <!-- Fondo fijo + cortina -->
+  <style>
+    :root{
+      --gold-1:#d4af37; --gold-2:#f6e8c3; --ivory:#f9f9f6;
+      --overlay-max:.55; --panel-bg:rgba(255,255,255,.06);
+      --smoke:0;
+    }
+
+    /* ===== Fondo con cortina + parallax ===== */
+    .bg{position:fixed; inset:0; z-index:-2; overflow:hidden;}
+    .bg-image{
+      position:absolute; inset:0;
+      background-image:url('{{ url_for("static", filename="abogados_agruapadosD.jpg") }}');
+      background-size:cover; background-position:center 26%;
+      filter:saturate(1.05) contrast(1.06) brightness(1.02);
+      transform:translateZ(0); will-change:background-position;
+    }
+    .bg-overlay{position:absolute; inset:0; z-index:1; background:rgba(18,20,22,.30);}
+    .bg-smoke{
+      position:absolute; inset:0; z-index:2; pointer-events:none;
+      opacity:var(--smoke); transition:opacity .2s linear;
+      background:
+        radial-gradient(120% 65% at 50% 0%, rgba(10,10,10,.55) 0%, rgba(10,10,10,0) 60%),
+        linear-gradient(180deg, rgba(10,10,10,.15), rgba(10,10,10,0) 40%, rgba(10,10,10,.45) 90%);
+    }
+
+    /* ===== Hero ===== */
+    .hero{min-height:100svh; position:relative; display:flex; flex-direction:column; justify-content:flex-end; padding:clamp(1rem,3vw,2rem);}
+    .hero .overlay{position:absolute; inset:0; z-index:3; background:linear-gradient(180deg, rgba(0,0,0,.18) 0%, rgba(0,0,0,.42) 58%, rgba(0,0,0,.60) 100%);}
+    .hero-content{position:relative; z-index:4; max-width:1100px; margin:0 auto .8rem; padding:0 .5rem; text-align:center;}
+
+    .gold-shimmer{
+      background-image:linear-gradient(120deg, var(--ivory), var(--gold-2), var(--gold-1), var(--ivory));
+      background-size:300% 100%;
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+      animation:shine 12s linear infinite; letter-spacing:.5px;
+    }
+    @keyframes shine{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+    .tagline{color:var(--ivory); opacity:.9; margin:.4rem 0 .6rem;}
+
+    /* ===== Slider centrado ===== */
+    .slider{
+      position:relative; z-index:4;
+      display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:.6rem;
+      max-width:1100px; margin:0 auto 1rem; padding:.3rem .6rem;
+    }
+    .slider-track{
+      display:flex; justify-content:center; align-items:center;
+      gap:20px; overflow:visible; transform:translateX(0); transition:transform .5s ease;
+    }
+    .slider-track::before, .slider-track::after{content:""; flex:0 0 8px;}
+    .slide{
+      min-width:220px; padding:.9rem 1.1rem; border-radius:999px; text-align:center;
+      backdrop-filter:blur(10px);
+      background:linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.03));
+      border:1px solid rgba(212,175,55,.30);
+      color:var(--ivory); cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.22);
+      transition:transform .25s, border-color .25s, background .25s;
+      white-space:nowrap; text-overflow:ellipsis; overflow:hidden;
+    }
+    .slide:hover{transform:translateY(-2px); border-color:#d4af37}
+    .slide.active{transform:translateY(-3px); border-color:#d4af37; background:linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.05));}
+    .arrow{background:transparent; color:var(--ivory); border:1px solid rgba(255,255,255,.25); border-radius:12px; padding:.45rem .65rem; cursor:pointer}
+    .arrow:hover{border-color:#d4af37}
+    .banner-image{display:none;}
+
+    /* ===== Panel dinámico (imagen + texto + CTA) ===== */
+    .content-panel{
+      position:relative; z-index:4; margin:.8rem auto 1.4rem; max-width:1100px;
+      padding:1.2rem 1.25rem 1.35rem;
+      background:linear-gradient(180deg, var(--panel-bg), rgba(255,255,255,.03));
+      border:1px solid rgba(212,175,55,.24); border-radius:18px; color:var(--ivory); box-shadow:0 12px 34px rgba(0,0,0,.32);
+    }
+    #panel-title{font-family:"Merriweather", serif; font-size:clamp(1.2rem, 2.8vw, 1.8rem); margin:0 0 .65rem;}
+
+    .panel-media{margin:.2rem 0 .9rem;}
+    .holo-card{
+      position:relative; border-radius:16px; overflow:hidden;
+      border:1px solid rgba(212,175,55,.25);
+      background:radial-gradient(120% 180% at 0% 0%, rgba(255,255,255,.10), rgba(255,255,255,.02));
+      box-shadow:0 10px 28px rgba(0,0,0,.32), inset 0 0 0 1px rgba(255,255,255,.04);
+      aspect-ratio:16/9;
+    }
+    .holo-card img{width:100%; height:100%; object-fit:cover; display:block; filter:saturate(1.05) contrast(1.05);}
+
+    /* Animaciones distintas por sección */
+    .kenburns img{animation:kenburns 8s ease both;}
+    @keyframes kenburns{from{transform:scale(1.06) translateY(0)} to{transform:scale(1) translateY(-2%)}}
+
+    .tilt{perspective:1000px;}
+    .tilt img{transform-origin:center; animation:tiltIn .7s ease both;}
+    @keyframes tiltIn{from{opacity:0; transform:rotateX(8deg) translateY(6px) scale(1.02)} to{opacity:1; transform:rotateX(0) translateY(0) scale(1)}}
+
+    .slideup img{clip-path:inset(20% 0 20% 0 round 8px); animation:slideUp .7s ease both;}
+    @keyframes slideUp{from{opacity:0; transform:translateY(12px)} to{opacity:1; transform:translateY(0)}}
+
+    .clipdiag img{clip-path:polygon(0 0, 0 100%, 100% 100%, 100% 0, 65% 0, 35% 0); animation:clipOpen .8s ease both;}
+    @keyframes clipOpen{from{clip-path:polygon(0 0,0 100%,0 100%,0 0,0 0,0 0); opacity:0;} to{clip-path:polygon(0 0,0 100%,100% 100%,100% 0,65% 0,35% 0); opacity:1;}}
+
+    .glowscan{position:relative;}
+    .glowscan::after{
+      content:""; position:absolute; inset:-50% -50%;
+      background:linear-gradient(70deg, rgba(255,255,255,.18), rgba(255,255,255,0) 35%);
+      transform:translateX(-60%) rotate(8deg); animation:scan 1.6s ease .2s 1 forwards; pointer-events:none;
+    }
+    @keyframes scan{to{transform:translateX(60%) rotate(8deg); opacity:0}}
+
+    .zoomblur img{filter:blur(4px) saturate(1.05); animation:focusIn .7s ease both;}
+    @keyframes focusIn{to{filter:blur(0) saturate(1.05); transform:scale(1)}}
+
+    .animate-enter{animation:fadeUp .5s ease}
+    .stagger-in{opacity:0; animation:fadeUp .5s ease forwards}
+    @keyframes fadeUp{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:translateY(0)}}
+
+    /* ===== CTA “Ver detalle” (panel) ===== */
+    .panel-cta-wrap{display:flex; justify-content:center; margin-top:.9rem;}
+    .cta-neo{
+      --ring: conic-gradient(from 0deg at 50% 50%, #d4af37, #f6e8c3, #d4af37 70%, transparent 72%);
+      position:relative; display:inline-flex; align-items:center; gap:.55rem;
+      padding:.9rem 1.15rem; border-radius:12px; color:#141414; text-decoration:none; font-weight:600;
+      background:linear-gradient(90deg, #d4af37, #f6e8c3);
+      box-shadow:0 10px 30px rgba(0,0,0,.35), 0 0 0 1px rgba(255,255,255,.06) inset;
+      overflow:hidden; isolation:isolate;
+    }
+    .cta-neo::before{
+      content:""; position:absolute; inset:-2px; border-radius:14px; z-index:-1;
+      background:var(--ring); filter:blur(10px); opacity:.0; transition:opacity .25s linear;
+      animation:rotate 6s linear infinite;
+    }
+    .cta-neo::after{
+      content:""; position:absolute; inset:0; border-radius:12px; z-index:-1;
+      background:linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.02));
+      mix-blend-mode:soft-light;
+    }
+    .cta-neo:hover::before{opacity:.45}
+    .cta-neo svg{width:18px; height:18px; transform:translateX(0); transition:transform .25s ease}
+    .cta-neo:hover svg{transform:translateX(3px)}
+    @keyframes rotate{to{transform:rotate(360deg)}}
+
+    /* ===== CTA HEX FUTURISTA (Agendar Cita) ===== */
+    .button-container{position:relative; z-index:4; display:flex; justify-content:center; margin:.8rem 0 2rem;}
+    .q-cta{
+      --c1:#00e5ff;    /* cian */
+      --c2:#00ffa1;    /* verde aqua */
+      --txt:#0b1117;   /* texto oscuro legible */
+      position:relative;
+      display:inline-flex; align-items:center; gap:.6rem;
+      padding:1rem 1.25rem;
+      color:var(--txt); font-weight:700; letter-spacing:.2px;
+      text-decoration:none; user-select:none; -webkit-tap-highlight-color:transparent;
+
+      /* Forma hexagonal suave */
+      clip-path:polygon(8% 0, 92% 0, 100% 50%, 92% 100%, 8% 100%, 0 50%);
+      border:none; outline:0;
+      background:linear-gradient(90deg, var(--c1), var(--c2));
+      box-shadow:
+        0 18px 38px rgba(0, 229, 255, .18),
+        0 0 0 1px rgba(255,255,255,.06) inset;
+      transition:transform .18s ease, box-shadow .18s ease, filter .18s ease;
+      isolation:isolate;
+    }
+    .q-cta::before{
+      content:"";
+      position:absolute; inset:-2px; z-index:-1; border-radius:14px;
+      background:conic-gradient(from var(--rot,0deg), var(--c2), var(--c1), var(--c2) 70%, transparent 72%);
+      filter:blur(10px); opacity:.45;
+      animation:q-spin 6s linear infinite;
+    }
+    .q-cta::after{
+      content:""; position:absolute; inset:0; z-index:-1;
+      background:linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,.05));
+      mix-blend-mode:soft-light;
+      clip-path:inherit;
+    }
+    .q-cta svg{width:18px; height:18px; transform:translateX(0); transition:transform .25s ease}
+    .q-cta:hover svg{transform:translateX(4px)}
+    .q-cta:hover{
+      transform:translateY(-1px);
+      box-shadow:
+        0 22px 44px rgba(0, 229, 255, .22),
+        0 0 0 1px rgba(255,255,255,.10) inset;
+    }
+    .q-cta:active{transform:translateY(0)}
+    .q-cta:focus-visible{
+      outline:2px solid #00ffa1; outline-offset:4px;
+      box-shadow:
+        0 0 0 3px rgba(0, 255, 161, .28),
+        0 18px 38px rgba(0, 229, 255, .18),
+        0 0 0 1px rgba(255,255,255,.06) inset;
+    }
+    @keyframes q-spin{to{transform:rotate(360deg)}}
+    @media (prefers-reduced-motion:reduce){
+      .q-cta, .q-cta::before, .cta-neo::before{animation:none; transition:none}
+    }
+
+    /* ===== Secciones inferiores ===== */
+    .features{max-width:1200px; margin:0 auto 2.2rem; padding:0 1rem; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem;}
+    .fx-card{position:relative; border-radius:18px; padding:1.1rem; background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03)); border:1px solid rgba(212,175,55,.22); color:var(--ivory); box-shadow:0 8px 28px rgba(0,0,0,.28); transform:translateY(0); animation:float 6s ease-in-out infinite;}
+    .fx-card:nth-child(2){animation-delay:1s} .fx-card:nth-child(3){animation-delay:2s}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+    .chip{display:inline-block; padding:.28rem .6rem; border-radius:999px; font-size:.82rem; background:rgba(212,175,55,.18); border:1px solid rgba(212,175,55,.35); margin-bottom:.5rem;}
+    .metrics{max-width:1200px; margin:0 auto 2.2rem; padding:0 1rem; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem;}
+    .metric{text-align:center; padding:1rem; border-radius:16px; background:linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.02)); border:1px solid rgba(212,175,55,.2); color:var(--ivory);}
+    .metric .num{font-size:clamp(1.6rem,4vw,2.2rem); font-weight:700;} .metric .lbl{opacity:.9}
+    .tendencias{max-width:1200px; margin:0 auto 2.6rem; padding:0 1rem;}
+    .t-row{display:flex; gap:1rem; overflow:hidden; mask-image:linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%);}
+    .t-card{flex:0 0 260px; border-radius:16px; padding:1rem; background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03)); border:1px solid rgba(212,175,55,.2); color:var(--ivory); box-shadow:0 6px 20px rgba(0,0,0,.22);}
+    .t-row .inner{display:flex; gap:1rem; animation:scrollX 28s linear infinite;}
+    @keyframes scrollX{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+    @media (max-width:900px){
+      .slider-track{flex-wrap:wrap; justify-content:center;}
+      .slide{min-width:180px}
+      .features{grid-template-columns:1fr;}
+      .metrics{grid-template-columns:repeat(2,minmax(0,1fr));}
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Fondo fijo + cortinas -->
   <div class="bg" aria-hidden="true">
     <div class="bg-image"></div>
     <div class="bg-overlay"></div>
+    <div class="bg-smoke"></div>
   </div>
+
   <div class="site">
     <header class="hero">
-      <div class="overlay">
-        <div class="hero-content">
-        </div>
+      <div class="overlay"></div>
+
+      <div class="hero-content">
+        <h1 class="gold-shimmer" style="font-size:clamp(1.6rem, 3.8vw, 2.6rem); margin:0;">
+          CLAN Abogados & Asociados
+        </h1>
+        <p class="tagline">Defensa estratégica con enfoque humano y tecnología: asesoría jurídica clara, efectiva y cercana.</p>
       </div>
-      <img src="{{ url_for('static', filename='Banner_CLAN.jpeg') }}" alt="Banner" class="banner-image">
-      <!-- SLIDER -->
-      <section class="slider">
-        <button class="arrow prev">&lsaquo;</button>
+
+      <!-- SLIDER (centrado) -->
+      <section class="slider" aria-label="Secciones destacadas">
+        <button class="arrow prev" aria-label="Anterior">&lsaquo;</button>
         <div class="slider-track">
-          <div class="slide">Contenido 1</div>
-          <div class="slide">Contenido 2</div>
-          <div class="slide">Contenido 3</div>
-          <div class="slide">Contenido 4</div>
-          <div class="slide">Contenido 5</div>
-          <div class="slide">Contenido 6</div>
-          <!-- ...añade más .slide según necesites -->
+          <div class="slide">Acerca de nosotros</div>
+          <div class="slide">Ubícanos</div>
+          <div class="slide">Líneas de atención</div>
+          <div class="slide">Nuestro Equipo</div>
+          <div class="slide">Nuestra fundación</div>
+          <div class="slide">Nuestros Servicios</div>
         </div>
-        <button class="arrow next">&rsaquo;</button>
+        <button class="arrow next" aria-label="Siguiente">&rsaquo;</button>
       </section>
     </header>
 
-
+    <!-- Panel dinámico con imagen, descripción y CTA -->
     <main class="main-content">
       <section id="dynamic-panel" class="content-panel" aria-live="polite">
-        <h2 id="panel-title">Contenido 1</h2>
-        <div id="panel-body">
-          <p>Este es el detalle del Contenido 1. Cámbialo a tu gusto.</p>
+        <h2 id="panel-title" class="gold-shimmer">Acerca de nosotros</h2>
+        <div id="panel-body"></div>
+        <div class="panel-cta-wrap">
+          <a id="panel-cta" class="cta-neo" href="#" rel="nofollow">
+            <span>Ver detalle</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.172 12L7.05 5.879l1.414-1.414L16 12l-7.536 7.536-1.414-1.415z"/></svg>
+          </a>
         </div>
       </section>
     </main>
-    
+
+    <!-- CTA general: Agendar cita (hex futurista) -->
     <div class="button-container">
-      <a href="https://wa.me/573222473405?text=Hola%2C%20quiero%20agendar%20una%20cita%20jur%C3%ADdica" target="_blank" class="btn-agendar">
-        Agendar Cita
+      <a href="https://wa.me/573222473405?text=Hola%2C%20quiero%20agendar%20una%20cita%20jur%C3%ADdica"
+         target="_blank" class="q-cta" aria-label="Agendar cita por WhatsApp">
+        <span>Agendar Cita</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M13.172 12L7.05 5.879l1.414-1.414L16 12l-7.536 7.536-1.414-1.415z"/>
+        </svg>
       </a>
     </div>
 
-    <section class="team" id="abogados">
-      <h2 class="section-title">CONOCE NUESTROS ABOGADOS</h2>
-
-      <div class="team-grid">
-
-        <article class="lawyer-card reveal">
-          <div class="thumb">
-            <img src="{{ url_for('static', filename='abogados/claudia.png') }}" alt="Abogada Claudia Niño">
-          </div>
-          <div class="lawyer-info">
-            <h3>Claudia Niño</h3>
-            <p class="role">Derecho de familia</p>
-            <p class="bio">10+ años en divorcios, custodias y cuotas alimentarias.</p>
-            <a class="mini-cta" target="_blank" href="https://wa.me/573222473405?text=Hola%2C%20quiero%20asesor%C3%ADa%20con%20Claudia">Contactar</a>
-          </div>
-        </article>
-
-        <article class="lawyer-card reveal">
-          <div class="thumb">
-            <img src="{{ url_for('static', filename='abogados/abogado2.png') }}" alt="Abogado Camilo Rojas">
-          </div>
-          <div class="lawyer-info">
-            <h3>Camilo Rojas</h3>
-            <p class="role">Derecho de familia</p>
-            <p class="bio">10+ años en divorcios, custodias y cuotas alimentarias.</p>
-            <a class="mini-cta" target="_blank" href="https://wa.me/573222473405?text=Hola%2C%20quiero%20asesor%C3%ADa%20con%20Camilo">Contactar</a>
-          </div>
-        </article>
-
-        <article class="lawyer-card reveal">
-          <div class="thumb">
-            <img src="{{ url_for('static', filename='abogados/abogado1.png') }}" alt="Abogada Laura Gómez">
-          </div>
-          <div class="lawyer-info">
-            <h3>Laura Gómez</h3>
-            <p class="role">Derecho de familia</p>
-            <p class="bio">10+ años en divorcios, custodias y cuotas alimentarias.</p>
-            <a class="mini-cta" target="_blank" href="https://wa.me/573222473405?text=Hola%2C%20quiero%20asesor%C3%ADa%20con%20Laura">Contactar</a>
-          </div>
-        </article>
-
-
-        <!-- Duplica más <article> según tu equipo -->
-      </div>
+    <!-- Secciones inferiores -->
+    <section class="features" aria-label="Diferenciales CLAN">
+      <article class="fx-card">
+        <span class="chip">Tecnología legal</span>
+        <h3 class="gold-shimmer" style="margin:.2rem 0 .4rem; font-size:1.15rem;">Tablero de tu caso en tiempo real</h3>
+        <p>Seguimiento 24/7 con trazabilidad de actuaciones, vencimientos y documentos. Portal seguro con historial y control de versiones para ti y tu empresa.</p>
+      </article>
+      <article class="fx-card">
+        <span class="chip">Estrategia</span>
+        <h3 class="gold-shimmer" style="margin:.2rem 0 .4rem; font-size:1.15rem;">Litigio con datos</h3>
+        <p>Priorizamos escenarios y riesgos con analítica de precedentes y criterios probatorios. Entramos a audiencia con línea argumental clara y plan alterno.</p>
+      </article>
+      <article class="fx-card">
+        <span class="chip">Cercanía</span>
+        <h3 class="gold-shimmer" style="margin:.2rem 0 .4rem; font-size:1.15rem;">Acompañamiento humano</h3>
+        <p>Lenguaje claro, actualizaciones periódicas y disponibilidad real. Entendemos el impacto personal y empresarial de cada proceso.</p>
+      </article>
     </section>
 
+    <section class="metrics" aria-label="Indicadores">
+      <div class="metric"><div class="num" data-count="1200">0</div><div class="lbl">Casos atendidos</div></div>
+      <div class="metric"><div class="num" data-count="95">0</div><div class="lbl">% satisfacción</div></div>
+      <div class="metric"><div class="num" data-count="24">0</div><div class="lbl">/7 Emergencias</div></div>
+      <div class="metric"><div class="num" data-count="15">0</div><div class="lbl">Años de experiencia</div></div>
+    </section>
 
+    <section class="tendencias" aria-label="Servicios en tendencia">
+      <h3 class="gold-shimmer" style="margin:0 0 .6rem; font-size:1.2rem;">Servicios en tendencia</h3>
+      <div class="t-row"><div class="inner">
+        <article class="t-card"><strong>Custodias y alimentos</strong><br><small>Familia · Resolución ágil</small></article>
+        <article class="t-card"><strong>Responsabilidad civil</strong><br><small>Contratos · Seguros</small></article>
+        <article class="t-card"><strong>Despidos y acoso</strong><br><small>Laboral · Defensa</small></article>
+        <article class="t-card"><strong>Violencia intrafamiliar</strong><br><small>Medidas urgentes</small></article>
+        <article class="t-card"><strong>Arrendamientos</strong><br><small>Cobro y restitución</small></article>
 
+        <!-- duplicado para bucle infinito -->
+        <article class="t-card"><strong>Custodias y alimentos</strong><br><small>Familia · Resolución ágil</small></article>
+        <article class="t-card"><strong>Responsabilidad civil</strong><br><small>Contratos · Seguros</small></article>
+        <article class="t-card"><strong>Despidos y acoso</strong><br><small>Laboral · Defensa</small></article>
+        <article class="t-card"><strong>Violencia intrafamiliar</strong><br><small>Medidas urgentes</small></article>
+        <article class="t-card"><strong>Arrendamientos</strong><br><small>Cobro y restitución</small></article>
+      </div></div>
+    </section>
+  </div>
 
-    <footer class="footer">
-      <p>© 2025 CLAN Abogados. Todos los derechos reservados.</p>
-    </footer>
- </div>
-<script>
-  // ----- Slider base -----
-  const track   = document.querySelector('.slider-track');
-  const slides  = Array.from(track.children);
-  const prevBtn = document.querySelector('.prev');
-  const nextBtn = document.querySelector('.next');
+  <!-- ====== JS ====== -->
+  <script>
+    // ===== Slider y Panel =====
+    const track = document.querySelector('.slider-track');
+    const slides = Array.from(track.children);
+    const prevBtn = document.querySelector('.prev');
+    const nextBtn = document.querySelector('.next');
 
-  // Calcula ancho (incl. margen) de un slide:
-  const slideGap   = 20; // el margin-right que definiste
-  const slideWidth = slides[0].getBoundingClientRect().width + slideGap;
+    const panelTitle = document.getElementById('panel-title');
+    const panelBody  = document.getElementById('panel-body');
+    const panelCta   = document.getElementById('panel-cta');
 
-  // ----- Panel dinámico -----
-  const panelTitle = document.getElementById('panel-title');
-  const panelBody  = document.getElementById('panel-body');
+    // Cambia aquí la extensión si tus imágenes NO son .jpg
+    const EXT = 'jpg';
 
-  const contents = [
-    { title: 'Contenido 1', body: '<p>Detalle del Contenido 1: texto</p>' },
-    { title: 'Contenido 2', body: '<p>Detalle del Contenido 2: texto</p>' },
-    { title: 'Contenido 3', body: '<p>Detalle del Contenido 3: texto</p>' },
-    { title: 'Contenido 4', body: '<p>Detalle del Contenido 4: texto</p>' },
-    { title: 'Contenido 5', body: '<p>Detalle del Contenido 5: texto</p>' },
-    { title: 'Contenido 6', body: '<p>Detalle del Contenido 6: texto</p>' }
-  ];
+    // Rutas de detalle (ajústalas a tus endpoints reales / url_for)
+    const ROUTES = {
+      acerca_de_nosotros:   '/acerca',
+      ubicanos:             '/ubicanos',
+      lineas_atencion:      '/lineas-atencion',
+      nuestro_equipo:       '/equipo',
+      nuestra_fundacion:    '/fundacion',
+      nuestros_servicios:   '/servicios'
+    };
 
-  let index = 0;
+    // Contenido + animación
+    const contents = [
+      { key:'acerca_de_nosotros', title:'Acerca de nosotros', anim:'kenburns',
+        body:`<p>Somos una firma colombiana orientada a resultados. Combinamos experiencia litigiosa, metodologías ágiles y herramientas digitales para lograr <strong>respuestas claras, oportunas y medibles</strong>. Trabajamos con comunicación proactiva, presupuestos cerrados y reportes ejecutivos.</p>` },
+      { key:'ubicanos', title:'Ubícanos', anim:'tilt',
+        body:`<p>Atendemos en Bogotá y a nivel nacional con <strong>asesoría virtual segura</strong>. Oficinas con <em>acceso fácil, parqueadero, salas de reunión y conciliación</em>. Agenda presencial o virtual el mismo día según disponibilidad.</p>` },
+      { key:'lineas_atencion', title:'Líneas de atención', anim:'slideup',
+        body:`<p>Canales activos por <strong>WhatsApp, llamada y correo</strong>. Respuesta prioritaria en horario laboral y <strong>emergencias 24/7</strong> para medidas urgentes (comisarías, CAI, URI, inspecciones).</p>` },
+      { key:'nuestro_equipo', title:'Nuestro Equipo', anim:'clipdiag',
+        body:`<p>Especialistas en <strong>familia, civil/contratos, laboral y penal</strong>. Células multidisciplinares con peritos, contadores y psicología jurídica para construir casos sólidos y humanos.</p>` },
+      { key:'nuestra_fundacion', title:'Nuestra fundación', anim:'glowscan',
+        body:`<p>Programa social de <strong>acceso a la justicia</strong>: asesorías pro bono, educación legal y alianzas comunitarias. Medimos y publicamos impacto real.</p>` },
+      { key:'nuestros_servicios', title:'Nuestros Servicios', anim:'zoomblur',
+        body:`<ul>
+                <li><strong>Familia:</strong> divorcios, custodias, alimentos, medidas de protección y VIF.</li>
+                <li><strong>Civil/Contratos:</strong> responsabilidad, incumplimientos, seguros y arrendamientos.</li>
+                <li><strong>Laboral:</strong> despidos, acoso, reestructuraciones y seguridad social.</li>
+                <li><strong>Penal:</strong> defensa técnica, víctimas y medidas de aseguramiento.</li>
+              </ul>` }
+    ];
 
-  function moveTo(idx) {
-    track.style.transform = `translateX(-${idx * slideWidth}px)`;
-  }
+    const imgUrl = (name) => `{{ url_for('static', filename='') }}${name}.${EXT}`;
 
-  function setActive(idx){
-    slides.forEach(s => s.classList.remove('active'));
-    if (slides[idx]) slides[idx].classList.add('active');
-  }
+    const slideGap = 20;
+    let index = 0;
+    let slideWidth = slides[0].getBoundingClientRect().width + slideGap;
 
-  // ---- Animación del panel en cada cambio ----
-  function animatePanel() {
-    // Reinicia animaciones del título
-    panelTitle.classList.remove('animate-enter');
-    void panelTitle.offsetWidth; // reflow para reiniciar animación
-    panelTitle.classList.add('animate-enter');
+    function renderPanel(i){
+      const c = contents[i] || contents[0];
+      panelTitle.textContent = c.title;
 
-    // Reinicia y escalona hijos del body
-    const kids = Array.from(panelBody.children);
-    kids.forEach(el => {
-      el.classList.remove('stagger-in');
-      el.style.animationDelay = '0s';
-    });
-    void panelBody.offsetWidth; // reflow
-    kids.forEach((el, i) => {
-      el.style.animationDelay = `${i * 0.08}s`; // escalonado
-      el.classList.add('stagger-in');
-    });
+      panelBody.innerHTML = `
+        <div class="panel-media">
+          <figure class="holo-card ${c.anim}">
+            <img loading="lazy" src="${imgUrl(c.key)}" alt="${c.title} | CLAN Abogados">
+          </figure>
+        </div>
+        <div class="panel-text">${c.body}</div>
+      `;
 
-    // Si no hay hijos (puro texto), anima el contenedor
-    if (!kids.length) {
-      panelBody.classList.remove('animate-enter');
+      // Actualiza CTA dinámica
+      panelCta.href = ROUTES[c.key] || '#';
+      panelCta.setAttribute('aria-label', `Ver detalle de ${c.title}`);
+
+      // Animaciones suaves
+      panelTitle.classList.remove('animate-enter'); void panelTitle.offsetWidth; panelTitle.classList.add('animate-enter');
+      const kids = Array.from(panelBody.children);
+      kids.forEach(el => { el.classList.remove('stagger-in'); el.style.animationDelay='0s'; });
       void panelBody.offsetWidth;
-      panelBody.classList.add('animate-enter');
+      kids.forEach((el,i)=>{ el.style.animationDelay=`${i*0.08}s`; el.classList.add('stagger-in'); });
+
+      if (window.matchMedia('(max-width: 768px)').matches){
+        document.getElementById('dynamic-panel').scrollIntoView({behavior:'smooth', block:'start'});
+      }
     }
-  }
 
-  function updatePanel(idx) {
-    const c = contents[idx] || { title: `Contenido ${idx+1}`, body: `<p>Contenido ${idx+1}</p>` };
-    panelTitle.textContent = c.title;
-    panelBody.innerHTML = c.body;
-    animatePanel();
+    function moveTo(idx){ track.style.transform = `translateX(-${idx * slideWidth}px)`; }
+    function setActive(idx){ slides.forEach(s=>s.classList.remove('active')); slides[idx]?.classList.add('active'); }
 
-    // En móviles, baja suavemente al panel
-    if (window.matchMedia('(max-width: 768px)').matches) {
-      document.getElementById('dynamic-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }
+    prevBtn.addEventListener('click', ()=>{ index = (index===0)? slides.length-1 : index-1; moveTo(index); setActive(index); renderPanel(index); restartAuto(); });
+    nextBtn.addEventListener('click', ()=>{ index = (index===slides.length-1)? 0 : index+1; moveTo(index); setActive(index); renderPanel(index); restartAuto(); });
+    slides.forEach((s,i)=> s.addEventListener('click', ()=>{ index=i; moveTo(index); setActive(index); renderPanel(index); restartAuto(); }) );
 
-  // Click en flechas
-  prevBtn.addEventListener('click', () => {
-    index = (index === 0) ? slides.length - 1 : index - 1;
-    moveTo(index); setActive(index); updatePanel(index);
-  });
-  nextBtn.addEventListener('click', () => {
-    index = (index === slides.length - 1) ? 0 : index + 1;
-    moveTo(index); setActive(index); updatePanel(index);
-  });
-
-  // Click en cada slide
-  slides.forEach((slide, i) => {
-    slide.addEventListener('click', () => {
-      index = i;
-      moveTo(index); setActive(index); updatePanel(index);
-    });
-  });
-
-  // Deep-link opcional: #c1, #c2, etc.
-  const hash = location.hash.match(/^#c(\d+)$/i);
-  if (hash) {
-    const target = Math.max(0, Math.min(slides.length - 1, parseInt(hash[1], 10) - 1));
-    index = target;
-  }
-
-  // Estado inicial
-  moveTo(index);
-  setActive(index);
-  updatePanel(index);
-</script>
-
-<script>
-// Animación al hacer scroll (tarjetas de abogados)
-const revealEls = document.querySelectorAll('.reveal');
-const obs = new IntersectionObserver((entries)=>{
-  entries.forEach(e=>{
-    if(e.isIntersecting){
-      e.target.classList.add('in');
-      obs.unobserve(e.target);
-    }
-  });
-}, { threshold: 0.15 });
-revealEls.forEach(el=>obs.observe(el));
-</script>
-<script>
-  // Cortina que sube con el scroll (solo cambia el alpha)
-  const overlay = document.querySelector('.bg-overlay');
-
-  // Easing suave (S-curve)
-  const ease = t => t * t * (3 - 2 * t);
-
-  function setOverlay() {
-    const doc = document.documentElement;
-    const max = Math.max(1, doc.scrollHeight - window.innerHeight);
-    const p = Math.min(1, window.scrollY / max);       // 0..1
-    const a = ease(p) * parseFloat(getComputedStyle(document.documentElement)
-             .getPropertyValue('--overlay-max') || 0.78);
-    overlay.style.backgroundColor = `rgba(18,20,22, ${a})`;
-  }
-
-  // rAF para performance
-  let ticking = false;
-  window.addEventListener('scroll', () => {
-    if (!ticking) {
-      requestAnimationFrame(() => { setOverlay(); ticking = false; });
-      ticking = true;
-    }
-  }, { passive: true });
-
-  // Ajusta al cargar y al redimensionar
-  window.addEventListener('load', setOverlay);
-  window.addEventListener('resize', setOverlay);
-</script>
-<script>
-  // ===== Autoplay + Swipe (mobile friendly) =====
-  (function () {
-    const slider   = document.querySelector('.slider');
-    const track    = document.querySelector('.slider-track');
-    const slides   = Array.from(track.children);
-    const nextBtn  = document.querySelector('.next');
-    const prevBtn  = document.querySelector('.prev');
-    if (!slider || !track || !slides.length) return;
-
-    // --- helpers de medidas (soporta rotación / resize) ---
-    let slideWidth = 0;
-    function computeMeasures(){
-      const style = getComputedStyle(slides[0]);
-      const gap = parseFloat(style.marginRight) || 0;
-      slideWidth = slides[0].getBoundingClientRect().width + gap;
-      // reajusta posición actual tras resize
-      moveTo(index);
-    }
-    window.addEventListener('resize', () => {
-      // throttle con rAF para rendimiento
-      if (resizeTick) return;
-      resizeTick = true;
-      requestAnimationFrame(() => { computeMeasures(); resizeTick = false; });
-    });
-    let resizeTick = false;
-    computeMeasures();
-
-    // --- autoplay con pausas inteligentes ---
+    // ===== Autoplay cada 3 s =====
     let interval = null;
     const INTERVAL_MS = 3000;
+    function startAuto(){ stopAuto(); interval = setInterval(()=> nextBtn.click(), INTERVAL_MS); }
+    function stopAuto(){ if(interval){ clearInterval(interval); interval = null; } }
+    function restartAuto(){ startAuto(); }
 
-    function start() {
-      stop();
-      interval = setInterval(() => nextBtn.click(), INTERVAL_MS);
+    const io = new IntersectionObserver(([e])=>{ e && e.isIntersecting ? startAuto() : stopAuto(); }, {threshold:0.25});
+    io.observe(document.querySelector('.slider'));
+    document.addEventListener('visibilitychange',()=>{ document.hidden ? stopAuto() : startAuto(); });
+    ['mouseenter','touchstart','focusin'].forEach(ev => track.addEventListener(ev, stopAuto, {passive:true}));
+    ['mouseleave','touchend','focusout'].forEach(ev => track.addEventListener(ev, startAuto, {passive:true}));
+
+    // Estado inicial
+    moveTo(index); setActive(index); renderPanel(index); startAuto();
+
+    // Recalcular medidas en resize
+    addEventListener('resize', ()=>{ slideWidth = slides[0].getBoundingClientRect().width + slideGap; moveTo(index); });
+  </script>
+
+  <script>
+    // ===== Cortina/parallax de fondo =====
+    const bg = document.querySelector('.bg-image');
+    const overlay = document.querySelector('.bg-overlay');
+    const rootStyle = document.documentElement.style;
+    const ease = t => t*t*(3-2*t);
+
+    function onScrollEffects(){
+      const doc = document.documentElement;
+      const max = Math.max(1, doc.scrollHeight - innerHeight);
+      const p = Math.min(1, scrollY / max);
+      const a = ease(p) * (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--overlay-max')) || .55);
+      overlay.style.backgroundColor = `rgba(18,20,22, ${a})`;
+      const py = 26 + p * 8; // parallax Y
+      bg.style.backgroundPosition = `center ${py}%`;
+      rootStyle.setProperty('--smoke', Math.min(.9, p * .9));
     }
-    function stop() {
-      if (interval) { clearInterval(interval); interval = null; }
-    }
-    function restart(){ start(); }
 
-    // Pausa cuando no está visible
-    const io = new IntersectionObserver(([entry]) => {
-      entry && entry.isIntersecting ? start() : stop();
-    }, { threshold: 0.25 });
-    io.observe(slider);
+    let ticking=false;
+    addEventListener('scroll',()=>{ if(!ticking){ requestAnimationFrame(()=>{ onScrollEffects(); ticking=false;}); ticking=true; }},{passive:true});
+    addEventListener('load', onScrollEffects);
+    addEventListener('resize', onScrollEffects);
+  </script>
 
-    // Pausa si la pestaña está oculta
-    document.addEventListener('visibilitychange', () => {
-      document.hidden ? stop() : start();
-    });
-
-    // Reinicia temporizador si el usuario interactúa (clic/touch)
-    ['click','touchstart'].forEach(ev => {
-      slider.addEventListener(ev, () => { restart(); }, { passive: true });
-    });
-
-    // --- gestos de swipe en móvil ---
-    let startX = 0, startY = 0, swiping = false;
-
-    slider.addEventListener('touchstart', (e) => {
-      if (!e.touches || !e.touches[0]) return;
-      startX = e.touches[0].clientX;
-      startY = e.touches[0].clientY;
-      swiping = false;
-      stop(); // no pelear con el usuario
-    }, { passive: true });
-
-    slider.addEventListener('touchmove', (e) => {
-      if (!e.touches || !e.touches[0]) return;
-      const dx = e.touches[0].clientX - startX;
-      const dy = e.touches[0].clientY - startY;
-      // activa swipe solo si el movimiento horizontal domina
-      if (!swiping && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-        swiping = true;
-        // prevenimos scroll horizontal accidental si ya es swipe
-        e.preventDefault();
+  <script>
+    // ===== Contadores animados =====
+    const counters = document.querySelectorAll('.metric .num');
+    const fmt = n => n.toLocaleString('es-CO');
+    const runCounter = el => {
+      const target = +el.dataset.count; const dur = 1400; const t0 = performance.now();
+      function tick(now){
+        const p = Math.min(1, (now - t0)/dur);
+        const val = Math.floor(target * (0.2 + 0.8*p));
+        el.textContent = fmt(val);
+        if(p<1) requestAnimationFrame(tick);
       }
-    }, { passive: false });
-
-    slider.addEventListener('touchend', (e) => {
-      if (!e.changedTouches || !e.changedTouches[0]) { start(); return; }
-      const dx = e.changedTouches[0].clientX - startX;
-      const threshold = Math.min(60, slideWidth * 0.15); // sensible pero no exagerado
-      if (swiping) {
-        if (dx <= -threshold) { nextBtn.click(); }
-        else if (dx >= threshold) { prevBtn.click(); }
-      }
-      start(); // reanuda autoplay
-    });
-
-    // Arranque
-    start();
-
-    // IMPORTANTE: usa las funciones existentes de tu slider
-    // (asumimos que tienes 'moveTo' e 'index' en scope global)
-    // Si no, ajusta: track.style.transform = `translateX(-${index * slideWidth}px)`;
-    window.addEventListener('load', computeMeasures);
-  })();
-</script>
-<script>
-  // Activa/desactiva el auto-scroll en móvil
-  const AUTO_SCROLL_MOBILE = false;
-
-  function updatePanel(idx) {
-    const c = contents[idx] || { title: `Contenido ${idx+1}`, body: `<p>Contenido ${idx+1}</p>` };
-    panelTitle.textContent = c.title;
-    panelBody.innerHTML = c.body;
-    animatePanel();
-
-    // Solo si quieres que en móvil haga scroll automático
-    if (AUTO_SCROLL_MOBILE && window.matchMedia('(max-width: 768px)').matches) {
-      document.getElementById('dynamic-panel')
-        .scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }
-</script>
-
-
-
+      requestAnimationFrame(tick);
+    };
+    const ioM = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ runCounter(e.target.querySelector('.num')); ioM.unobserve(e.target); }});
+    }, {threshold:.6});
+    document.querySelectorAll('.metric').forEach(m=> ioM.observe(m));
+  </script>
 </body>
 </html>
