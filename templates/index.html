@@ -4,213 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{{ titulo or "Estudio Jurídico" }}</title>
-  <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='pitbull.ico') }}">
-  <!-- Fuentes futuristas -->
+  <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='imagen-1.ico') }}">
+
+  <!-- Fuentes -->
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Audiowide&display=swap" rel="stylesheet">
-  <!-- Preload para verificar rutas -->
-  <link rel="preload" as="image" href="{{ url_for('static', filename='static/ajedrez.jpg') }}">
-  <link rel="preload" as="image" href="{{ url_for('static', filename='static/claudianinofondo.png') }}">
 
-  <style>
-    :root{
-      --bg:#070707; --panel:#0c0e12; --ink:#e9eef6; --muted:#9aa6bc;
-      --brand:#c6a56b; --brand-2:#e2c995; --ring:rgba(198,165,107,.35); --grid:#10151f;
-      --bg-img:url('{{ url_for("static", filename="static/ajedrez.jpg") }}');
-    }
-    *{box-sizing:border-box}
-    html,body{height:100%}
-    body{
-      margin:0; color:var(--ink); background:var(--bg);
-      font:400 16px/1.6 ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
-      display:grid; grid-template-rows:auto 1fr auto; overflow-x:hidden;
-    }
+  <!-- Preload -->
+  <link rel="preload" as="image" href="{{ url_for('static', filename='ajedrez.jpg') }}">
+  <link rel="preload" as="image" href="{{ url_for('static', filename='claudianinofondo.png') }}">
 
-    /* ===== Fondo ajedrez + cortina ===== */
-    .bg{ position:fixed; inset:0; z-index:-3; }
-    .bg-image{
-      position:absolute; inset:0; z-index:-3;
-      background-image:var(--bg-img);
-      background-repeat:no-repeat; background-position:center; background-size:contain;
-      filter:brightness(.35) blur(2px) saturate(.95);
-    }
-    .grid{
-      position:fixed; inset:0; z-index:-2; pointer-events:none; opacity:.28;
-      background-image:linear-gradient(var(--grid)1px,transparent 1px),
-                       linear-gradient(90deg,var(--grid)1px,transparent 1px);
-      background-size:60px 60px,60px 60px;
-      mask-image:radial-gradient(900px 520px at 50% 30%,#000 45%,transparent 100%);
-    }
-    .bg-overlay{
-      position:fixed; inset:0; z-index:-1; pointer-events:none;
-      background:
-        radial-gradient(1200px 600px at 70% -10%, rgba(198,165,107,.10), transparent 60%),
-        radial-gradient(1000px 500px at 20% 110%, rgba(226,201,149,.08), transparent 55%),
-        rgba(7,7,7,.40);
-      animation:breathe 10s ease-in-out infinite;
-    }
-    @keyframes breathe{
-      0%{background-color:rgba(7,7,7,.38)}
-      50%{background-color:rgba(7,7,7,.52)}
-      100%{background-color:rgba(7,7,7,.38)}
-    }
-
-    /* ===== Header + Marquesina ===== */
-    header{
-      position:sticky; top:0; z-index:10;
-      background:linear-gradient(to bottom,rgba(7,7,7,.92),rgba(7,7,7,.65),transparent);
-      backdrop-filter:blur(6px);
-      border-bottom:1px solid rgba(198,165,107,.28);
-      padding:10px 18px 10px;
-      overflow:hidden;            /* evita desbordes del título */
-    }
-    .brand{display:flex; align-items:center; gap:10px}
-    .brand svg{width:28px; height:28px; filter:drop-shadow(0 0 10px rgba(198,165,107,.22))}
-    .brand .t1{font-weight:700; letter-spacing:.4px}
-    .brand .t2{color:var(--muted); font-size:.9rem}
-
-    /* ===== TÍTULO FUTURISTA con “cortina” dorados/blanco ===== */
-    .titulo-futurista{
-      max-width: 96%;
-      margin: 6px auto 4px;
-      line-height: 1.12;
-      overflow: hidden;                /* nunca scroll */
-      text-align: center;
-      text-transform: uppercase;
-      font-family: 'Audiowide','Orbitron',ui-sans-serif,system-ui;
-      font-weight: 400;                /* Audiowide es display */
-      letter-spacing: 1px;
-      /* tamaño ajustado para evitar scroll horizontal en cualquier ancho */
-      font-size: clamp(20px, 4.2vw, 40px);
-      /* Gradiente ancho que se desliza: cada letra cambia progresivamente */
-      background-image: linear-gradient(
-        90deg,
-        #ffffff 0%,
-        #f8f3e3 10%,
-        #eeddb4 22%,
-        #e2c995 34%,
-        #d6b879 48%,
-        #c6a56b 62%,
-        #e2c995 76%,
-        #f8f3e3 88%,
-        #ffffff 100%
-      );
-      background-size: 500% 100%;
-      background-position: 0% 50%;
-      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-      text-shadow: 0 0 14px rgba(198,165,107,.18);
-      animation: curtainSlide 45s linear infinite; /* muy lento y continuo */
-    }
-    @keyframes curtainSlide{
-      from{ background-position: 0% 50%; }
-      to  { background-position: 100% 50%; }
-    }
-
-    .top-marquee{
-      position:relative; overflow:hidden; white-space:nowrap;
-      border:1px solid rgba(198,165,107,.28);
-      background:linear-gradient(180deg, rgba(198,165,107,.12), rgba(198,165,107,.06));
-      color:#f8ecd1; border-radius:10px; margin-top:8px;
-    }
-    .top-marquee .track{
-      display:inline-block; padding:6px 0;
-      will-change:transform; animation:mscroll 22s linear infinite;
-    }
-    .top-marquee .bullet{color:var(--brand-2); margin:0 .8rem}
-    @keyframes mscroll{from{transform:translateX(0)} to{transform:translateX(-50%)}}
-
-    main{max-width:1100px; width:100%; padding:22px 20px 80px; margin:0 auto;}
-
-    /* ===== Hero ===== */
-    .hero{display:grid; grid-template-columns:1.25fr .9fr; gap:32px; align-items:center;}
-    @media (max-width:980px){ .hero{grid-template-columns:1fr; gap:22px;} }
-
-    .panel{
-      background:linear-gradient(180deg,rgba(20,24,32,.86),rgba(20,24,32,.66));
-      border:1px solid rgba(198,165,107,.24);
-      border-radius:20px; padding:28px; position:relative; overflow:hidden;
-      box-shadow:0 10px 30px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.05);
-    }
-    .panel::after{
-      content:""; position:absolute; inset:-1px; border-radius:20px; pointer-events:none;
-      background:conic-gradient(from 0deg at 50% 50%, rgba(198,165,107,.28), rgba(226,201,149,.18), rgba(0,0,0,0) 35%, rgba(0,0,0,0) 65%, rgba(198,165,107,.28));
-      mask:linear-gradient(#000,#000) content-box, linear-gradient(#000,#000);
-      -webkit-mask-composite:xor; mask-composite:exclude; padding:1px;
-    }
-    h1{margin:.2rem 0 0; font-weight:800; font-size:clamp(30px,5.2vw,46px); line-height:1.15}
-    p.lead{margin:.6rem 0 1.2rem; color:var(--muted); font-size:clamp(15px,3.2vw,18px)}
-    .badges{display:flex; flex-wrap:wrap; gap:10px; margin:14px 0 8px}
-    .badge{font-size:.82rem; color:#f6eddc; padding:6px 10px; border:1px solid rgba(198,165,107,.35); border-radius:999px; background:rgba(198,165,107,.14)}
-    .cta{display:flex; gap:12px; margin-top:16px; flex-wrap:wrap}
-    .btn{
-      border:1px solid rgba(198,165,107,.38);
-      display:inline-flex; align-items:center; justify-content:center; gap:10px;
-      padding:12px 18px; border-radius:14px; color:var(--ink); text-decoration:none;
-      background:linear-gradient(180deg, rgba(198,165,107,.18), rgba(21,26,34,.7));
-      box-shadow:inset 0 0 0 1px rgba(255,255,255,.05), 0 6px 18px rgba(0,0,0,.4);
-      transition:transform .15s, background .2s, box-shadow .2s;
-    }
-    .btn:hover{ transform:translateY(-1px); background:linear-gradient(180deg, rgba(226,201,149,.22), rgba(21,26,34,.75)); box-shadow:0 10px 24px rgba(198,165,107,.18) }
-    .muted{color:var(--muted)}
-
-    .side{display:grid; gap:12px; align-content:start; height:100%;}
-    .seal{
-      display:flex; align-items:center; gap:12px; padding:12px 14px; border-radius:14px;
-      background:linear-gradient(180deg, rgba(20,24,32,.85), rgba(20,24,32,.6));
-      border:1px solid rgba(198,165,107,.24);
-    }
-    .seal svg{width:22px; height:22px}
-
-    /* ===== Foto grande (ahora se ve COMPLETA) + animación ===== */
-    .hero-media{min-height:360px; display:grid; place-items:center;}
-    .media-frame{
-      width:min(98%, 720px);
-      max-height:70vh;                       /* altura segura en viewport */
-      margin:0;
-      border-radius:24px; overflow:hidden; position:relative;
-      display:flex; align-items:center; justify-content:center; /* centra la imagen */
-      background:linear-gradient(180deg, rgba(21,26,34,.65), rgba(21,26,34,.45));
-      border:1px solid rgba(198,165,107,.32);
-      box-shadow:0 18px 42px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.05);
-      transform:perspective(1200px) rotateX(0deg) rotateY(0deg);
-      transition:filter .2s ease;
-    }
-    /* halo + barrido */
-    .media-frame::before{
-      content:""; position:absolute; inset:-15%; border-radius:32px; z-index:0;
-      background:
-        radial-gradient(60% 60% at 50% 40%, rgba(198,165,107,.22), transparent 60%),
-        conic-gradient(from 0deg, rgba(198,165,107,.22), rgba(226,201,149,.14), rgba(0,0,0,0) 35%, rgba(0,0,0,0) 65%, rgba(198,165,107,.22));
-      filter:blur(14px) saturate(1.05);
-      animation:spinHalo 18s linear infinite;
-    }
-    @keyframes spinHalo{to{transform:rotate(360deg)}}
-    .media-frame::after{
-      content:""; position:absolute; left:-40%; right:-40%; top:-20%; height:45%; transform:rotate(-8deg);
-      background:linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,0));
-      mix-blend-mode:screen; z-index:2; animation:sweep 6s ease-in-out infinite;
-    }
-    @keyframes sweep{0%,20%{transform:translateY(-140%) rotate(-8deg);opacity:0}35%{opacity:1}60%,100%{transform:translateY(220%) rotate(-8deg);opacity:0}}
-    .hero-img{
-      position:relative; z-index:1; display:block;
-      width:100%; height:auto;                 /* << muestra toda la imagen */
-      max-height:calc(70vh - 20px);
-      object-fit:contain;
-      filter:contrast(1.03) saturate(1.02);
-      animation:floatY 6.5s ease-in-out infinite;
-    }
-    @keyframes floatY{0%,100%{transform:translateY(0) scale(1.01)}50%{transform:translateY(-6px) scale(1.015)}}
-
-    .media-frame.noimg{
-      background:radial-gradient(50% 40% at 50% 45%, rgba(198,165,107,.18), rgba(0,0,0,.25) 70%), linear-gradient(180deg, rgba(21,26,34,.65), rgba(21,26,34,.45));
-    }
-    .media-frame.noimg::before{display:none}
-
-    footer{padding:12px 18px; font-size:.9rem; color:var(--muted); display:flex; justify-content:space-between; align-items:center; background:linear-gradient(to top, rgba(7,7,7,.85), transparent)}
-    footer a{color:var(--brand-2); text-decoration:none}
-
-    @media (max-width:980px){ .media-frame{width:min(100%,580px)} }
-    @media (max-width:560px){ .media-frame{width:100%; border-radius:18px} .top-marquee{border-radius:8px} }
-  </style>
+  <!-- CSS principal -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
 </head>
 <body>
   <!-- Fondo con imagen + cortina -->
@@ -219,7 +23,7 @@
   <div class="grid" aria-hidden="true"></div>
   <div class="bg-overlay" aria-hidden="true"></div>
 
-  <header>
+  <header class="site-header">
     <div class="brand" aria-label="Marca">
       <!-- Ícono balanza en dorado -->
       <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -264,7 +68,7 @@
         <figure class="media-frame" id="tilt-card" aria-label="Retrato del equipo jurídico">
           <img
             class="hero-img"
-            src="{{ url_for('static', filename='static/claudianinofondo.png') }}"
+            src="{{ url_for('static', filename='claudianinofondo.png') }}"
             alt="Atención legal profesional"
             loading="eager"
             decoding="async"
@@ -300,7 +104,7 @@
               <path d="M12 2l3 6 6 .9-4.5 4.4L17.8 20 12 16.9 6.2 20l1.3-6.7L3 8.9 9 8l3-6z" stroke="#e2c995" stroke-width="1.2"/>
             </svg>
             <div>
-              <div style="font-weight:600">Confianza verificada</div>
+              <div class="seal-title">Confianza verificada</div>
               <div class="muted">Atención personalizada y cumplimiento estricto de la ética profesional.</div>
             </div>
           </div>
@@ -310,7 +114,7 @@
               <path d="M8 12h8M12 8v8" stroke="#c6a56b" stroke-width="1.2" stroke-linecap="round"/>
             </svg>
             <div>
-              <div style="font-weight:600">Soluciones claras</div>
+              <div class="seal-title">Soluciones claras</div>
               <div class="muted">Explicamos escenarios y costos antes de iniciar cualquier gestión.</div>
             </div>
           </div>
@@ -324,9 +128,10 @@
     <span><a href="/privacidad">Política de privacidad</a></span>
   </footer>
 
-  <!-- Tilt parallax suave -->
+  <!-- Tilt parallax suave + ajuste dinámico del header -->
   <script>
     (function(){
+      // Tilt suave
       const card = document.getElementById('tilt-card');
       let raf;
       function handle(e){
@@ -348,6 +153,21 @@
         card.addEventListener('mousemove', handle);
         card.addEventListener('mouseleave', reset);
       }
+
+      // Calcula altura real del header y la pasa a --header-h
+      const header = document.querySelector('.site-header');
+      const setHeaderHeight = () => {
+        if(!header) return;
+        const h = Math.ceil(header.getBoundingClientRect().height);
+        document.documentElement.style.setProperty('--header-h', h + 'px');
+      };
+      setHeaderHeight();
+      // Recalcula al cambiar tamaño/zoom (ResizeObserver + resize)
+      if('ResizeObserver' in window){
+        new ResizeObserver(setHeaderHeight).observe(header);
+      }
+      window.addEventListener('resize', setHeaderHeight);
+      window.addEventListener('orientationchange', setHeaderHeight);
     })();
   </script>
 </body>

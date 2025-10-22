@@ -653,3 +653,256 @@ body{
     order: 1;
   }
 }
+/* ===========================================================
+   FUNDACIÓN — TEMA DORADO CON HEADER FIJO Y LÍMITES DE CRECIMIENTO
+=========================================================== */
+
+/* Variables base */
+:root{
+  --bg:#070707;
+  --panel:#0c0e12;
+  --ink:#e9eef6;
+  --muted:#9aa6bc;
+  --brand:#c6a56b;
+  --brand-2:#e2c995;
+  --ring:rgba(198,165,107,.35);
+  --grid:#10151f;
+  --bg-img: url('/static/ajedrez.jpg');
+
+  /* Altura del header (se actualiza por JS). Fallback por si JS no carga. */
+  --header-h: 160px;
+}
+
+/* Reset mínimo */
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+body{
+  margin:0; color:var(--ink); background:var(--bg);
+  font:400 16px/1.6 ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+  /* El header es fixed; el main agrega padding-top dinámico */
+  display:grid; grid-template-rows:auto 1fr auto; overflow-x:hidden;
+}
+
+/* ===== Fondo ajedrez + cortina ===== */
+.bg{ position:fixed; inset:0; z-index:-3; }
+.bg-image{
+  position:absolute; inset:0; z-index:-3;
+  background-image:var(--bg-img);
+  background-repeat:no-repeat; background-position:center; background-size:contain;
+  filter:brightness(.35) blur(2px) saturate(.95);
+}
+.grid{
+  position:fixed; inset:0; z-index:-2; pointer-events:none; opacity:.28;
+  background-image:linear-gradient(var(--grid)1px,transparent 1px),
+                   linear-gradient(90deg,var(--grid)1px,transparent 1px);
+  background-size:60px 60px,60px 60px;
+  mask-image:radial-gradient(900px 520px at 50% 30%,#000 45%,transparent 100%);
+}
+.bg-overlay{
+  position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(1200px 600px at 70% -10%, rgba(198,165,107,.10), transparent 60%),
+    radial-gradient(1000px 500px at 20% 110%, rgba(226,201,149,.08), transparent 55%),
+    rgba(7,7,7,.40);
+  animation:breathe 10s ease-in-out infinite;
+}
+@keyframes breathe{
+  0%{background-color:rgba(7,7,7,.38)}
+  50%{background-color:rgba(7,7,7,.52)}
+  100%{background-color:rgba(7,7,7,.38)}
+}
+
+/* ===== Header fijo ===== */
+.site-header{
+  position: fixed; top:0; left:0; right:0; z-index:100;
+  /* Más opaco para que el título siempre se lea */
+  background:linear-gradient(to bottom,rgba(7,7,7,.96),rgba(7,7,7,.78),rgba(7,7,7,.45));
+  backdrop-filter:blur(6px);
+  border-bottom:1px solid rgba(198,165,107,.28);
+  padding:10px 18px 10px;
+  overflow:hidden;
+}
+.brand{display:flex; align-items:center; gap:10px}
+.brand svg{width:28px; height:28px; filter:drop-shadow(0 0 10px rgba(198,165,107,.22))}
+.t1{font-weight:700; letter-spacing:.4px}
+.t2{color:var(--muted); font-size:.9rem}
+
+/* ===== Título futurista con “cortina” ===== */
+.titulo-futurista{
+  max-width: 96%;
+  margin: 6px auto 4px;
+  line-height: 1.12;
+  overflow: hidden;
+  text-align: center;
+  text-transform: uppercase;
+  font-family: 'Audiowide','Orbitron',ui-sans-serif,system-ui;
+  font-weight: 400;
+  letter-spacing: 1px;
+  /* Evita crecer desmedido en zoom: límites estrictos */
+  font-size: clamp(18px, 3.6vw, 34px);
+  background-image: linear-gradient(
+    90deg,
+    #ffffff 0%,
+    #f8f3e3 10%,
+    #eeddb4 22%,
+    #e2c995 34%,
+    #d6b879 48%,
+    #c6a56b 62%,
+    #e2c995 76%,
+    #f8f3e3 88%,
+    #ffffff 100%
+  );
+  background-size: 500% 100%;
+  background-position: 0% 50%;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 14px rgba(198,165,107,.18);
+  animation: curtainSlide 45s linear infinite;
+}
+@keyframes curtainSlide{
+  from{ background-position: 0% 50%; }
+  to  { background-position: 100% 50%; }
+}
+
+/* ===== Marquesina superior ===== */
+.top-marquee{
+  position:relative; overflow:hidden; white-space:nowrap;
+  border:1px solid rgba(198,165,107,.28);
+  background:linear-gradient(180deg, rgba(198,165,107,.12), rgba(198,165,107,.06));
+  color:#f8ecd1; border-radius:10px; margin-top:8px;
+}
+.top-marquee .track{
+  display:inline-block; padding:6px 0;
+  will-change:transform; animation:mscroll 22s linear infinite;
+}
+.top-marquee .bullet{color:var(--brand-2); margin:0 .8rem}
+@keyframes mscroll{from{transform:translateX(0)} to{transform:translateX(-50%)}}
+
+/* ===== Main con compensación por header fijo ===== */
+main{
+  max-width:1100px; width:100%;
+  /* Empuja todo el contenido por debajo del header, siempre visible */
+  padding: calc(var(--header-h) + 12px) 20px 80px;
+  margin:0 auto;
+}
+
+/* ===== Hero ===== */
+.hero{
+  display:grid; grid-template-columns:1.15fr .95fr; gap:32px; align-items:center;
+}
+@media (max-width:980px){ .hero{grid-template-columns:1fr; gap:22px;} }
+
+/* ===== Panel ===== */
+.panel{
+  background:linear-gradient(180deg,rgba(20,24,32,.86),rgba(20,24,32,.66));
+  border:1px solid rgba(198,165,107,.24);
+  border-radius:20px; padding:22px; position:relative; overflow:hidden;
+  box-shadow:0 10px 30px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.05);
+}
+.panel::after{
+  content:""; position:absolute; inset:-1px; border-radius:20px; pointer-events:none;
+  background:conic-gradient(from 0deg at 50% 50%, rgba(198,165,107,.28), rgba(226,201,149,.18), rgba(0,0,0,0) 35%, rgba(0,0,0,0) 65%, rgba(198,165,107,.28));
+  mask:linear-gradient(#000,#000) content-box, linear-gradient(#000,#000);
+  -webkit-mask-composite:xor; mask-composite:exclude; padding:1px;
+}
+h1{
+  margin:.2rem 0 0; font-weight:800;
+  /* Evita crecimientos excesivos en zoom */
+  font-size: clamp(22px, 3.8vw, 36px);
+  line-height:1.15;
+}
+p.lead{margin:.6rem 0 1.0rem; color:var(--muted); font-size:clamp(14px,2.6vw,17px)}
+.badges{display:flex; flex-wrap:wrap; gap:10px; margin:14px 0 8px}
+.badge{font-size:.82rem; color:#f6eddc; padding:6px 10px; border:1px solid rgba(198,165,107,.35); border-radius:999px; background:rgba(198,165,107,.14)}
+.cta{display:flex; gap:12px; margin-top:14px; flex-wrap:wrap}
+.btn{
+  border:1px solid rgba(198,165,107,.38);
+  display:inline-flex; align-items:center; justify-content:center; gap:10px;
+  /* Tamaño moderado y estable en zoom */
+  padding: clamp(8px, 1.2vw, 12px) clamp(12px, 2vw, 18px);
+  border-radius:14px; color:var(--ink); text-decoration:none;
+  font-size: clamp(13px, 1.6vw, 15.5px);
+  background:linear-gradient(180deg, rgba(198,165,107,.18), rgba(21,26,34,.7));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.05), 0 6px 18px rgba(0,0,0,.4);
+  transition:transform .15s, background .2s, box-shadow .2s;
+}
+.btn:hover{
+  transform:translateY(-1px);
+  background:linear-gradient(180deg, rgba(226,201,149,.22), rgba(21,26,34,.75));
+  box-shadow:0 10px 24px rgba(198,165,107,.18)
+}
+.muted{color:var(--muted)}
+
+/* ===== Pila de sellos ===== */
+.hero-stack{display:grid; gap:18px; align-content:start;}
+.side{display:grid; gap:12px; align-content:start; height:100%;}
+.seal{
+  display:flex; align-items:center; gap:12px; padding:12px 14px; border-radius:14px;
+  background:linear-gradient(180deg, rgba(20,24,32,.85), rgba(20,24,32,.6));
+  border:1px solid rgba(198,165,107,.24);
+}
+.seal svg{width:22px; height:22px}
+.seal-title{ font-weight:600; }
+
+/* ===== Media (foto animada) con límites estrictos ===== */
+.hero-media{min-height:320px; display:grid; place-items:center;}
+.media-frame{
+  width: clamp(280px, 48vw, 680px);
+  /* Limita la altura para que no domine al hacer zoom ni en pantallas chicas */
+  max-height: clamp(260px, 50svh, 520px);
+  margin:0;
+  border-radius:24px; overflow:hidden; position:relative;
+  display:flex; align-items:center; justify-content:center;
+  background:linear-gradient(180deg, rgba(21,26,34,.65), rgba(21,26,34,.45));
+  border:1px solid rgba(198,165,107,.32);
+  box-shadow:0 18px 42px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.05);
+  transform:perspective(1200px) rotateX(0deg) rotateY(0deg);
+  transition:filter .2s ease;
+}
+.media-frame::before{
+  content:""; position:absolute; inset:-15%; border-radius:32px; z-index:0;
+  background:
+    radial-gradient(60% 60% at 50% 40%, rgba(198,165,107,.22), transparent 60%),
+    conic-gradient(from 0deg, rgba(198,165,107,.22), rgba(226,201,149,.14), rgba(0,0,0,0) 35%, rgba(0,0,0,0) 65%, rgba(198,165,107,.22));
+  filter:blur(14px) saturate(1.05);
+  animation:spinHalo 18s linear infinite;
+}
+@keyframes spinHalo{to{transform:rotate(360deg)}}
+.media-frame::after{
+  content:""; position:absolute; left:-40%; right:-40%; top:-20%; height:45%; transform:rotate(-8deg);
+  background:linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,0));
+  mix-blend-mode:screen; z-index:2; animation:sweep 6s ease-in-out infinite;
+}
+@keyframes sweep{0%,20%{transform:translateY(-140%) rotate(-8deg);opacity:0}35%{opacity:1}60%,100%{transform:translateY(220%) rotate(-8deg);opacity:0}}
+
+.hero-img{
+  position:relative; z-index:1; display:block;
+  width:100%;
+  height: auto;
+  object-fit: contain;
+  max-height: calc(50svh - 20px); /* hace match con el límite del frame */
+  filter:contrast(1.03) saturate(1.02);
+  animation:floatY 6.5s ease-in-out infinite;
+}
+@keyframes floatY{0%,100%{transform:translateY(0) scale(1.01)}50%{transform:translateY(-6px) scale(1.015)}}
+
+.media-frame.noimg{
+  background:radial-gradient(50% 40% at 50% 45%, rgba(198,165,107,.18), rgba(0,0,0,.25) 70%), linear-gradient(180deg, rgba(21,26,34,.65), rgba(21,26,34,.45));
+}
+.media-frame.noimg::before{display:none}
+
+/* ===== Footer ===== */
+footer{
+  padding:12px 18px; font-size:.9rem; color:var(--muted);
+  display:flex; justify-content:space-between; align-items:center;
+  background:linear-gradient(to top, rgba(7,7,7,.85), transparent)
+}
+footer a{color:var(--brand-2); text-decoration:none}
+
+/* ===== Responsivo ===== */
+@media (max-width:980px){
+  .media-frame{ width: clamp(280px, 92vw, 620px); }
+}
+@media (max-width:560px){
+  .media-frame{ border-radius:18px }
+  .top-marquee{ border-radius:8px }
+}
