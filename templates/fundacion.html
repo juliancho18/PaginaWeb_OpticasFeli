@@ -11,75 +11,6 @@
 
   <!-- CSS global -->
   <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
-  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Open+Sans&display=swap" rel="stylesheet">
-
-  <!-- Estilos específicos del carrusel de fotos (scopeado) -->
-  <style>
-    /* ==========================
-       Carrusel Coverflow Futurista
-       ========================== */
-    .page-servicios .photo-carousel{
-      max-width:1100px; margin:0 auto 2.2rem; padding:0 1rem;
-    }
-    .page-servicios .pc-header{
-      margin:0 0 .6rem; text-align:center; font-family:"Merriweather",serif; font-size:clamp(1.15rem,2.6vw,1.6rem);
-    }
-    .page-servicios .pc-wrap{
-      position:relative; height:clamp(260px, 58svh, 520px);
-      perspective:1300px; -webkit-perspective:1300px;
-    }
-    .page-servicios .pc-track{
-      position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
-      transform-style:preserve-3d; will-change:transform;
-    }
-    .page-servicios .pc-item{
-      position:absolute; width:clamp(200px,36vw,520px); aspect-ratio:16/9; border-radius:18px; overflow:hidden;
-      background:radial-gradient(120% 160% at 0% 0%, rgba(255,255,255,.08), rgba(255,255,255,.02));
-      border:1px solid rgba(212,175,55,.28);
-      box-shadow:
-        0 18px 46px rgba(0,0,0,.45),
-        inset 0 0 0 1px rgba(255,255,255,.06);
-      transition:transform .7s cubic-bezier(.22,.61,.36,1), filter .5s ease, opacity .5s ease, box-shadow .5s ease;
-      transform-origin:center center;
-      will-change:transform, opacity, filter;
-      cursor:pointer;
-    }
-    .page-servicios .pc-item::after{ /* halo giratorio suave */
-      content:""; position:absolute; inset:-2px; border-radius:20px; pointer-events:none;
-      background:conic-gradient(from var(--rot,0deg), rgba(212,175,55,.22), rgba(246,232,195,.15), transparent 70%);
-      filter:blur(12px); opacity:.22; animation:pc-rot 12s linear infinite;
-    }
-    @keyframes pc-rot{ to{ transform:rotate(360deg); } }
-    .page-servicios .pc-item img{
-      width:100%; height:100%; display:block; object-fit:cover; filter:saturate(1.05) contrast(1.05);
-      transform:translateZ(0);
-    }
-    .page-servicios .pc-item .pc-cap{
-      position:absolute; left:0; right:0; bottom:0; padding:.65rem .8rem;
-      font-family:"Orbitron",sans-serif; font-size:.95rem; color:#f9f9f6;
-      background:linear-gradient(to top, rgba(0,0,0,.55), rgba(0,0,0,.05));
-      text-shadow:0 1px 2px rgba(0,0,0,.55);
-      opacity:.95; pointer-events:none;
-    }
-
-    /* Controles */
-    .page-servicios .pc-arrow{
-      position:absolute; top:50%; transform:translateY(-50%); z-index:5;
-      border:1px solid rgba(212,175,55,.35); background:rgba(0,0,0,.35);
-      color:#f9f9f6; padding:.6rem .8rem; border-radius:12px; cursor:pointer;
-      transition:transform .15s ease, box-shadow .2s ease, background .2s ease;
-      backdrop-filter:blur(6px);
-    }
-    .page-servicios .pc-arrow:hover{ transform:translateY(-50%) scale(1.05); box-shadow:0 10px 24px rgba(0,0,0,.35) }
-    .page-servicios .pc-prev{ left:.4rem; }
-    .page-servicios .pc-next{ right:.4rem; }
-
-    /* Estados responsivos */
-    @media (max-width:760px){
-      .page-servicios .pc-item{ border-radius:14px; }
-      .page-servicios .pc-arrow{ display:none; } /* gestos táctiles */
-    }
-  </style>
 </head>
 
 <body class="page-servicios" style="--services-bg: url('{{ url_for('static', filename='fundacion_b.jpg') }}');">
@@ -114,7 +45,7 @@
       </section>
     </header>
 
-    <!-- PANEL / FEATURES / MÉTRICAS / TESTIMONIOS (se conserva igual del último entregado) -->
+    <!-- PANEL / FEATURES / MÉTRICAS / TESTIMONIOS -->
     <main class="main-content">
       <!-- PANEL DINÁMICO -->
       <section id="dynamic-panel" class="content-panel" aria-live="polite">
@@ -197,7 +128,7 @@
         </div>
       </section>
 
-      <!-- NUEVO: CARRUSEL DE FOTOS (coverflow) -->
+      <!-- CARRUSEL DE FOTOS (coverflow) -->
       <section class="photo-carousel" aria-label="Galería de fotos">
         <h3 class="pc-header">Galería de Programas y Obras</h3>
         <div class="pc-wrap">
@@ -217,7 +148,7 @@
         </div>
       </section>
 
-      <!-- OBRAS / PROGRAMAS (se mantiene como cards en marquee) -->
+      <!-- OBRAS / PROGRAMAS -->
       <section class="tendencias" aria-label="Nuestras obras">
         <h3 class="trend-title">Obras y Programas</h3>
         <div class="t-row">
