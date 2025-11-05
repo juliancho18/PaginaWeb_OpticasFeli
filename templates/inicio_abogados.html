@@ -2,289 +2,173 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
   <title>CLAN | Abogados y Asociados</title>
 
   <!-- Preload de la imagen de fondo -->
-  <link rel="preload" as="image" href="{{ url_for('static', filename='abogados_agruapadosD.jpg') }}">
+  <link rel="preload" as="image" href="{{ url_for('static', filename='ajedrez.jpg') }}">
 
+  <!-- CSS principal -->
   <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+
+  <!-- Fuentes (solo las que usa esta página) -->
   <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Open+Sans&display=swap" rel="stylesheet">
 
+  <!-- Overlays sutiles para este “tema” -->
   <style>
-    :root{
-      --gold-1:#d4af37; --gold-2:#f6e8c3; --ivory:#f9f9f6;
-      --overlay-max:.55; --panel-bg:rgba(255,255,255,.06);
-      --smoke:0;
+    /* Fondo sutil con ajedrez + halo cian/dorado (no rompe tu CSS global) */
+    .page-servicios .bg-image{
+      background-image:
+        radial-gradient(1200px 600px at 70% -10%, rgba(124, 243, 255, .06), transparent 60%),
+        radial-gradient(1000px 500px at 15% 110%, rgba(226, 201, 149, .06), transparent 55%),
+        var(--services-bg) !important;
+      background-size: cover !important;
+      background-position: center 24% !important;
+      filter: brightness(.92) saturate(1.02) contrast(1.03);
     }
-
-    /* ===== Fondo con cortina + parallax ===== */
-    .bg{position:fixed; inset:0; z-index:-2; overflow:hidden;}
-    .bg-image{
-      position:absolute; inset:0;
-      background-image:url('{{ url_for("static", filename="abogados_agruapadosD.jpg") }}');
-      background-size:cover; background-position:center 26%;
-      filter:saturate(1.05) contrast(1.06) brightness(1.02);
-      transform:translateZ(0); will-change:background-position;
-    }
-    .bg-overlay{position:absolute; inset:0; z-index:1; background:rgba(18,20,22,.30);}
-    .bg-smoke{
-      position:absolute; inset:0; z-index:2; pointer-events:none;
-      opacity:var(--smoke); transition:opacity .2s linear;
-      background:
-        radial-gradient(120% 65% at 50% 0%, rgba(10,10,10,.55) 0%, rgba(10,10,10,0) 60%),
-        linear-gradient(180deg, rgba(10,10,10,.15), rgba(10,10,10,0) 40%, rgba(10,10,10,.45) 90%);
-    }
-
-    /* ===== Hero ===== */
-    .hero{min-height:100svh; position:relative; display:flex; flex-direction:column; justify-content:flex-end; padding:clamp(1rem,3vw,2rem);}
-    .hero .overlay{position:absolute; inset:0; z-index:3; background:linear-gradient(180deg, rgba(0,0,0,.18) 0%, rgba(0,0,0,.42) 58%, rgba(0,0,0,.60) 100%);}
-    .hero-content{position:relative; z-index:4; max-width:1100px; margin:0 auto .8rem; padding:0 .5rem; text-align:center;}
-
-    .gold-shimmer{
-      background-image:linear-gradient(120deg, var(--ivory), var(--gold-2), var(--gold-1), var(--ivory));
-      background-size:300% 100%;
-      -webkit-background-clip:text; background-clip:text; color:transparent;
-      animation:shine 12s linear infinite; letter-spacing:.5px;
-    }
-    @keyframes shine{0%{background-position:0% 50%}100%{background-position:100% 50%}}
-    .tagline{color:var(--ivory); opacity:.9; margin:.4rem 0 .6rem;}
-
-    /* ===== Slider centrado ===== */
-    .slider{
-      position:relative; z-index:4;
-      display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:.6rem;
-      max-width:1100px; margin:0 auto 1rem; padding:.3rem .6rem;
-    }
-    .slider-track{
-      display:flex; justify-content:center; align-items:center;
-      gap:20px; overflow:visible; transform:translateX(0); transition:transform .5s ease;
-    }
-    .slider-track::before, .slider-track::after{content:""; flex:0 0 8px;}
-    .slide{
-      min-width:220px; padding:.9rem 1.1rem; border-radius:999px; text-align:center;
-      backdrop-filter:blur(10px);
-      background:linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.03));
-      border:1px solid rgba(212,175,55,.30);
-      color:var(--ivory); cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.22);
-      transition:transform .25s, border-color .25s, background .25s;
-      white-space:nowrap; text-overflow:ellipsis; overflow:hidden;
-    }
-    .slide:hover{transform:translateY(-2px); border-color:#d4af37}
-    .slide.active{transform:translateY(-3px); border-color:#d4af37; background:linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.05));}
-    .arrow{background:transparent; color:var(--ivory); border:1px solid rgba(255,255,255,.25); border-radius:12px; padding:.45rem .65rem; cursor:pointer}
-    .arrow:hover{border-color:#d4af37}
-    .banner-image{display:none;}
-
-    /* ===== Panel dinámico (imagen + texto + CTA) ===== */
-    .content-panel{
-      position:relative; z-index:4; margin:.8rem auto 1.4rem; max-width:1100px;
-      padding:1.2rem 1.25rem 1.35rem;
-      background:linear-gradient(180deg, var(--panel-bg), rgba(255,255,255,.03));
-      border:1px solid rgba(212,175,55,.24); border-radius:18px; color:var(--ivory); box-shadow:0 12px 34px rgba(0,0,0,.32);
-    }
-    #panel-title{font-family:"Merriweather", serif; font-size:clamp(1.2rem, 2.8vw, 1.8rem); margin:0 0 .65rem;}
-
-    .panel-media{margin:.2rem 0 .9rem;}
-    .holo-card{
-      position:relative; border-radius:16px; overflow:hidden;
-      border:1px solid rgba(212,175,55,.25);
-      background:radial-gradient(120% 180% at 0% 0%, rgba(255,255,255,.10), rgba(255,255,255,.02));
-      box-shadow:0 10px 28px rgba(0,0,0,.32), inset 0 0 0 1px rgba(255,255,255,.04);
-      aspect-ratio:16/9;
-    }
-    .holo-card img{width:100%; height:100%; object-fit:cover; display:block; filter:saturate(1.05) contrast(1.05);}
-
-    /* Animaciones distintas por sección */
-    .kenburns img{animation:kenburns 8s ease both;}
-    @keyframes kenburns{from{transform:scale(1.06) translateY(0)} to{transform:scale(1) translateY(-2%)}}
-
-    .tilt{perspective:1000px;}
-    .tilt img{transform-origin:center; animation:tiltIn .7s ease both;}
-    @keyframes tiltIn{from{opacity:0; transform:rotateX(8deg) translateY(6px) scale(1.02)} to{opacity:1; transform:rotateX(0) translateY(0) scale(1)}}
-
-    .slideup img{clip-path:inset(20% 0 20% 0 round 8px); animation:slideUp .7s ease both;}
-    @keyframes slideUp{from{opacity:0; transform:translateY(12px)} to{opacity:1; transform:translateY(0)}}
-
-    .clipdiag img{clip-path:polygon(0 0, 0 100%, 100% 100%, 100% 0, 65% 0, 35% 0); animation:clipOpen .8s ease both;}
-    @keyframes clipOpen{from{clip-path:polygon(0 0,0 100%,0 100%,0 0,0 0,0 0); opacity:0;} to{clip-path:polygon(0 0,0 100%,100% 100%,100% 0,65% 0,35% 0); opacity:1;}}
-
-    .glowscan{position:relative;}
-    .glowscan::after{
-      content:""; position:absolute; inset:-50% -50%;
-      background:linear-gradient(70deg, rgba(255,255,255,.18), rgba(255,255,255,0) 35%);
-      transform:translateX(-60%) rotate(8deg); animation:scan 1.6s ease .2s 1 forwards; pointer-events:none;
-    }
-    @keyframes scan{to{transform:translateX(60%) rotate(8deg); opacity:0}}
-
-    .zoomblur img{filter:blur(4px) saturate(1.05); animation:focusIn .7s ease both;}
-    @keyframes focusIn{to{filter:blur(0) saturate(1.05); transform:scale(1)}}
-
-    .animate-enter{animation:fadeUp .5s ease}
-    .stagger-in{opacity:0; animation:fadeUp .5s ease forwards}
-    @keyframes fadeUp{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:translateY(0)}}
-
-    /* ===== CTA “Ver detalle” (panel) ===== */
-    .panel-cta-wrap{display:flex; justify-content:center; margin-top:.9rem;}
-    .cta-neo{
-      --ring: conic-gradient(from 0deg at 50% 50%, #d4af37, #f6e8c3, #d4af37 70%, transparent 72%);
-      position:relative; display:inline-flex; align-items:center; gap:.55rem;
-      padding:.9rem 1.15rem; border-radius:12px; color:#141414; text-decoration:none; font-weight:600;
-      background:linear-gradient(90deg, #d4af37, #f6e8c3);
-      box-shadow:0 10px 30px rgba(0,0,0,.35), 0 0 0 1px rgba(255,255,255,.06) inset;
-      overflow:hidden; isolation:isolate;
-    }
-    .cta-neo::before{
-      content:""; position:absolute; inset:-2px; border-radius:14px; z-index:-1;
-      background:var(--ring); filter:blur(10px); opacity:.0; transition:opacity .25s linear;
-      animation:rotate 6s linear infinite;
-    }
-    .cta-neo::after{
-      content:""; position:absolute; inset:0; border-radius:12px; z-index:-1;
-      background:linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.02));
-      mix-blend-mode:soft-light;
-    }
-    .cta-neo:hover::before{opacity:.45}
-    .cta-neo svg{width:18px; height:18px; transform:translateX(0); transition:transform .25s ease}
-    .cta-neo:hover svg{transform:translateX(3px)}
-    @keyframes rotate{to{transform:rotate(360deg)}}
-
-    /* ===== CTA HEX FUTURISTA (Agendar Cita) ===== */
-    .button-container{position:relative; z-index:4; display:flex; justify-content:center; margin:.8rem 0 2rem;}
-    .q-cta{
-      --c1:#00e5ff;    /* cian */
-      --c2:#00ffa1;    /* verde aqua */
-      --txt:#0b1117;   /* texto oscuro legible */
-      position:relative;
-      display:inline-flex; align-items:center; gap:.6rem;
-      padding:1rem 1.25rem;
-      color:var(--txt); font-weight:700; letter-spacing:.2px;
-      text-decoration:none; user-select:none; -webkit-tap-highlight-color:transparent;
-
-      /* Forma hexagonal suave */
-      clip-path:polygon(8% 0, 92% 0, 100% 50%, 92% 100%, 8% 100%, 0 50%);
-      border:none; outline:0;
-      background:linear-gradient(90deg, var(--c1), var(--c2));
+    /* Borde “ionico” del panel + títulos con glow suave */
+    .page-servicios .content-panel{
       box-shadow:
-        0 18px 38px rgba(0, 229, 255, .18),
-        0 0 0 1px rgba(255,255,255,.06) inset;
-      transition:transform .18s ease, box-shadow .18s ease, filter .18s ease;
-      isolation:isolate;
+        0 24px 60px rgba(0,0,0,.45),
+        0 0 0 1px rgba(226,201,149,.12) inset,
+        0 0 0 1px rgba(124,243,255,.06);
+      position: relative;
     }
-    .q-cta::before{
+    .page-servicios .content-panel::after{
       content:"";
-      position:absolute; inset:-2px; z-index:-1; border-radius:14px;
-      background:conic-gradient(from var(--rot,0deg), var(--c2), var(--c1), var(--c2) 70%, transparent 72%);
-      filter:blur(10px); opacity:.45;
-      animation:q-spin 6s linear infinite;
+      position:absolute; inset:-1px; border-radius:18px; pointer-events:none;
+      background:
+        conic-gradient(from 0deg at 50% 50%,
+          rgba(212,175,55,.28),
+          rgba(124,243,255,.20),
+          rgba(0,0,0,0) 35%,
+          rgba(0,0,0,0) 65%,
+          rgba(212,175,55,.28));
+      mask: linear-gradient(#000,#000) content-box, linear-gradient(#000,#000);
+      -webkit-mask-composite:xor; mask-composite:exclude;
+      padding:1px; border-radius:18px;
+      opacity:.75;
     }
-    .q-cta::after{
-      content:""; position:absolute; inset:0; z-index:-1;
-      background:linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,.05));
-      mix-blend-mode:soft-light;
-      clip-path:inherit;
+    .page-servicios .panel-title{
+      text-shadow: 0 0 18px rgba(212,175,55,.18), 0 0 22px rgba(124,243,255,.15);
     }
-    .q-cta svg{width:18px; height:18px; transform:translateX(0); transition:transform .25s ease}
-    .q-cta:hover svg{transform:translateX(4px)}
-    .q-cta:hover{
-      transform:translateY(-1px);
+    /* Chips/slider más “UI chip” */
+    .page-servicios .slide{
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.04));
+      border-image: linear-gradient(90deg, #d4af37, #7cf3ff) 1;
+      border-width: 1px; border-style: solid;
+    }
+    .page-servicios .slide.active{
+      box-shadow: 0 10px 26px rgba(0,0,0,.25), 0 0 0 2px rgba(124,243,255,.18);
+    }
+    /* Tarjetas compactas (una debajo de otra en móvil) */
+    .page-servicios .features{
+      max-width: 880px;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 16px;
+    }
+    @media (max-width: 900px){
+      .page-servicios .features{ grid-template-columns: 1fr; max-width: 680px; }
+    }
+    .page-servicios .fx-card{
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+      border: 1px solid rgba(212,175,55,.22);
       box-shadow:
-        0 22px 44px rgba(0, 229, 255, .22),
-        0 0 0 1px rgba(255,255,255,.10) inset;
+        0 10px 28px rgba(0,0,0,.28),
+        0 0 0 1px rgba(124,243,255,.06) inset;
+      position: relative;
     }
-    .q-cta:active{transform:translateY(0)}
-    .q-cta:focus-visible{
-      outline:2px solid #00ffa1; outline-offset:4px;
-      box-shadow:
-        0 0 0 3px rgba(0, 255, 161, .28),
-        0 18px 38px rgba(0, 229, 255, .18),
-        0 0 0 1px rgba(255,255,255,.06) inset;
+    .page-servicios .fx-card::before{
+      content:""; position:absolute; inset:0; pointer-events:none; border-radius:18px;
+      background:
+        radial-gradient(600px 220px at 20% -10%, rgba(124,243,255,.08), transparent 60%),
+        radial-gradient(500px 200px at 120% 120%, rgba(226,201,149,.08), transparent 55%);
+      opacity:.8;
     }
-    @keyframes q-spin{to{transform:rotate(360deg)}}
-    @media (prefers-reduced-motion:reduce){
-      .q-cta, .q-cta::before, .cta-neo::before{animation:none; transition:none}
+    /* CTA finales tal como pediste */
+    .page-servicios .panel-cta-wrap .cta-neo{
+      background: linear-gradient(90deg, #d4af37, #f6e8c3);
+      color:#111;
+      border:1px solid rgba(212,175,55,.35);
     }
-
-    /* ===== Secciones inferiores ===== */
-    .features{max-width:1200px; margin:0 auto 2.2rem; padding:0 1rem; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem;}
-    .fx-card{position:relative; border-radius:18px; padding:1.1rem; background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03)); border:1px solid rgba(212,175,55,.22); color:var(--ivory); box-shadow:0 8px 28px rgba(0,0,0,.28); transform:translateY(0); animation:float 6s ease-in-out infinite;}
-    .fx-card:nth-child(2){animation-delay:1s} .fx-card:nth-child(3){animation-delay:2s}
-    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-    .chip{display:inline-block; padding:.28rem .6rem; border-radius:999px; font-size:.82rem; background:rgba(212,175,55,.18); border:1px solid rgba(212,175,55,.35); margin-bottom:.5rem;}
-    .metrics{max-width:1200px; margin:0 auto 2.2rem; padding:0 1rem; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem;}
-    .metric{text-align:center; padding:1rem; border-radius:16px; background:linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.02)); border:1px solid rgba(212,175,55,.2); color:var(--ivory);}
-    .metric .num{font-size:clamp(1.6rem,4vw,2.2rem); font-weight:700;} .metric .lbl{opacity:.9}
-    .tendencias{max-width:1200px; margin:0 auto 2.6rem; padding:0 1rem;}
-    .t-row{display:flex; gap:1rem; overflow:hidden; mask-image:linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%);}
-    .t-card{flex:0 0 260px; border-radius:16px; padding:1rem; background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03)); border:1px solid rgba(212,175,55,.2); color:var(--ivory); box-shadow:0 6px 20px rgba(0,0,0,.22);}
-    .t-row .inner{display:flex; gap:1rem; animation:scrollX 28s linear infinite;}
-    @keyframes scrollX{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-
-    @media (max-width:900px){
-      .slider-track{flex-wrap:wrap; justify-content:center;}
-      .slide{min-width:180px}
-      .features{grid-template-columns:1fr;}
-      .metrics{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .page-servicios .panel-cta-wrap .cta-neo svg{ display:none !important; }
+    .page-servicios .button-container .q-cta{
+      background:#0b0d12; color:#f9f9f6;
+      border:1px solid rgba(255,255,255,.18);
+      clip-path:none; border-radius: 999px;
+    }
+    .page-servicios .button-container .q-cta svg{ display:none !important; }
+    @media (max-width: 640px){
+      .page-servicios .panel-cta-wrap .cta-neo,
+      .page-servicios .button-container .q-cta{
+        width:100%; max-width:560px; justify-content:center;
+      }
+    }
+    /* Micro-mejora tipográfica móvil */
+    @media (max-width:560px){
+      .page-servicios{ font-size:17px; }
+      .page-servicios .fx-card p{ font-size:.98rem; line-height:1.6; }
     }
   </style>
 </head>
 
-<body>
+<body class="page-servicios">
   <!-- Fondo fijo + cortinas -->
   <div class="bg" aria-hidden="true">
-    <div class="bg-image"></div>
+    <div class="bg-image" id="services-bg"></div>
     <div class="bg-overlay"></div>
     <div class="bg-smoke"></div>
   </div>
 
   <div class="site">
-    <header class="hero">
-      <div class="overlay"></div>
+    <header class="hero hero--serv">
+      <div class="overlay" aria-hidden="true"></div>
 
       <div class="hero-content">
-        <h1 class="gold-shimmer" style="font-size:clamp(1.6rem, 3.8vw, 2.6rem); margin:0;">
-          CLAN Abogados & Asociados
-        </h1>
+        <h1 class="gold-shimmer hero-title">CLAN Abogados &amp; Asociados</h1>
         <p class="tagline">Defensa estratégica con enfoque humano y tecnología: asesoría jurídica clara, efectiva y cercana.</p>
       </div>
 
       <!-- SLIDER (centrado) -->
       <section class="slider" aria-label="Secciones destacadas">
-        <button class="arrow prev" aria-label="Anterior">&lsaquo;</button>
+        <button class="arrow prev" aria-label="Anterior" type="button">&lsaquo;</button>
         <div class="slider-track">
-          <div class="slide">Acerca de nosotros</div>
-          <div class="slide">Ubícanos</div>
-          <div class="slide">Líneas de atención</div>
-          <div class="slide">Nuestro Equipo</div>
-          <div class="slide">Nuestra fundación</div>
-          <div class="slide">Nuestros Servicios</div>
+          <div class="slide" tabindex="0" role="button" aria-controls="dynamic-panel">Acerca de nosotros</div>
+          <div class="slide" tabindex="0" role="button" aria-controls="dynamic-panel">Ubícanos</div>
+          <div class="slide" tabindex="0" role="button" aria-controls="dynamic-panel">Líneas de atención</div>
+          <div class="slide" tabindex="0" role="button" aria-controls="dynamic-panel">Nuestro Equipo</div>
+          <div class="slide" tabindex="0" role="button" aria-controls="dynamic-panel">Nuestra fundación</div>
+          <div class="slide" tabindex="0" role="button" aria-controls="dynamic-panel">Nuestros Servicios</div>
         </div>
-        <button class="arrow next" aria-label="Siguiente">&rsaquo;</button>
+        <button class="arrow next" aria-label="Siguiente" type="button">&rsaquo;</button>
       </section>
     </header>
 
     <!-- Panel dinámico con imagen, descripción y CTA -->
     <main class="main-content">
       <section id="dynamic-panel" class="content-panel" aria-live="polite">
-        <h2 id="panel-title" class="gold-shimmer">Acerca de nosotros</h2>
+        <h2 id="panel-title" class="gold-shimmer panel-title">Acerca de nosotros</h2>
         <div id="panel-body"></div>
         <div class="panel-cta-wrap">
           <a id="panel-cta" class="cta-neo" href="#" rel="nofollow">
             <span>Ver detalle</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.172 12L7.05 5.879l1.414-1.414L16 12l-7.536 7.536-1.414-1.415z"/></svg>
           </a>
         </div>
       </section>
     </main>
 
-    <!-- CTA general: Agendar cita (hex futurista) -->
+    <!-- CTA general: Agendar cita -->
     <div class="button-container">
-      <a href="https://wa.me/573222473405?text=Hola%2C%20quiero%20agendar%20una%20cita%20jur%C3%ADdica"
-         target="_blank" class="q-cta" aria-label="Agendar cita por WhatsApp">
+      <a
+        href="https://wa.me/573222473405?text=Hola%2C%20quiero%20agendar%20una%20cita%20jur%C3%ADdica"
+        target="_blank" rel="noopener"
+        class="q-cta" aria-label="Agendar cita por WhatsApp">
         <span>Agendar Cita</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path fill="currentColor" d="M13.172 12L7.05 5.879l1.414-1.414L16 12l-7.536 7.536-1.414-1.415z"/>
-        </svg>
       </a>
     </div>
 
@@ -292,48 +176,51 @@
     <section class="features" aria-label="Diferenciales CLAN">
       <article class="fx-card">
         <span class="chip">Tecnología legal</span>
-        <h3 class="gold-shimmer" style="margin:.2rem 0 .4rem; font-size:1.15rem;">Tablero de tu caso en tiempo real</h3>
+        <h3 class="gold-shimmer fx-title">Tablero de tu caso en tiempo real</h3>
         <p>Seguimiento 24/7 con trazabilidad de actuaciones, vencimientos y documentos. Portal seguro con historial y control de versiones para ti y tu empresa.</p>
       </article>
       <article class="fx-card">
         <span class="chip">Estrategia</span>
-        <h3 class="gold-shimmer" style="margin:.2rem 0 .4rem; font-size:1.15rem;">Litigio con datos</h3>
+        <h3 class="gold-shimmer fx-title">Litigio con datos</h3>
         <p>Priorizamos escenarios y riesgos con analítica de precedentes y criterios probatorios. Entramos a audiencia con línea argumental clara y plan alterno.</p>
       </article>
       <article class="fx-card">
         <span class="chip">Cercanía</span>
-        <h3 class="gold-shimmer" style="margin:.2rem 0 .4rem; font-size:1.15rem;">Acompañamiento humano</h3>
+        <h3 class="gold-shimmer fx-title">Acompañamiento humano</h3>
         <p>Lenguaje claro, actualizaciones periódicas y disponibilidad real. Entendemos el impacto personal y empresarial de cada proceso.</p>
       </article>
     </section>
 
-    <section class="metrics" aria-label="Indicadores">
-      <div class="metric"><div class="num" data-count="1200">0</div><div class="lbl">Casos atendidos</div></div>
-      <div class="metric"><div class="num" data-count="95">0</div><div class="lbl">% satisfacción</div></div>
-      <div class="metric"><div class="num" data-count="24">0</div><div class="lbl">/7 Emergencias</div></div>
-      <div class="metric"><div class="num" data-count="15">0</div><div class="lbl">Años de experiencia</div></div>
-    </section>
-
     <section class="tendencias" aria-label="Servicios en tendencia">
-      <h3 class="gold-shimmer" style="margin:0 0 .6rem; font-size:1.2rem;">Servicios en tendencia</h3>
-      <div class="t-row"><div class="inner">
-        <article class="t-card"><strong>Custodias y alimentos</strong><br><small>Familia · Resolución ágil</small></article>
-        <article class="t-card"><strong>Responsabilidad civil</strong><br><small>Contratos · Seguros</small></article>
-        <article class="t-card"><strong>Despidos y acoso</strong><br><small>Laboral · Defensa</small></article>
-        <article class="t-card"><strong>Violencia intrafamiliar</strong><br><small>Medidas urgentes</small></article>
-        <article class="t-card"><strong>Arrendamientos</strong><br><small>Cobro y restitución</small></article>
+      <h3 class="gold-shimmer trend-title">Servicios en tendencia</h3>
+      <div class="t-row">
+        <div class="inner">
+          <article class="t-card"><strong>Custodias y alimentos</strong><br><small>Familia · Resolución ágil</small></article>
+          <article class="t-card"><strong>Responsabilidad civil</strong><br><small>Contratos · Seguros</small></article>
+          <article class="t-card"><strong>Despidos y acoso</strong><br><small>Laboral · Defensa</small></article>
+          <article class="t-card"><strong>Violencia intrafamiliar</strong><br><small>Medidas urgentes</small></article>
+          <article class="t-card"><strong>Arrendamientos</strong><br><small>Cobro y restitución</small></article>
 
-        <!-- duplicado para bucle infinito -->
-        <article class="t-card"><strong>Custodias y alimentos</strong><br><small>Familia · Resolución ágil</small></article>
-        <article class="t-card"><strong>Responsabilidad civil</strong><br><small>Contratos · Seguros</small></article>
-        <article class="t-card"><strong>Despidos y acoso</strong><br><small>Laboral · Defensa</small></article>
-        <article class="t-card"><strong>Violencia intrafamiliar</strong><br><small>Medidas urgentes</small></article>
-        <article class="t-card"><strong>Arrendamientos</strong><br><small>Cobro y restitución</small></article>
-      </div></div>
+          <!-- duplicado para bucle infinito -->
+          <article class="t-card"><strong>Custodias y alimentos</strong><br><small>Familia · Resolución ágil</small></article>
+          <article class="t-card"><strong>Responsabilidad civil</strong><br><small>Contratos · Seguros</small></article>
+          <article class="t-card"><strong>Despidos y acoso</strong><br><small>Laboral · Defensa</small></article>
+          <article class="t-card"><strong>Violencia intrafamiliar</strong><br><small>Medidas urgentes</small></article>
+          <article class="t-card"><strong>Arrendamientos</strong><br><small>Cobro y restitución</small></article>
+        </div>
+      </div>
     </section>
   </div>
 
   <!-- ====== JS ====== -->
+  <script>
+    // Fondo: usa ajedrez.jpg como base sutil
+    document.documentElement.style.setProperty(
+      '--services-bg',
+      "url('{{ url_for('static', filename='ajedrez.jpg') }}')"
+    );
+  </script>
+
   <script>
     // ===== Slider y Panel =====
     const track = document.querySelector('.slider-track');
@@ -345,10 +232,9 @@
     const panelBody  = document.getElementById('panel-body');
     const panelCta   = document.getElementById('panel-cta');
 
-    // Cambia aquí la extensión si tus imágenes NO son .jpg
     const EXT = 'jpg';
 
-    // Rutas de detalle (ajústalas a tus endpoints reales / url_for)
+    // Endpoints
     const ROUTES = {
       acerca_de_nosotros:   '/acerca',
       ubicanos:             '/ubicanos',
@@ -358,7 +244,7 @@
       nuestros_servicios:   '/servicios'
     };
 
-    // Contenido + animación
+    // Contenido
     const contents = [
       { key:'acerca_de_nosotros', title:'Acerca de nosotros', anim:'kenburns',
         body:`<p>Somos una firma colombiana orientada a resultados. Combinamos experiencia litigiosa, metodologías ágiles y herramientas digitales para lograr <strong>respuestas claras, oportunas y medibles</strong>. Trabajamos con comunicación proactiva, presupuestos cerrados y reportes ejecutivos.</p>` },
@@ -388,7 +274,6 @@
     function renderPanel(i){
       const c = contents[i] || contents[0];
       panelTitle.textContent = c.title;
-
       panelBody.innerHTML = `
         <div class="panel-media">
           <figure class="holo-card ${c.anim}">
@@ -397,39 +282,44 @@
         </div>
         <div class="panel-text">${c.body}</div>
       `;
-
-      // Actualiza CTA dinámica
       panelCta.href = ROUTES[c.key] || '#';
-      panelCta.setAttribute('aria-label', `Ver detalle de ${c.title}`);
+      panelCta.setAttribute('aria-label', \`Ver detalle de \${c.title}\`);
 
-      // Animaciones suaves
       panelTitle.classList.remove('animate-enter'); void panelTitle.offsetWidth; panelTitle.classList.add('animate-enter');
       const kids = Array.from(panelBody.children);
       kids.forEach(el => { el.classList.remove('stagger-in'); el.style.animationDelay='0s'; });
       void panelBody.offsetWidth;
-      kids.forEach((el,i)=>{ el.style.animationDelay=`${i*0.08}s`; el.classList.add('stagger-in'); });
+      kids.forEach((el,i)=>{ el.style.animationDelay=\`\${i*0.08}s\`; el.classList.add('stagger-in'); });
 
       if (window.matchMedia('(max-width: 768px)').matches){
         document.getElementById('dynamic-panel').scrollIntoView({behavior:'smooth', block:'start'});
       }
     }
 
-    function moveTo(idx){ track.style.transform = `translateX(-${idx * slideWidth}px)`; }
+    function moveTo(idx){ track.style.transform = \`translateX(-\${idx * slideWidth}px)\`; }
     function setActive(idx){ slides.forEach(s=>s.classList.remove('active')); slides[idx]?.classList.add('active'); }
 
     prevBtn.addEventListener('click', ()=>{ index = (index===0)? slides.length-1 : index-1; moveTo(index); setActive(index); renderPanel(index); restartAuto(); });
     nextBtn.addEventListener('click', ()=>{ index = (index===slides.length-1)? 0 : index+1; moveTo(index); setActive(index); renderPanel(index); restartAuto(); });
     slides.forEach((s,i)=> s.addEventListener('click', ()=>{ index=i; moveTo(index); setActive(index); renderPanel(index); restartAuto(); }) );
 
-    // ===== Autoplay cada 3 s =====
+    // Accesible con teclado
+    slides.forEach((s)=> s.addEventListener('keydown', (e)=>{
+      if(e.key==='Enter' || e.key===' '){ e.preventDefault(); s.click(); }
+    }));
+
+    // Autoplay
     let interval = null;
     const INTERVAL_MS = 3000;
     function startAuto(){ stopAuto(); interval = setInterval(()=> nextBtn.click(), INTERVAL_MS); }
     function stopAuto(){ if(interval){ clearInterval(interval); interval = null; } }
     function restartAuto(){ startAuto(); }
 
-    const io = new IntersectionObserver(([e])=>{ e && e.isIntersecting ? startAuto() : stopAuto(); }, {threshold:0.25});
+    const io = new IntersectionObserver(([e])=>{
+      if (e && e.isIntersecting) startAuto(); else stopAuto();
+    }, {threshold:0.25});
     io.observe(document.querySelector('.slider'));
+
     document.addEventListener('visibilitychange',()=>{ document.hidden ? stopAuto() : startAuto(); });
     ['mouseenter','touchstart','focusin'].forEach(ev => track.addEventListener(ev, stopAuto, {passive:true}));
     ['mouseleave','touchend','focusout'].forEach(ev => track.addEventListener(ev, startAuto, {passive:true}));
@@ -438,7 +328,10 @@
     moveTo(index); setActive(index); renderPanel(index); startAuto();
 
     // Recalcular medidas en resize
-    addEventListener('resize', ()=>{ slideWidth = slides[0].getBoundingClientRect().width + slideGap; moveTo(index); });
+    addEventListener('resize', ()=>{
+      slideWidth = slides[0].getBoundingClientRect().width + slideGap;
+      moveTo(index);
+    });
   </script>
 
   <script>
@@ -454,9 +347,9 @@
       const p = Math.min(1, scrollY / max);
       const a = ease(p) * (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--overlay-max')) || .55);
       overlay.style.backgroundColor = `rgba(18,20,22, ${a})`;
-      const py = 26 + p * 8; // parallax Y
+      const py = 18 + p * 6; // parallax Y discreto
       bg.style.backgroundPosition = `center ${py}%`;
-      rootStyle.setProperty('--smoke', Math.min(.9, p * .9));
+      rootStyle.setProperty('--smoke', Math.min(.8, p * .8));
     }
 
     let ticking=false;
@@ -466,7 +359,7 @@
   </script>
 
   <script>
-    // ===== Contadores animados =====
+    // ===== Contadores animados (si usas .metric) =====
     const counters = document.querySelectorAll('.metric .num');
     const fmt = n => n.toLocaleString('es-CO');
     const runCounter = el => {
