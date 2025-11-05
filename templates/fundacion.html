@@ -5,12 +5,81 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>CLAN | Fundación</title>
 
-  <!-- Preload imágenes más pesadas -->
+  <!-- Preload imágenes pesadas -->
   <link rel="preload" as="image" href="{{ url_for('static', filename='fundacion_b.jpg') }}">
-  <link rel="preload" as="image" href="{{ url_for('static', filename='nuestra_fundacion.jpg') }}">
+  <link rel="preload" as="image" href="{{ url_for('static', filename='gal_1.jpg') }}">
 
+  <!-- CSS global -->
   <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
   <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Open+Sans&display=swap" rel="stylesheet">
+
+  <!-- Estilos específicos del carrusel de fotos (scopeado) -->
+  <style>
+    /* ==========================
+       Carrusel Coverflow Futurista
+       ========================== */
+    .page-servicios .photo-carousel{
+      max-width:1100px; margin:0 auto 2.2rem; padding:0 1rem;
+    }
+    .page-servicios .pc-header{
+      margin:0 0 .6rem; text-align:center; font-family:"Merriweather",serif; font-size:clamp(1.15rem,2.6vw,1.6rem);
+    }
+    .page-servicios .pc-wrap{
+      position:relative; height:clamp(260px, 58svh, 520px);
+      perspective:1300px; -webkit-perspective:1300px;
+    }
+    .page-servicios .pc-track{
+      position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+      transform-style:preserve-3d; will-change:transform;
+    }
+    .page-servicios .pc-item{
+      position:absolute; width:clamp(200px,36vw,520px); aspect-ratio:16/9; border-radius:18px; overflow:hidden;
+      background:radial-gradient(120% 160% at 0% 0%, rgba(255,255,255,.08), rgba(255,255,255,.02));
+      border:1px solid rgba(212,175,55,.28);
+      box-shadow:
+        0 18px 46px rgba(0,0,0,.45),
+        inset 0 0 0 1px rgba(255,255,255,.06);
+      transition:transform .7s cubic-bezier(.22,.61,.36,1), filter .5s ease, opacity .5s ease, box-shadow .5s ease;
+      transform-origin:center center;
+      will-change:transform, opacity, filter;
+      cursor:pointer;
+    }
+    .page-servicios .pc-item::after{ /* halo giratorio suave */
+      content:""; position:absolute; inset:-2px; border-radius:20px; pointer-events:none;
+      background:conic-gradient(from var(--rot,0deg), rgba(212,175,55,.22), rgba(246,232,195,.15), transparent 70%);
+      filter:blur(12px); opacity:.22; animation:pc-rot 12s linear infinite;
+    }
+    @keyframes pc-rot{ to{ transform:rotate(360deg); } }
+    .page-servicios .pc-item img{
+      width:100%; height:100%; display:block; object-fit:cover; filter:saturate(1.05) contrast(1.05);
+      transform:translateZ(0);
+    }
+    .page-servicios .pc-item .pc-cap{
+      position:absolute; left:0; right:0; bottom:0; padding:.65rem .8rem;
+      font-family:"Orbitron",sans-serif; font-size:.95rem; color:#f9f9f6;
+      background:linear-gradient(to top, rgba(0,0,0,.55), rgba(0,0,0,.05));
+      text-shadow:0 1px 2px rgba(0,0,0,.55);
+      opacity:.95; pointer-events:none;
+    }
+
+    /* Controles */
+    .page-servicios .pc-arrow{
+      position:absolute; top:50%; transform:translateY(-50%); z-index:5;
+      border:1px solid rgba(212,175,55,.35); background:rgba(0,0,0,.35);
+      color:#f9f9f6; padding:.6rem .8rem; border-radius:12px; cursor:pointer;
+      transition:transform .15s ease, box-shadow .2s ease, background .2s ease;
+      backdrop-filter:blur(6px);
+    }
+    .page-servicios .pc-arrow:hover{ transform:translateY(-50%) scale(1.05); box-shadow:0 10px 24px rgba(0,0,0,.35) }
+    .page-servicios .pc-prev{ left:.4rem; }
+    .page-servicios .pc-next{ right:.4rem; }
+
+    /* Estados responsivos */
+    @media (max-width:760px){
+      .page-servicios .pc-item{ border-radius:14px; }
+      .page-servicios .pc-arrow{ display:none; } /* gestos táctiles */
+    }
+  </style>
 </head>
 
 <body class="page-servicios" style="--services-bg: url('{{ url_for('static', filename='fundacion_b.jpg') }}');">
@@ -25,7 +94,6 @@
     <!-- HERO -->
     <header class="hero--serv">
       <div class="overlay"></div>
-
       <div class="hero-content">
         <h1 class="hero-title gold-shimmer">Conoce nuestra Fundación</h1>
         <p class="tagline">El que ayuda a un hombre ayuda a la humanidad.</p>
@@ -46,28 +114,21 @@
       </section>
     </header>
 
-    <!-- PANEL DINÁMICO -->
+    <!-- PANEL / FEATURES / MÉTRICAS / TESTIMONIOS (se conserva igual del último entregado) -->
     <main class="main-content">
+      <!-- PANEL DINÁMICO -->
       <section id="dynamic-panel" class="content-panel" aria-live="polite">
         <h2 id="panel-title" class="panel-title">Conócenos</h2>
-        <div id="panel-body">
-          <!-- se rellena por JS -->
-        </div>
-
+        <div id="panel-body"></div>
         <div class="panel-cta-wrap">
-          <a id="panel-cta" class="cta-neo" href="#" aria-label="Ver detalle">
-            Ver detalle
-          </a>
+          <a id="panel-cta" class="cta-neo" href="#" aria-label="Ver detalle">Ver detalle</a>
         </div>
-
         <div class="button-container">
-          <a class="q-cta" href="/agendar" aria-label="Agendar cita">
-            Agendar cita
-          </a>
+          <a class="q-cta" href="/agendar" aria-label="Agendar cita">Agendar cita</a>
         </div>
       </section>
 
-      <!-- FEATURES (valores/qué nos hace distintos) -->
+      <!-- FEATURES -->
       <section class="features" aria-label="Nuestra propuesta de valor">
         <article class="fx-card animate-enter">
           <span class="chip">Acceso a la justicia</span>
@@ -88,22 +149,10 @@
 
       <!-- MÉTRICAS -->
       <section class="metrics" aria-label="Métricas de impacto">
-        <div class="metric">
-          <div class="num" data-count="1200">0</div>
-          <div class="lbl">Personas orientadas</div>
-        </div>
-        <div class="metric">
-          <div class="num" data-count="350">0</div>
-          <div class="lbl">Casos pro bono</div>
-        </div>
-        <div class="metric">
-          <div class="num" data-count="48">0</div>
-          <div class="lbl">Talleres dictados</div>
-        </div>
-        <div class="metric">
-          <div class="num" data-count="15">0</div>
-          <div class="lbl">Alianzas activas</div>
-        </div>
+        <div class="metric"><div class="num" data-count="1200">0</div><div class="lbl">Personas orientadas</div></div>
+        <div class="metric"><div class="num" data-count="350">0</div><div class="lbl">Casos pro bono</div></div>
+        <div class="metric"><div class="num" data-count="48">0</div><div class="lbl">Talleres dictados</div></div>
+        <div class="metric"><div class="num" data-count="15">0</div><div class="lbl">Alianzas activas</div></div>
       </section>
 
       <!-- TESTIMONIOS -->
@@ -115,13 +164,11 @@
             <blockquote class="t-quote">“Nos explicaron el proceso con claridad y nos acompañaron hasta obtener la medida de protección.”</blockquote>
             <div class="t-meta">María G. • Atención en familia</div>
           </article>
-
           <article class="t-item">
             <figure class="t-avatar"><img src="{{ url_for('static', filename='testimonio_2.jpg') }}" alt="Foto testimonio 2"></figure>
             <blockquote class="t-quote">“El taller de contratos me ayudó a evitar un problema con mi arrendador.”</blockquote>
             <div class="t-meta">Juan P. • Educación legal</div>
           </article>
-
           <article class="t-item">
             <figure class="t-avatar"><img src="{{ url_for('static', filename='testimonio_3.jpg') }}" alt="Foto testimonio 3"></figure>
             <blockquote class="t-quote">“Gracias al programa pro bono logré una conciliación rápida y justa.”</blockquote>
@@ -140,7 +187,7 @@
             <img src="{{ url_for('static', filename='ally_3.png') }}" alt="Aliado 3">
             <img src="{{ url_for('static', filename='ally_4.png') }}" alt="Aliado 4">
             <img src="{{ url_for('static', filename='ally_5.png') }}" alt="Aliado 5">
-            <!-- Duplicado para loop continuo -->
+            <!-- duplicados para loop -->
             <img src="{{ url_for('static', filename='ally_1.png') }}" alt="Aliado 1 duplicado" aria-hidden="true">
             <img src="{{ url_for('static', filename='ally_2.png') }}" alt="Aliado 2 duplicado" aria-hidden="true">
             <img src="{{ url_for('static', filename='ally_3.png') }}" alt="Aliado 3 duplicado" aria-hidden="true">
@@ -150,44 +197,40 @@
         </div>
       </section>
 
-      <!-- OBRAS / GALERÍA -->
+      <!-- NUEVO: CARRUSEL DE FOTOS (coverflow) -->
+      <section class="photo-carousel" aria-label="Galería de fotos">
+        <h3 class="pc-header">Galería de Programas y Obras</h3>
+        <div class="pc-wrap">
+          <button class="pc-arrow pc-prev" aria-label="Foto anterior">‹</button>
+          <div class="pc-track" id="pc-track">
+            <!-- cada .pc-item = una foto -->
+            <figure class="pc-item"><img src="{{ url_for('static', filename='gal_1.jpg') }}" alt="Galería 1"><figcaption class="pc-cap">Clínica Jurídica</figcaption></figure>
+            <figure class="pc-item"><img src="{{ url_for('static', filename='gal_2.jpg') }}" alt="Galería 2"><figcaption class="pc-cap">Taller de Contratos</figcaption></figure>
+            <figure class="pc-item"><img src="{{ url_for('static', filename='gal_3.jpg') }}" alt="Galería 3"><figcaption class="pc-cap">Conciliación</figcaption></figure>
+            <figure class="pc-item"><img src="{{ url_for('static', filename='gal_4.jpg') }}" alt="Galería 4"><figcaption class="pc-cap">Educación Legal</figcaption></figure>
+            <figure class="pc-item"><img src="{{ url_for('static', filename='gal_5.jpg') }}" alt="Galería 5"><figcaption class="pc-cap">Acompañamiento</figcaption></figure>
+            <figure class="pc-item"><img src="{{ url_for('static', filename='gal_6.jpg') }}" alt="Galería 6"><figcaption class="pc-cap">Comunidad</figcaption></figure>
+            <figure class="pc-item"><img src="{{ url_for('static', filename='gal_7.jpg') }}" alt="Galería 7"><figcaption class="pc-cap">Observatorio</figcaption></figure>
+            <figure class="pc-item"><img src="{{ url_for('static', filename='gal_8.jpg') }}" alt="Galería 8"><figcaption class="pc-cap">Red de Aliados</figcaption></figure>
+          </div>
+          <button class="pc-arrow pc-next" aria-label="Foto siguiente">›</button>
+        </div>
+      </section>
+
+      <!-- OBRAS / PROGRAMAS (se mantiene como cards en marquee) -->
       <section class="tendencias" aria-label="Nuestras obras">
         <h3 class="trend-title">Obras y Programas</h3>
         <div class="t-row">
           <div class="inner">
-            <article class="t-card">
-              <strong>Clínica Jurídica</strong>
-              <p>Atención a víctimas de VIF y rutas de protección inmediatas.</p>
-            </article>
-            <article class="t-card">
-              <strong>Educación Legal</strong>
-              <p>Talleres de contratos, familia, consumidor y arrendamientos.</p>
-            </article>
-            <article class="t-card">
-              <strong>Conciliación</strong>
-              <p>Mesas de acuerdo con acompañamiento profesional y reporte.</p>
-            </article>
-            <article class="t-card">
-              <strong>Observatorio</strong>
-              <p>Indicadores públicos y boletines trimestrales de acceso a la justicia.</p>
-            </article>
-            <!-- se repite para el loop infinito del marquee -->
-            <article class="t-card" aria-hidden="true">
-              <strong>Clínica Jurídica</strong>
-              <p>Atención a víctimas de VIF y rutas de protección inmediatas.</p>
-            </article>
-            <article class="t-card" aria-hidden="true">
-              <strong>Educación Legal</strong>
-              <p>Talleres de contratos, familia, consumidor y arrendamientos.</p>
-            </article>
-            <article class="t-card" aria-hidden="true">
-              <strong>Conciliación</strong>
-              <p>Mesas de acuerdo con acompañamiento profesional y reporte.</p>
-            </article>
-            <article class="t-card" aria-hidden="true">
-              <strong>Observatorio</strong>
-              <p>Indicadores públicos y boletines trimestrales de acceso a la justicia.</p>
-            </article>
+            <article class="t-card"><strong>Clínica Jurídica</strong><p>Atención a víctimas de VIF y rutas de protección inmediatas.</p></article>
+            <article class="t-card"><strong>Educación Legal</strong><p>Talleres de contratos, familia, consumidor y arrendamientos.</p></article>
+            <article class="t-card"><strong>Conciliación</strong><p>Mesas de acuerdo con acompañamiento profesional y reporte.</p></article>
+            <article class="t-card"><strong>Observatorio</strong><p>Indicadores públicos y boletines trimestrales de acceso a la justicia.</p></article>
+            <!-- duplicados para loop -->
+            <article class="t-card" aria-hidden="true"><strong>Clínica Jurídica</strong><p>Atención a víctimas de VIF y rutas de protección inmediatas.</p></article>
+            <article class="t-card" aria-hidden="true"><strong>Educación Legal</strong><p>Talleres de contratos, familia, consumidor y arrendamientos.</p></article>
+            <article class="t-card" aria-hidden="true"><strong>Conciliación</strong><p>Mesas de acuerdo con acompañamiento profesional y reporte.</p></article>
+            <article class="t-card" aria-hidden="true"><strong>Observatorio</strong><p>Indicadores públicos y boletines trimestrales de acceso a la justicia.</p></article>
           </div>
         </div>
       </section>
@@ -205,7 +248,6 @@
               <a class="mini-cta" href="/equipo">Ver perfil</a>
             </div>
           </article>
-
           <article class="lawyer-card reveal">
             <div class="thumb"><img src="{{ url_for('static', filename='equipo_2.jpg') }}" alt="Abogado 2"></div>
             <div class="lawyer-info">
@@ -215,7 +257,6 @@
               <a class="mini-cta" href="/equipo">Ver perfil</a>
             </div>
           </article>
-
           <article class="lawyer-card reveal">
             <div class="thumb"><img src="{{ url_for('static', filename='equipo_3.jpg') }}" alt="Abogada 3"></div>
             <div class="lawyer-info">
@@ -236,8 +277,9 @@
   </div>
 
   <!-- ====== JS ====== -->
+
+  <!-- Slider/Chips + Panel Dinámico -->
   <script>
-    // ===== Slider/Chips + Panel Dinámico =====
     const track = document.getElementById('chips-track');
     const slides = Array.from(track.children);
     const prevBtn = document.querySelector('.prev');
@@ -249,38 +291,32 @@
 
     const EXT = 'jpg';
     const ROUTES = {
-      conocenos:           '/acerca',
-      programas_obras:     '/fundacion/obras',
-      testimonios:         '/fundacion/testimonios',
-      aliados:             '/fundacion/aliados',
-      equipo:              '/equipo',
-      contactanos:         '/lineas-atencion'
+      conocenos:'/acerca',
+      programas_obras:'/fundacion/obras',
+      testimonios:'/fundacion/testimonios',
+      aliados:'/fundacion/aliados',
+      equipo:'/equipo',
+      contactanos:'/lineas-atencion'
     };
 
     const contents = [
       { key:'nuestra_fundacion', route:'conocenos', title:'Conócenos', anim:'kenburns',
-        body:`<p>Somos el brazo social de <strong>CLAN Abogados</strong>. Promovemos <strong>acceso a la justicia</strong> con asesorías pro bono, educación legal y alianzas comunitarias. Priorizamos casos de <em>familia</em>, <em>consumidor</em> y <em>violencia basada en género</em>, midiendo impacto y publicando resultados.</p>`
-      },
+        body:`<p>Somos el brazo social de <strong>CLAN Abogados</strong>. Promovemos <strong>acceso a la justicia</strong> con asesorías pro bono, educación legal y alianzas comunitarias. Priorizamos casos de <em>familia</em>, <em>consumidor</em> y <em>violencia basada en género</em>, midiendo impacto y publicando resultados.</p>` },
       { key:'obras_programas', route:'programas_obras', title:'Programas y Obras', anim:'tilt',
         body:`<ul>
-                <li><strong>Clínica jurídica:</strong> orientación inmediata y rutas de protección.</li>
-                <li><strong>Educación:</strong> talleres prácticos en contratos, familia y consumo.</li>
-                <li><strong>Conciliación:</strong> mesas de acuerdo con reporte y seguimiento.</li>
-                <li><strong>Observatorio:</strong> datos abiertos e informes trimestrales.</li>
-              </ul>`
-      },
+              <li><strong>Clínica jurídica:</strong> orientación inmediata y rutas de protección.</li>
+              <li><strong>Educación:</strong> talleres prácticos en contratos, familia y consumo.</li>
+              <li><strong>Conciliación:</strong> mesas de acuerdo con reporte y seguimiento.</li>
+              <li><strong>Observatorio:</strong> datos abiertos e informes trimestrales.</li>
+            </ul>` },
       { key:'testimonios', route:'testimonios', title:'Testimonios', anim:'slideup',
-        body:`<p>Historias reales de usuarios y comunidades que acompañamos. <a href="/fundacion/testimonios">Lee más testimonios</a>.</p>`
-      },
+        body:`<p>Historias reales de usuarios y comunidades que acompañamos. <a href="/fundacion/testimonios">Lee más testimonios</a>.</p>` },
       { key:'aliados', route:'aliados', title:'Aliados', anim:'clipdiag',
-        body:`<p>Trabajamos con universidades, organizaciones sociales y empresas que comparten nuestra visión. Si quieres sumar, <a href="/fundacion/aliados">contáctanos</a>.</p>`
-      },
+        body:`<p>Trabajamos con universidades, organizaciones sociales y empresas. Si quieres sumar, <a href="/fundacion/aliados">contáctanos</a>.</p>` },
       { key:'nuestro_equipo', route:'equipo', title:'Nuestro Equipo', anim:'glowscan',
-        body:`<p>Abogadas y abogados con <strong>vocación social</strong>, apoyados por peritos, contadores y psicología jurídica. <a href="/equipo">Conócelos</a>.</p>`
-      },
+        body:`<p>Abogadas y abogados con <strong>vocación social</strong>, apoyados por peritos, contadores y psicología jurídica. <a href="/equipo">Conócelos</a>.</p>` },
       { key:'contacto', route:'contactanos', title:'Contáctanos', anim:'zoomblur',
-        body:`<p>Escríbenos por <strong>WhatsApp, llamada o correo</strong>. Emergencias 24/7 para medidas urgentes. <a href="/lineas-atencion">Líneas de atención</a>.</p>`
-      }
+        body:`<p>Escríbenos por <strong>WhatsApp, llamada o correo</strong>. Emergencias 24/7 para medidas urgentes. <a href="/lineas-atencion">Líneas de atención</a>.</p>` }
     ];
 
     const imgUrl = (name) => `{{ url_for('static', filename='') }}${name}.${EXT}`;
@@ -292,16 +328,13 @@
     function renderPanel(i){
       const c = contents[i] || contents[0];
       panelTitle.textContent = c.title;
-
       panelBody.innerHTML = `
         <div class="panel-media">
           <figure class="holo-card ${c.anim}">
             <img loading="lazy" src="${imgUrl(c.key)}" alt="${c.title} | CLAN Fundación">
           </figure>
         </div>
-        <div class="panel-text">${c.body}</div>
-      `;
-
+        <div class="panel-text">${c.body}</div>`;
       panelCta.href = ROUTES[c.route] || '#';
       panelCta.setAttribute('aria-label', `Ver detalle de ${c.title}`);
 
@@ -315,7 +348,6 @@
         document.getElementById('dynamic-panel').scrollIntoView({behavior:'smooth', block:'start'});
       }
     }
-
     function moveTo(idx){ track.style.transform = `translateX(-${idx * slideWidth}px)`; }
     function setActive(idx){ slides.forEach(s=>s.classList.remove('active')); slides[idx]?.classList.add('active'); }
 
@@ -323,15 +355,14 @@
     nextBtn.addEventListener('click', ()=>{ index = (index===slides.length-1)? 0 : index+1; moveTo(index); setActive(index); renderPanel(index); restartAuto(); });
     slides.forEach((s,i)=> s.addEventListener('click', ()=>{ index=i; moveTo(index); setActive(index); renderPanel(index); restartAuto(); }) );
 
-    // Autoplay
     let interval = null;
     const INTERVAL_MS = 3000;
     function startAuto(){ stopAuto(); interval = setInterval(()=> nextBtn.click(), INTERVAL_MS); }
     function stopAuto(){ if(interval){ clearInterval(interval); interval = null; } }
     function restartAuto(){ startAuto(); }
 
-    const io = new IntersectionObserver(([e])=>{ e && e.isIntersecting ? startAuto() : stopAuto(); }, {threshold:0.25});
-    io.observe(document.querySelector('.slider'));
+    const ioChips = new IntersectionObserver(([e])=>{ e && e.isIntersecting ? startAuto() : stopAuto(); }, {threshold:0.25});
+    ioChips.observe(document.querySelector('.slider'));
     document.addEventListener('visibilitychange',()=>{ document.hidden ? stopAuto() : startAuto(); });
     ['mouseenter','touchstart','focusin'].forEach(ev => track.addEventListener(ev, stopAuto, {passive:true}));
     ['mouseleave','touchend','focusout'].forEach(ev => track.addEventListener(ev, startAuto, {passive:true}));
@@ -340,13 +371,12 @@
     addEventListener('resize', ()=>{ slideWidth = slides[0].getBoundingClientRect().width + slideGap; moveTo(index); });
   </script>
 
+  <!-- Parallax fondo -->
   <script>
-    // ===== Parallax/Overlay fondo =====
     const bg = document.querySelector('.bg-image');
     const overlay = document.querySelector('.bg-overlay');
     const rootStyle = document.documentElement.style;
     const ease = t => t*t*(3-2*t);
-
     function onScrollEffects(){
       const doc = document.documentElement;
       const max = Math.max(1, doc.scrollHeight - innerHeight);
@@ -363,31 +393,24 @@
     addEventListener('resize', onScrollEffects);
   </script>
 
+  <!-- Contadores -->
   <script>
-    // ===== Contadores animados =====
     const fmt = n => n.toLocaleString('es-CO');
     function runCounter(el){
       const target = +el.dataset.count; const dur = 1400; const t0 = performance.now();
-      function tick(now){
-        const p = Math.min(1, (now - t0)/dur);
-        const val = Math.floor(target * (0.2 + 0.8*p));
-        el.textContent = fmt(val);
-        if(p<1) requestAnimationFrame(tick);
-      }
+      function tick(now){ const p = Math.min(1,(now-t0)/dur); el.textContent = fmt(Math.floor(target*(0.2+0.8*p))); if(p<1) requestAnimationFrame(tick); }
       requestAnimationFrame(tick);
     }
-    const ioM = new IntersectionObserver((entries)=>{
-      entries.forEach(e=>{ if(e.isIntersecting){ const num = e.target.querySelector('.num'); num && runCounter(num); ioM.unobserve(e.target); }});
-    }, {threshold:.6});
+    const ioM = new IntersectionObserver((entries)=>{ entries.forEach(e=>{ if(e.isIntersecting){ const num=e.target.querySelector('.num'); num&&runCounter(num); ioM.unobserve(e.target);} }); }, {threshold:.6});
     document.querySelectorAll('.metric').forEach(m=> ioM.observe(m));
   </script>
 
+  <!-- Testimonios autoplay suave -->
   <script>
-    // ===== Testimonios: auto-scroll suave =====
     const tCarousel = document.getElementById('t-carousel');
     let tPos = 0;
     function autoTestimonials(){
-      tPos += 1;
+      tPos += 0.6; /* un poco más lento */
       tCarousel.style.transform = `translateX(-${tPos}px)`;
       const maxW = tCarousel.scrollWidth - tCarousel.clientWidth;
       if (tPos >= maxW) tPos = 0;
@@ -396,12 +419,12 @@
     requestAnimationFrame(autoTestimonials);
   </script>
 
+  <!-- Aliados marquee -->
   <script>
-    // ===== Aliados: marquee continuo =====
     const alliesTrack = document.getElementById('allies-track');
     let aPos = 0;
     function autoAllies(){
-      aPos += 0.5;
+      aPos += 0.4; /* más lento */
       alliesTrack.style.transform = `translateX(-${aPos}px)`;
       const maxW = alliesTrack.scrollWidth / 2;
       if (aPos >= maxW) aPos = 0;
@@ -410,13 +433,87 @@
     requestAnimationFrame(autoAllies);
   </script>
 
+  <!-- Coverflow Carousel JS -->
   <script>
-    // ===== Efecto reveal en tarjetas de equipo =====
-    const revealers = document.querySelectorAll('.reveal');
-    const ioR = new IntersectionObserver((entries)=>{
-      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); ioR.unobserve(e.target);} });
-    }, {threshold:.2});
-    revealers.forEach(el=> ioR.observe(el));
+    (function(){
+      const track = document.getElementById('pc-track');
+      const items = Array.from(track.querySelectorAll('.pc-item'));
+      const prev  = document.querySelector('.pc-prev');
+      const next  = document.querySelector('.pc-next');
+
+      let i = 0;                          // índice de elemento central
+      const gapX = 140;                   // separación horizontal entre tarjetas
+      const depth = 140;                  // desplazamiento Z para efecto 3D
+      const scaleStep = 0.18;             // escala lateral
+      const rotY =  -18;                  // rotación Y para laterales
+      const fadeStep = .14;               // atenuación lateral
+      const maxSide = 3;                  // cuántos por lado mantienen presencia
+      const autoplayMs = 4500;            // más lento como pediste
+      let timer = null;
+
+      function mod(n, m){ return ((n % m) + m) % m; }
+
+      function render(){
+        const N = items.length;
+        for(let k=0; k<N; k++){
+          const rel = ((k - i + N) % N);          // posición relativa circular
+          let side = rel;                          // 0..N-1
+          if (rel > N/2) side = rel - N;          // ...,-2,-1,0,1,2,...
+
+          const abs = Math.abs(side);
+          const clamped = Math.min(abs, maxSide);
+          const dir = Math.sign(side);
+
+          // Cálculo de transform futurista (coverflow)
+          const tx = dir * (gapX * clamped);
+          const tz = -Math.min(depth * clamped, depth*maxSide);
+          const s  = 1 - (scaleStep * clamped);
+          const ry = dir * rotY * clamped;
+          const op = 1 - (fadeStep * clamped);
+
+          const zIndex = 100 - clamped; // el centro queda arriba
+
+          items[k].style.zIndex = zIndex;
+          items[k].style.opacity = op.toFixed(2);
+          items[k].style.transform =
+            `translate3d(${tx}px, ${clamped*6}px, ${tz}px) rotateY(${ry}deg) scale(${s})`;
+
+          // brillo/halo diferente para el central
+          items[k].style.boxShadow =
+            clamped === 0
+              ? "0 22px 60px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.06), 0 0 0 2px rgba(212,175,55,.25)"
+              : "0 16px 40px rgba(0,0,0,.38), inset 0 0 0 1px rgba(255,255,255,.05)";
+        }
+      }
+
+      function go(n){ i = mod(i + n, items.length); render(); restart(); }
+      function restart(){ clearInterval(timer); timer = setInterval(()=> go(1), autoplayMs); }
+
+      // Interacciones
+      prev.addEventListener('click', ()=> go(-1));
+      next.addEventListener('click', ()=> go(1));
+      items.forEach((el,idx)=> el.addEventListener('click', ()=>{ i = idx; render(); restart(); }));
+
+      // Gestos táctiles
+      let startX = null;
+      track.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, {passive:true});
+      track.addEventListener('touchend', e => {
+        if(startX===null) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        if(Math.abs(dx) > 40){ go(dx<0 ? 1 : -1); }
+        startX = null;
+      }, {passive:true});
+
+      // Teclado
+      addEventListener('keydown', e => {
+        if(e.key === 'ArrowLeft') go(-1);
+        if(e.key === 'ArrowRight') go(1);
+      });
+
+      // Init
+      render(); restart();
+      addEventListener('resize', render);
+    })();
   </script>
 </body>
 </html>
