@@ -2,380 +2,100 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1"
-  />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>CLAN | Abogados y Asociados</title>
 
   <!-- Preload de la imagen de fondo -->
   <link rel="preload" as="image" href="{{ url_for('static', filename='ajedrez.jpg') }}">
 
-  <!-- CSS principal -->
-  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
-
-  <!-- Fuentes (solo las que usa esta página) -->
-  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Open+Sans&display=swap" rel="stylesheet">
-
-  <!-- Overlays sutiles para este “tema” -->
-  <style>
-    /* Fondo sutil con ajedrez + halo cian/dorado (no rompe tu CSS global) */
-    .page-servicios .bg-image{
-      background-image:
-        radial-gradient(1200px 600px at 70% -10%, rgba(124, 243, 255, .06), transparent 60%),
-        radial-gradient(1000px 500px at 15% 110%, rgba(226, 201, 149, .06), transparent 55%),
-        var(--services-bg) !important;
-      background-size: cover !important;
-      background-position: center 24% !important;
-      filter: brightness(.92) saturate(1.02) contrast(1.03);
-    }
-    /* Borde “ionico” del panel + títulos con glow suave */
-    .page-servicios .content-panel{
-      box-shadow:
-        0 24px 60px rgba(0,0,0,.45),
-        0 0 0 1px rgba(226,201,149,.12) inset,
-        0 0 0 1px rgba(124,243,255,.06);
-      position: relative;
-    }
-    .page-servicios .content-panel::after{
-      content:"";
-      position:absolute; inset:-1px; border-radius:18px; pointer-events:none;
-      background:
-        conic-gradient(from 0deg at 50% 50%,
-          rgba(212,175,55,.28),
-          rgba(124,243,255,.20),
-          rgba(0,0,0,0) 35%,
-          rgba(0,0,0,0) 65%,
-          rgba(212,175,55,.28));
-      mask: linear-gradient(#000,#000) content-box, linear-gradient(#000,#000);
-      -webkit-mask-composite:xor; mask-composite:exclude;
-      padding:1px; border-radius:18px;
-      opacity:.75;
-    }
-    .page-servicios .panel-title{
-      text-shadow: 0 0 18px rgba(212,175,55,.18), 0 0 22px rgba(124,243,255,.15);
-    }
-    /* Chips/slider más “UI chip” */
-    .page-servicios .slide{
-      background:
-        linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.04));
-      border-image: linear-gradient(90deg, #d4af37, #7cf3ff) 1;
-      border-width: 1px; border-style: solid;
-    }
-    .page-servicios .slide.active{
-      box-shadow: 0 10px 26px rgba(0,0,0,.25), 0 0 0 2px rgba(124,243,255,.18);
-    }
-    /* Tarjetas compactas (una debajo de otra en móvil) */
-    .page-servicios .features{
-      max-width: 880px;
-      grid-template-columns: repeat(3, minmax(0,1fr));
-      gap: 16px;
-    }
-    @media (max-width: 900px){
-      .page-servicios .features{ grid-template-columns: 1fr; max-width: 680px; }
-    }
-    .page-servicios .fx-card{
-      background:
-        linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
-      border: 1px solid rgba(212,175,55,.22);
-      box-shadow:
-        0 10px 28px rgba(0,0,0,.28),
-        0 0 0 1px rgba(124,243,255,.06) inset;
-      position: relative;
-    }
-    .page-servicios .fx-card::before{
-      content:""; position:absolute; inset:0; pointer-events:none; border-radius:18px;
-      background:
-        radial-gradient(600px 220px at 20% -10%, rgba(124,243,255,.08), transparent 60%),
-        radial-gradient(500px 200px at 120% 120%, rgba(226,201,149,.08), transparent 55%);
-      opacity:.8;
-    }
-    /* CTA finales tal como pediste */
-    .page-servicios .panel-cta-wrap .cta-neo{
-      background: linear-gradient(90deg, #d4af37, #f6e8c3);
-      color:#111;
-      border:1px solid rgba(212,175,55,.35);
-    }
-    .page-servicios .panel-cta-wrap .cta-neo svg{ display:none !important; }
-    .page-servicios .button-container .q-cta{
-      background:#0b0d12; color:#f9f9f6;
-      border:1px solid rgba(255,255,255,.18);
-      clip-path:none; border-radius: 999px;
-    }
-    .page-servicios .button-container .q-cta svg{ display:none !important; }
-    @media (max-width: 640px){
-      .page-servicios .panel-cta-wrap .cta-neo,
-      .page-servicios .button-container .q-cta{
-        width:100%; max-width:560px; justify-content:center;
-      }
-    }
-    /* Micro-mejora tipográfica móvil */
-    @media (max-width:560px){
-      .page-servicios{ font-size:17px; }
-      .page-servicios .fx-card p{ font-size:.98rem; line-height:1.6; }
-    }
-  </style>
+  <!-- CSS minimal (en /static) -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='inicio_abogados.css') }}?v=20251109">
 </head>
+<body class="inicio-page" style="--hero-bg: url('{{ url_for('static', filename='ajedrez.jpg') }}');">
+  <main class="wrap">
+    <!-- Hero -->
+    <header class="hero">
+      <h1>CLAN Abogados <span class="amp">&amp;</span> Asociados</h1>
+      <p class="intro">
+        Defensa estratégica con enfoque humano y tecnología. Asesoría jurídica clara,
+        efectiva y cercana para familias y empresas.
+      </p>
 
-<body class="page-servicios">
-  <!-- Fondo fijo + cortinas -->
-  <div class="bg" aria-hidden="true">
-    <div class="bg-image" id="services-bg"></div>
-    <div class="bg-overlay"></div>
-    <div class="bg-smoke"></div>
-  </div>
-
-  <div class="site">
-    <header class="hero hero--serv">
-      <div class="overlay" aria-hidden="true"></div>
-
-      <div class="hero-content">
-        <h1 class="gold-shimmer hero-title">CLAN Abogados &amp; Asociados</h1>
-        <p class="tagline">Defensa estratégica con enfoque humano y tecnología: asesoría jurídica clara, efectiva y cercana.</p>
-      </div>
-
-      <!-- SLIDER (centrado) -->
-      <section class="slider" aria-label="Secciones destacadas">
-        <button class="arrow prev" aria-label="Anterior" type="button">&lsaquo;</button>
-        <div class="slider-track">
-          <div class="slide" tabindex="0" role="button" aria-controls="dynamic-panel">Acerca de nosotros</div>
-          <div class="slide" tabindex="0" role="button" aria-controls="dynamic-panel">Ubícanos</div>
-          <div class="slide" tabindex="0" role="button" aria-controls="dynamic-panel">Líneas de atención</div>
-          <div class="slide" tabindex="0" role="button" aria-controls="dynamic-panel">Nuestro Equipo</div>
-          <div class="slide" tabindex="0" role="button" aria-controls="dynamic-panel">Nuestra fundación</div>
-          <div class="slide" tabindex="0" role="button" aria-controls="dynamic-panel">Nuestros Servicios</div>
-        </div>
-        <button class="arrow next" aria-label="Siguiente" type="button">&rsaquo;</button>
-      </section>
+      <!-- Atajos (chips) -->
+      <nav class="shortcuts" aria-label="Atajos">
+        <a class="chip" href="/servicios">Servicios</a>
+        <a class="chip" href="/equipo">Equipo</a>
+        <a class="chip" href="/fundacion">Fundación</a>
+        <a class="chip" href="/ubicanos">Ubícanos</a>
+        <a class="chip" href="/lineas-atencion">Líneas de atención</a>
+      </nav>
     </header>
 
-    <!-- Panel dinámico con imagen, descripción y CTA -->
-    <main class="main-content">
-      <section id="dynamic-panel" class="content-panel" aria-live="polite">
-        <h2 id="panel-title" class="gold-shimmer panel-title">Acerca de nosotros</h2>
-        <div id="panel-body"></div>
-        <div class="panel-cta-wrap">
-          <a id="panel-cta" class="cta-neo" href="#" rel="nofollow">
-            <span>Ver detalle</span>
-          </a>
+    <!-- Diferenciales (3 tarjetas) -->
+    <section class="cards" aria-label="Diferenciales">
+      <article class="card">
+        <div class="icon" aria-hidden="true">
+          <!-- tablero/data -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="4" width="18" height="4" rx="1" stroke="#e2c995" stroke-width="1.2"/>
+            <rect x="3" y="10" width="8" height="10" rx="1" stroke="#c6a56b" stroke-width="1.2"/>
+            <rect x="13" y="10" width="8" height="6" rx="1" stroke="#c6a56b" stroke-width="1.2"/>
+            <rect x="13" y="17" width="8" height="3" rx="1" stroke="#e2c995" stroke-width="1.2"/>
+          </svg>
         </div>
-      </section>
-    </main>
+        <div>
+          <h3>Tablero de tu caso</h3>
+          <p>Seguimiento 24/7 con trazabilidad de actuaciones, vencimientos y documentos
+             en un portal seguro.</p>
+        </div>
+      </article>
 
-    <!-- CTA general: Agendar cita -->
-    <div class="button-container">
+      <article class="card">
+        <div class="icon" aria-hidden="true">
+          <!-- balanza/estrategia -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M5 5h14M12 5v12M7 9l-3 6a4 4 0 0 0 8 0L9 9M17 9l-3 6a4 4 0 0 0 8 0l-3-6"
+                  stroke="url(#g1)" stroke-width="1.3" />
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="24" y2="24">
+                <stop stop-color="#e2c995"/><stop offset="1" stop-color="#c6a56b"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div>
+          <h3>Litigio con datos</h3>
+          <p>Priorización de escenarios y riesgos con analítica de precedentes y criterios
+             probatorios claros.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="icon" aria-hidden="true">
+          <!-- corazón/cercanía -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M12 20s-7-4.2-7-9.5A4.5 4.5 0 0 1 12 8a4.5 4.5 0 0 1 7 2.5C19 15.8 12 20 12 20z"
+                  stroke="#e2c995" stroke-width="1.2" fill="none"/>
+          </svg>
+        </div>
+        <div>
+          <h3>Acompañamiento humano</h3>
+          <p>Lenguaje claro, actualizaciones periódicas y disponibilidad real durante todo
+             el proceso.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
       <a
+        class="btn"
         href="https://wa.me/573222473405?text=Hola%2C%20quiero%20agendar%20una%20cita%20jur%C3%ADdica"
         target="_blank" rel="noopener"
-        class="q-cta" aria-label="Agendar cita por WhatsApp">
-        <span>Agendar Cita</span>
+        aria-label="Agendar cita por WhatsApp">
+        Agendar cita
       </a>
-    </div>
-
-    <!-- Secciones inferiores -->
-    <section class="features" aria-label="Diferenciales CLAN">
-      <article class="fx-card">
-        <span class="chip">Tecnología legal</span>
-        <h3 class="gold-shimmer fx-title">Tablero de tu caso en tiempo real</h3>
-        <p>Seguimiento 24/7 con trazabilidad de actuaciones, vencimientos y documentos. Portal seguro con historial y control de versiones para ti y tu empresa.</p>
-      </article>
-      <article class="fx-card">
-        <span class="chip">Estrategia</span>
-        <h3 class="gold-shimmer fx-title">Litigio con datos</h3>
-        <p>Priorizamos escenarios y riesgos con analítica de precedentes y criterios probatorios. Entramos a audiencia con línea argumental clara y plan alterno.</p>
-      </article>
-      <article class="fx-card">
-        <span class="chip">Cercanía</span>
-        <h3 class="gold-shimmer fx-title">Acompañamiento humano</h3>
-        <p>Lenguaje claro, actualizaciones periódicas y disponibilidad real. Entendemos el impacto personal y empresarial de cada proceso.</p>
-      </article>
     </section>
-
-    <section class="tendencias" aria-label="Servicios en tendencia">
-      <h3 class="gold-shimmer trend-title">Servicios en tendencia</h3>
-      <div class="t-row">
-        <div class="inner">
-          <article class="t-card"><strong>Custodias y alimentos</strong><br><small>Familia · Resolución ágil</small></article>
-          <article class="t-card"><strong>Responsabilidad civil</strong><br><small>Contratos · Seguros</small></article>
-          <article class="t-card"><strong>Despidos y acoso</strong><br><small>Laboral · Defensa</small></article>
-          <article class="t-card"><strong>Violencia intrafamiliar</strong><br><small>Medidas urgentes</small></article>
-          <article class="t-card"><strong>Arrendamientos</strong><br><small>Cobro y restitución</small></article>
-
-          <!-- duplicado para bucle infinito -->
-          <article class="t-card"><strong>Custodias y alimentos</strong><br><small>Familia · Resolución ágil</small></article>
-          <article class="t-card"><strong>Responsabilidad civil</strong><br><small>Contratos · Seguros</small></article>
-          <article class="t-card"><strong>Despidos y acoso</strong><br><small>Laboral · Defensa</small></article>
-          <article class="t-card"><strong>Violencia intrafamiliar</strong><br><small>Medidas urgentes</small></article>
-          <article class="t-card"><strong>Arrendamientos</strong><br><small>Cobro y restitución</small></article>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <!-- ====== JS ====== -->
-  <script>
-    // Fondo: usa ajedrez.jpg como base sutil
-    document.documentElement.style.setProperty(
-      '--services-bg',
-      "url('{{ url_for('static', filename='ajedrez.jpg') }}')"
-    );
-  </script>
-
-  <script>
-    // ===== Slider y Panel =====
-    const track = document.querySelector('.slider-track');
-    const slides = Array.from(track.children);
-    const prevBtn = document.querySelector('.prev');
-    const nextBtn = document.querySelector('.next');
-
-    const panelTitle = document.getElementById('panel-title');
-    const panelBody  = document.getElementById('panel-body');
-    const panelCta   = document.getElementById('panel-cta');
-
-    const EXT = 'jpg';
-
-    // Endpoints
-    const ROUTES = {
-      acerca_de_nosotros:   '/acerca',
-      ubicanos:             '/ubicanos',
-      lineas_atencion:      '/lineas-atencion',
-      nuestro_equipo:       '/equipo',
-      nuestra_fundacion:    '/fundacion',
-      nuestros_servicios:   '/servicios'
-    };
-
-    // Contenido
-    const contents = [
-      { key:'acerca_de_nosotros', title:'Acerca de nosotros', anim:'kenburns',
-        body:`<p>Somos una firma colombiana orientada a resultados. Combinamos experiencia litigiosa, metodologías ágiles y herramientas digitales para lograr <strong>respuestas claras, oportunas y medibles</strong>. Trabajamos con comunicación proactiva, presupuestos cerrados y reportes ejecutivos.</p>` },
-      { key:'ubicanos', title:'Ubícanos', anim:'tilt',
-        body:`<p>Atendemos en Bogotá y a nivel nacional con <strong>asesoría virtual segura</strong>. Oficinas con <em>acceso fácil, parqueadero, salas de reunión y conciliación</em>. Agenda presencial o virtual el mismo día según disponibilidad.</p>` },
-      { key:'lineas_atencion', title:'Líneas de atención', anim:'slideup',
-        body:`<p>Canales activos por <strong>WhatsApp, llamada y correo</strong>. Respuesta prioritaria en horario laboral y <strong>emergencias 24/7</strong> para medidas urgentes (comisarías, CAI, URI, inspecciones).</p>` },
-      { key:'nuestro_equipo', title:'Nuestro Equipo', anim:'clipdiag',
-        body:`<p>Especialistas en <strong>familia, civil/contratos, laboral y penal</strong>. Células multidisciplinares con peritos, contadores y psicología jurídica para construir casos sólidos y humanos.</p>` },
-      { key:'nuestra_fundacion', title:'Nuestra fundación', anim:'glowscan',
-        body:`<p>Programa social de <strong>acceso a la justicia</strong>: asesorías pro bono, educación legal y alianzas comunitarias. Medimos y publicamos impacto real.</p>` },
-      { key:'nuestros_servicios', title:'Nuestros Servicios', anim:'zoomblur',
-        body:`<ul>
-                <li><strong>Familia:</strong> divorcios, custodias, alimentos, medidas de protección y VIF.</li>
-                <li><strong>Civil/Contratos:</strong> responsabilidad, incumplimientos, seguros y arrendamientos.</li>
-                <li><strong>Laboral:</strong> despidos, acoso, reestructuraciones y seguridad social.</li>
-                <li><strong>Penal:</strong> defensa técnica, víctimas y medidas de aseguramiento.</li>
-              </ul>` }
-    ];
-
-    const imgUrl = (name) => `{{ url_for('static', filename='') }}${name}.${EXT}`;
-
-    const slideGap = 20;
-    let index = 0;
-    let slideWidth = slides[0].getBoundingClientRect().width + slideGap;
-
-    function renderPanel(i){
-      const c = contents[i] || contents[0];
-      panelTitle.textContent = c.title;
-      panelBody.innerHTML = `
-        <div class="panel-media">
-          <figure class="holo-card ${c.anim}">
-            <img loading="lazy" src="${imgUrl(c.key)}" alt="${c.title} | CLAN Abogados">
-          </figure>
-        </div>
-        <div class="panel-text">${c.body}</div>
-      `;
-      panelCta.href = ROUTES[c.key] || '#';
-      panelCta.setAttribute('aria-label', \`Ver detalle de \${c.title}\`);
-
-      panelTitle.classList.remove('animate-enter'); void panelTitle.offsetWidth; panelTitle.classList.add('animate-enter');
-      const kids = Array.from(panelBody.children);
-      kids.forEach(el => { el.classList.remove('stagger-in'); el.style.animationDelay='0s'; });
-      void panelBody.offsetWidth;
-      kids.forEach((el,i)=>{ el.style.animationDelay=\`\${i*0.08}s\`; el.classList.add('stagger-in'); });
-
-      if (window.matchMedia('(max-width: 768px)').matches){
-        document.getElementById('dynamic-panel').scrollIntoView({behavior:'smooth', block:'start'});
-      }
-    }
-
-    function moveTo(idx){ track.style.transform = \`translateX(-\${idx * slideWidth}px)\`; }
-    function setActive(idx){ slides.forEach(s=>s.classList.remove('active')); slides[idx]?.classList.add('active'); }
-
-    prevBtn.addEventListener('click', ()=>{ index = (index===0)? slides.length-1 : index-1; moveTo(index); setActive(index); renderPanel(index); restartAuto(); });
-    nextBtn.addEventListener('click', ()=>{ index = (index===slides.length-1)? 0 : index+1; moveTo(index); setActive(index); renderPanel(index); restartAuto(); });
-    slides.forEach((s,i)=> s.addEventListener('click', ()=>{ index=i; moveTo(index); setActive(index); renderPanel(index); restartAuto(); }) );
-
-    // Accesible con teclado
-    slides.forEach((s)=> s.addEventListener('keydown', (e)=>{
-      if(e.key==='Enter' || e.key===' '){ e.preventDefault(); s.click(); }
-    }));
-
-    // Autoplay
-    let interval = null;
-    const INTERVAL_MS = 3000;
-    function startAuto(){ stopAuto(); interval = setInterval(()=> nextBtn.click(), INTERVAL_MS); }
-    function stopAuto(){ if(interval){ clearInterval(interval); interval = null; } }
-    function restartAuto(){ startAuto(); }
-
-    const io = new IntersectionObserver(([e])=>{
-      if (e && e.isIntersecting) startAuto(); else stopAuto();
-    }, {threshold:0.25});
-    io.observe(document.querySelector('.slider'));
-
-    document.addEventListener('visibilitychange',()=>{ document.hidden ? stopAuto() : startAuto(); });
-    ['mouseenter','touchstart','focusin'].forEach(ev => track.addEventListener(ev, stopAuto, {passive:true}));
-    ['mouseleave','touchend','focusout'].forEach(ev => track.addEventListener(ev, startAuto, {passive:true}));
-
-    // Estado inicial
-    moveTo(index); setActive(index); renderPanel(index); startAuto();
-
-    // Recalcular medidas en resize
-    addEventListener('resize', ()=>{
-      slideWidth = slides[0].getBoundingClientRect().width + slideGap;
-      moveTo(index);
-    });
-  </script>
-
-  <script>
-    // ===== Cortina/parallax de fondo =====
-    const bg = document.querySelector('.bg-image');
-    const overlay = document.querySelector('.bg-overlay');
-    const rootStyle = document.documentElement.style;
-    const ease = t => t*t*(3-2*t);
-
-    function onScrollEffects(){
-      const doc = document.documentElement;
-      const max = Math.max(1, doc.scrollHeight - innerHeight);
-      const p = Math.min(1, scrollY / max);
-      const a = ease(p) * (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--overlay-max')) || .55);
-      overlay.style.backgroundColor = `rgba(18,20,22, ${a})`;
-      const py = 18 + p * 6; // parallax Y discreto
-      bg.style.backgroundPosition = `center ${py}%`;
-      rootStyle.setProperty('--smoke', Math.min(.8, p * .8));
-    }
-
-    let ticking=false;
-    addEventListener('scroll',()=>{ if(!ticking){ requestAnimationFrame(()=>{ onScrollEffects(); ticking=false;}); ticking=true; }},{passive:true});
-    addEventListener('load', onScrollEffects);
-    addEventListener('resize', onScrollEffects);
-  </script>
-
-  <script>
-    // ===== Contadores animados (si usas .metric) =====
-    const counters = document.querySelectorAll('.metric .num');
-    const fmt = n => n.toLocaleString('es-CO');
-    const runCounter = el => {
-      const target = +el.dataset.count; const dur = 1400; const t0 = performance.now();
-      function tick(now){
-        const p = Math.min(1, (now - t0)/dur);
-        const val = Math.floor(target * (0.2 + 0.8*p));
-        el.textContent = fmt(val);
-        if(p<1) requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
-    };
-    const ioM = new IntersectionObserver((entries)=>{
-      entries.forEach(e=>{ if(e.isIntersecting){ runCounter(e.target.querySelector('.num')); ioM.unobserve(e.target); }});
-    }, {threshold:.6});
-    document.querySelectorAll('.metric').forEach(m=> ioM.observe(m));
-  </script>
+  </main>
 </body>
 </html>

@@ -1,0 +1,131 @@
+/* ===== Reset / guard-rails móviles ===== */
+.inicio-page, .inicio-page * { box-sizing: border-box; }
+.inicio-page img, .inicio-page svg { display:block; max-width:100%; height:auto; }
+.inicio-page { margin:0; padding:0; width:100%; max-width:100%; overflow-x:hidden; scroll-behavior:smooth; }
+html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+@supports (-webkit-touch-callout:none){
+  html{ height:-webkit-fill-available; }
+  .inicio-page{ min-height:-webkit-fill-available; }
+}
+
+/* ===== Tema (scope por página) ===== */
+.inicio-page{
+  --bg1:#0f1318; --bg2:#171c22;
+  --text:#e9edf2; --muted:#b8c0cc;
+  --gold:#d4af37; --gold-2:#c6a56b;
+  --card:#12171dcc; --border:#2a3340;
+  --chip:#1a212a; --chip-b:#2b3947;
+  --radius:16px; --shadow:0 8px 26px rgba(0,0,0,.35);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bot: env(safe-area-inset-bottom, 0px);
+
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+
+  /* Fondo con imagen + halos sutiles */
+  background:
+    radial-gradient(1200px 700px at 70% -10%, rgba(124,243,255,.06), transparent 60%),
+    radial-gradient(1000px 600px at 12% 108%, rgba(226,201,149,.06), transparent 60%),
+    var(--hero-bg) center 24%/cover no-repeat,
+    linear-gradient(180deg, var(--bg1), var(--bg2));
+  background-color:#0f1318; /* fallback */
+
+  padding-top: calc(var(--safe-top) + 16px);
+  padding-bottom: calc(var(--safe-bot) + 24px);
+}
+
+/* ===== Contenedor ===== */
+.inicio-page .wrap{
+  width: min(800px, 92vw);
+  margin: 0 auto;
+}
+
+/* ===== Hero ===== */
+.inicio-page .hero{ text-align:center; margin-bottom:18px; }
+
+.inicio-page h1{
+  margin:0 0 8px;
+  font-weight:800;
+  letter-spacing:.2px;
+  font-size: clamp(1.35rem, 6vw, 2rem);
+  line-height:1.15;
+  background: linear-gradient(180deg, #fff, #dfe7f3 60%, #cbd6e6);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  text-shadow: 0 1px 0 rgba(0,0,0,.25);
+}
+
+.inicio-page .amp{ letter-spacing:.5px; }
+
+.inicio-page .intro{
+  color: var(--muted);
+  font-size: clamp(.98rem, 3.8vw, 1.06rem);
+  line-height:1.65;
+  margin: 0 auto 14px;
+  max-width: 60ch;
+}
+
+/* ===== Chips / atajos ===== */
+.inicio-page .shortcuts{
+  display:flex; gap:10px; justify-content:center;
+  overflow-x:auto; -webkit-overflow-scrolling:touch;
+  padding: 2px 2px 6px;
+}
+
+.inicio-page .chip{
+  flex:0 0 auto;
+  padding:.56rem .85rem;
+  font-size:.92rem;
+  color:#e7edf7; text-decoration:none; white-space:nowrap;
+  border-radius:999px;
+  background: linear-gradient(180deg, #18202a, #121920);
+  border:1px solid var(--chip-b);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.04);
+}
+.inicio-page .chip:active{ transform:translateY(1px); }
+
+/* ===== Tarjetas (3 bloques) ===== */
+.inicio-page .cards{
+  display:grid; grid-template-columns:1fr; gap:12px;
+  margin: 18px 0 8px;
+}
+
+.inicio-page .card{
+  display:grid; grid-template-columns:42px 1fr; gap:12px; align-items:start;
+  padding:14px;
+  background: var(--card);
+  border:1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.inicio-page .icon{
+  width:42px; height:42px; border-radius:12px;
+  display:grid; place-items:center;
+  background: radial-gradient(120% 120% at 30% 10%, #273243, #1a2230);
+  border:1px solid #324055;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.04);
+}
+
+.inicio-page .card h3{
+  margin:0 0 6px; font-size:1.05rem; letter-spacing:.2px; color:#f2f5fa;
+}
+.inicio-page .card p{
+  margin:0; color:var(--muted); line-height:1.55; font-size:.98rem;
+}
+
+/* ===== CTA ===== */
+.inicio-page .cta{ display:flex; justify-content:center; margin: 14px 0 4px; }
+.inicio-page .btn{
+  display:inline-flex; align-items:center; justify-content:center;
+  min-height:44px; padding:.9rem 1.15rem; border-radius:999px;
+  font-weight:700; text-decoration:none;
+  background: linear-gradient(90deg, #d4af37, #f6e8c3);
+  color:#111; border:1px solid rgba(212,175,55,.35);
+  box-shadow: 0 10px 26px rgba(0,0,0,.25);
+}
+.inicio-page .btn:active{ transform: translateY(1px); }
+
+/* ===== Responsive (>=700px) ===== */
+@media (min-width:700px){
+  .inicio-page .cards{ grid-template-columns: repeat(3, 1fr); }
+}
