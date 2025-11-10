@@ -226,3 +226,117 @@
   .media-frame{ width:min(92vw,560px); margin-inline:auto; }
   .hero-img{ max-height:60svh; object-fit:contain; }
 }
+/* ====== Reset/guard-rails móviles ====== */
+.fundacion-page, .fundacion-page * { box-sizing: border-box; }
+.fundacion-page img, .fundacion-page svg { display:block; max-width:100%; height:auto; }
+.fundacion-page { margin:0; padding:0; width:100%; max-width:100%; overflow-x:hidden; scroll-behavior:smooth; }
+html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+@supports (-webkit-touch-callout:none){
+  html{ height:-webkit-fill-available; }
+  .fundacion-page{ min-height:-webkit-fill-available; }
+}
+
+/* ====== Tema (scoped) ====== */
+.fundacion-page{
+  --bg1:#0f1318; --bg2:#171c22;
+  --card:#12171dcc;            /* card translúcida */
+  --border:#2a3340;
+  --gold:#d4af37; --gold-2:#c6a56b;
+  --text:#e9edf2; --muted:#b8c0cc;
+  --chip:#1a212a; --chip-b:#2b3947;
+  --radius:16px;
+  --shadow:0 8px 26px rgba(0,0,0,.35);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bot: env(safe-area-inset-bottom, 0px);
+
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(1200px 800px at 10% -10%, #1b2431 0%, transparent 55%),
+    radial-gradient(1000px 600px at 110% 0%, #1a1f29 0%, transparent 60%),
+    linear-gradient(180deg, var(--bg1), var(--bg2));
+  padding-top: calc(var(--safe-top) + 16px);
+  padding-bottom: calc(var(--safe-bot) + 24px);
+}
+
+/* ====== Contenedor ====== */
+.fundacion-page .wrap{
+  width: min(720px, 92vw);
+  margin: 0 auto;
+}
+
+/* ====== Cabecera ====== */
+.fundacion-page header{ text-align: center; margin-bottom: 14px; }
+
+.fundacion-page h1{
+  font-weight: 800;
+  letter-spacing:.2px;
+  margin: 0 0 8px;
+  font-size: clamp(1.4rem, 6.2vw, 1.9rem);
+  line-height: 1.15;
+  background: linear-gradient(180deg, #fff, #dfe7f3 60%, #cbd6e6);
+  -webkit-background-clip: text; background-clip:text; color: transparent;
+  text-shadow: 0 1px 0 rgba(0,0,0,.25);
+}
+
+.fundacion-page .intro{
+  color: var(--muted);
+  font-size: clamp(.98rem, 3.8vw, 1.05rem);
+  line-height: 1.65;
+  margin: 0 auto 16px;
+}
+
+/* ====== Chips “Programas” ====== */
+.fundacion-page .programas{ margin: 18px 0 6px; text-align:left; }
+.fundacion-page .programas h2{
+  font-size: 1rem; font-weight: 700; margin: 0 0 8px;
+  color: #dfe6f2; letter-spacing:.3px;
+}
+.fundacion-page .chips{
+  display:flex; gap:10px; overflow-x:auto; -webkit-overflow-scrolling:touch;
+  padding: 2px 2px 6px;
+}
+.fundacion-page .chip{
+  flex:0 0 auto;
+  border:1px solid var(--chip-b);
+  background: linear-gradient(180deg, #18202a, #121920);
+  color:#e7edf7;
+  padding:.55rem .8rem;
+  border-radius:999px;
+  font-size:.92rem;
+  text-decoration:none;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.04);
+  white-space:nowrap;
+}
+.fundacion-page .chip:active{ transform: translateY(1px); }
+
+/* ====== Tarjetas (3 bloques) ====== */
+.fundacion-page .cards{
+  display:grid; grid-template-columns:1fr; gap:12px; margin:16px 0 6px;
+}
+.fundacion-page .card{
+  background: var(--card);
+  border:1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding:14px 14px;
+  display:grid; grid-template-columns:42px 1fr; gap:12px; align-items:start;
+}
+.fundacion-page .icon{
+  width:42px; height:42px; border-radius:12px;
+  display:grid; place-items:center;
+  background: radial-gradient(120% 120% at 30% 10%, #273243, #1a2230);
+  border:1px solid #324055;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.04);
+}
+.fundacion-page .card h3{
+  margin:0 0 6px; font-size:1.05rem; letter-spacing:.2px; color:#f2f5fa;
+}
+.fundacion-page .card p{
+  margin:0; color:var(--muted); line-height:1.55; font-size:.98rem;
+}
+
+/* ====== Responsive (>=600px) ====== */
+@media (min-width:600px){
+  .fundacion-page .cards{ grid-template-columns: repeat(3, 1fr); }
+}
