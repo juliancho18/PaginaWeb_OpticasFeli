@@ -2,449 +2,226 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>CLAN | Fundación</title>
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1, maximum-scale=1,
+                 user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content" />
+  <title>Nuestra Fundación</title>
 
-  <!-- Preload imágenes pesadas -->
-  <link rel="preload" as="image" href="{{ url_for('static', filename='fundacion_b.jpg') }}">
-  <link rel="preload" as="image" href="{{ url_for('static', filename='gal_1.jpg') }}">
+  <style>
+    /* ====== Reset/guard-rails móviles ====== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin:0; padding:0; width:100%; max-width:100%; overflow-x:hidden; }
+    img, svg { display:block; max-width:100%; height:auto; }
+    html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+    @supports (-webkit-touch-callout:none){
+      html{ height:-webkit-fill-available; }
+      body{ min-height:-webkit-fill-available; }
+    }
 
-  <!-- CSS global -->
-  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    /* ====== Tema ====== */
+    :root{
+      --bg1:#0f1318; --bg2:#171c22;
+      --card:#12171dcc;            /* card translúcida */
+      --border: #2a3340;
+      --gold:#d4af37; --gold-2:#c6a56b;
+      --text:#e9edf2; --muted:#b8c0cc;
+      --chip:#1a212a; --chip-b:#2b3947;
+      --radius:16px;
+      --shadow: 0 8px 26px rgba(0,0,0,.35);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bot: env(safe-area-inset-bottom, 0px);
+    }
+
+    body{
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1200px 800px at 10% -10%, #1b2431 0%, transparent 55%),
+        radial-gradient(1000px 600px at 110% 0%, #1a1f29 0%, transparent 60%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+      padding-top: calc(var(--safe-top) + 16px);
+      padding-bottom: calc(var(--safe-bot) + 24px);
+    }
+
+    .wrap{
+      width: min(720px, 92vw);
+      margin: 0 auto;
+    }
+
+    /* ====== Cabecera ====== */
+    header{
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    h1{
+      font-weight: 800;
+      letter-spacing:.2px;
+      margin: 0 0 8px;
+      font-size: clamp(1.4rem, 6.2vw, 1.9rem);
+      line-height: 1.15;
+      background: linear-gradient(180deg, #fff, #dfe7f3 60%, #cbd6e6);
+      -webkit-background-clip: text; background-clip:text; color: transparent;
+      text-shadow: 0 1px 0 rgba(0,0,0,.25);
+    }
+    .intro{
+      color: var(--muted);
+      font-size: clamp(.98rem, 3.8vw, 1.05rem);
+      line-height: 1.65;
+      margin: 0 auto 16px;
+    }
+
+    /* ====== Chips “Programas” ====== */
+    .programas{
+      margin: 18px 0 6px;
+      text-align:left;
+    }
+    .programas h2{
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 0 0 8px;
+      color: #dfe6f2;
+      letter-spacing:.3px;
+    }
+    .chips{
+      display: flex; gap: 10px;
+      overflow-x: auto; -webkit-overflow-scrolling: touch;
+      padding: 2px 2px 6px;
+    }
+    .chip{
+      flex: 0 0 auto;
+      border: 1px solid var(--chip-b);
+      background: linear-gradient(180deg, #18202a, #121920);
+      color: #e7edf7;
+      padding: .55rem .8rem;
+      border-radius: 999px;
+      font-size: .92rem;
+      text-decoration: none;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.04);
+    }
+    .chip:active{ transform: translateY(1px); }
+
+    /* ====== Tarjetas de 3 bloques ====== */
+    .cards{
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin: 16px 0 6px;
+    }
+    .card{
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 14px 14px;
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+    .icon{
+      width:42px; height:42px; border-radius:12px;
+      display:grid; place-items:center;
+      background: radial-gradient(120% 120% at 30% 10%, #273243, #1a2230);
+      border:1px solid #324055;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.04);
+    }
+    .card h3{
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+      letter-spacing:.2px;
+      color:#f2f5fa;
+    }
+    .card p{
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: .98rem;
+    }
+
+    /* ====== Responsive simple (>=600px muestra 2/3 col) ====== */
+    @media (min-width: 600px){
+      .cards{ grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
 </head>
+<body>
+  <main class="wrap">
+    <header>
+      <h1>Nuestra Fundación</h1>
+      <p class="intro">
+        Somos el brazo social de <strong>CLAN Abogados</strong>. Promovemos el
+        <strong>acceso a la justicia</strong> con asesoría pro bono, educación legal y
+        alianzas que fortalecen a las comunidades. Trabajamos con enfoque humano,
+        datos abiertos y resultados verificables.
+      </p>
 
-<body class="page-servicios" style="--services-bg: url('{{ url_for('static', filename='fundacion_b.jpg') }}');">
-  <!-- Fondo -->
-  <div class="bg" aria-hidden="true">
-    <div class="bg-image"></div>
-    <div class="bg-overlay"></div>
-    <div class="bg-smoke"></div>
-  </div>
-
-  <div class="site">
-    <!-- HERO -->
-    <header class="hero--serv">
-      <div class="overlay"></div>
-      <div class="hero-content">
-        <h1 class="hero-title gold-shimmer">Conoce nuestra Fundación</h1>
-        <p class="tagline">El que ayuda a un hombre ayuda a la humanidad.</p>
-      </div>
-
-      <!-- Chips / Slider -->
-      <section class="slider" aria-label="Secciones destacadas">
-        <button class="arrow prev" aria-label="Anterior">&lsaquo;</button>
-        <div class="slider-track" id="chips-track">
-          <div class="slide">Conócenos</div>
-          <div class="slide">Programas y Obras</div>
-          <div class="slide">Testimonios</div>
-          <div class="slide">Aliados</div>
-          <div class="slide">Nuestro Equipo</div>
-          <div class="slide">Contáctanos</div>
+      <section class="programas" aria-label="Programas">
+        <h2>Programas</h2>
+        <div class="chips">
+          <a class="chip" href="#clinica">Clínica jurídica</a>
+          <a class="chip" href="#educacion">Educación legal</a>
+          <a class="chip" href="#conciliacion">Conciliación</a>
+          <a class="chip" href="#observatorio">Observatorio</a>
+          <a class="chip" href="#aliados">Aliados</a>
+          <a class="chip" href="#contacto">Contacto</a>
         </div>
-        <button class="arrow next" aria-label="Siguiente">&rsaquo;</button>
       </section>
     </header>
 
-    <!-- PANEL / FEATURES / MÉTRICAS / TESTIMONIOS -->
-    <main class="main-content">
-      <!-- PANEL DINÁMICO -->
-      <section id="dynamic-panel" class="content-panel" aria-live="polite">
-        <h2 id="panel-title" class="panel-title">Conócenos</h2>
-        <div id="panel-body"></div>
-        <div class="panel-cta-wrap">
-          <a id="panel-cta" class="cta-neo" href="#" aria-label="Ver detalle">Ver detalle</a>
+    <section class="cards" aria-label="Ejes de trabajo">
+      <!-- Acceso a la justicia -->
+      <article class="card" id="clinica">
+        <div class="icon" aria-hidden="true">
+          <!-- balanza -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M5 5h14M12 5v12M7 9l-3 6a4 4 0 0 0 8 0L9 9M17 9l-3 6a4 4 0 0 0 8 0l-3-6"
+                  stroke="url(#g)" stroke-width="1.4" />
+            <defs>
+              <linearGradient id="g" x1="0" y1="0" x2="24" y2="24">
+                <stop stop-color="#e2c995"/><stop offset="1" stop-color="#c6a56b"/>
+              </linearGradient>
+            </defs>
+          </svg>
         </div>
-        <div class="button-container">
-          <a class="q-cta" href="/agendar" aria-label="Agendar cita">Agendar cita</a>
+        <div>
+          <h3>Acceso a la justicia</h3>
+          <p>Orientación inmediata, rutas de protección y acompañamiento pro bono a
+             población priorizada.</p>
         </div>
-      </section>
+      </article>
 
-      <!-- FEATURES -->
-      <section class="features" aria-label="Nuestra propuesta de valor">
-        <article class="fx-card animate-enter">
-          <span class="chip">Acceso a la justicia</span>
-          <h3 class="fx-title">Clínicas jurídicas y educación legal</h3>
-          <p>Asesoría pro bono, guías prácticas y talleres comunitarios con enfoque diferencial y métricas de impacto.</p>
-        </article>
-        <article class="fx-card animate-enter" style="animation-delay:.1s">
-          <span class="chip">Transparencia</span>
-          <h3 class="fx-title">Indicadores públicos de impacto</h3>
-          <p>Publicamos casos atendidos, tiempos de respuesta y resultados verificables para la comunidad.</p>
-        </article>
-        <article class="fx-card animate-enter" style="animation-delay:.2s">
-          <span class="chip">Alianzas</span>
-          <h3 class="fx-title">Red de aliados confiables</h3>
-          <p>Convenios con entidades educativas, ONGs y sector privado para dar cobertura nacional y sostenible.</p>
-        </article>
-      </section>
-
-      <!-- MÉTRICAS -->
-      <section class="metrics" aria-label="Métricas de impacto">
-        <div class="metric"><div class="num" data-count="1200">0</div><div class="lbl">Personas orientadas</div></div>
-        <div class="metric"><div class="num" data-count="350">0</div><div class="lbl">Casos pro bono</div></div>
-        <div class="metric"><div class="num" data-count="48">0</div><div class="lbl">Talleres dictados</div></div>
-        <div class="metric"><div class="num" data-count="15">0</div><div class="lbl">Alianzas activas</div></div>
-      </section>
-
-      <!-- TESTIMONIOS -->
-      <section class="fund-testimonials" aria-label="Testimonios">
-        <h3 class="panel-title" style="text-align:center;margin-bottom:.6rem">Testimonios</h3>
-        <div class="t-carousel" id="t-carousel">
-          <article class="t-item">
-            <figure class="t-avatar"><img src="{{ url_for('static', filename='testimonio_1.jpg') }}" alt="Foto testimonio 1"></figure>
-            <blockquote class="t-quote">“Nos explicaron el proceso con claridad y nos acompañaron hasta obtener la medida de protección.”</blockquote>
-            <div class="t-meta">María G. • Atención en familia</div>
-          </article>
-          <article class="t-item">
-            <figure class="t-avatar"><img src="{{ url_for('static', filename='testimonio_2.jpg') }}" alt="Foto testimonio 2"></figure>
-            <blockquote class="t-quote">“El taller de contratos me ayudó a evitar un problema con mi arrendador.”</blockquote>
-            <div class="t-meta">Juan P. • Educación legal</div>
-          </article>
-          <article class="t-item">
-            <figure class="t-avatar"><img src="{{ url_for('static', filename='testimonio_3.jpg') }}" alt="Foto testimonio 3"></figure>
-            <blockquote class="t-quote">“Gracias al programa pro bono logré una conciliación rápida y justa.”</blockquote>
-            <div class="t-meta">Diana R. • Pro bono</div>
-          </article>
+      <!-- Transparencia -->
+      <article class="card">
+        <div class="icon" aria-hidden="true">
+          <!-- gráfico circular -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="9" stroke="#c6a56b" stroke-width="1.4"/>
+            <path d="M12 3v9l7 7" stroke="#e2c995" stroke-width="1.4"/>
+          </svg>
         </div>
-      </section>
-
-      <!-- ALIADOS -->
-      <section class="allies" aria-label="Aliados">
-        <h3 class="panel-title" style="text-align:center;margin-bottom:.6rem">Aliados</h3>
-        <div class="allies-row">
-          <div class="allies-track" id="allies-track">
-            <img src="{{ url_for('static', filename='ally_1.png') }}" alt="Aliado 1">
-            <img src="{{ url_for('static', filename='ally_2.png') }}" alt="Aliado 2">
-            <img src="{{ url_for('static', filename='ally_3.png') }}" alt="Aliado 3">
-            <img src="{{ url_for('static', filename='ally_4.png') }}" alt="Aliado 4">
-            <img src="{{ url_for('static', filename='ally_5.png') }}" alt="Aliado 5">
-            <!-- duplicados para loop -->
-            <img src="{{ url_for('static', filename='ally_1.png') }}" alt="Aliado 1 duplicado" aria-hidden="true">
-            <img src="{{ url_for('static', filename='ally_2.png') }}" alt="Aliado 2 duplicado" aria-hidden="true">
-            <img src="{{ url_for('static', filename='ally_3.png') }}" alt="Aliado 3 duplicado" aria-hidden="true">
-            <img src="{{ url_for('static', filename='ally_4.png') }}" alt="Aliado 4 duplicado" aria-hidden="true">
-            <img src="{{ url_for('static', filename='ally_5.png') }}" alt="Aliado 5 duplicado" aria-hidden="true">
-          </div>
+        <div>
+          <h3>Transparencia</h3>
+          <p>Indicadores públicos de impacto: casos atendidos, tiempos de respuesta
+             y resultados verificables.</p>
         </div>
-      </section>
+      </article>
 
-      <!-- CARRUSEL DE FOTOS (coverflow) -->
-      <section class="photo-carousel" aria-label="Galería de fotos">
-        <h3 class="pc-header">Galería de Programas y Obras</h3>
-        <div class="pc-wrap">
-          <button class="pc-arrow pc-prev" aria-label="Foto anterior">‹</button>
-          <div class="pc-track" id="pc-track">
-            <!-- cada .pc-item = una foto -->
-            <figure class="pc-item"><img src="{{ url_for('static', filename='gal_1.jpg') }}" alt="Galería 1"><figcaption class="pc-cap">Clínica Jurídica</figcaption></figure>
-            <figure class="pc-item"><img src="{{ url_for('static', filename='gal_2.jpg') }}" alt="Galería 2"><figcaption class="pc-cap">Taller de Contratos</figcaption></figure>
-            <figure class="pc-item"><img src="{{ url_for('static', filename='gal_3.jpg') }}" alt="Galería 3"><figcaption class="pc-cap">Conciliación</figcaption></figure>
-            <figure class="pc-item"><img src="{{ url_for('static', filename='gal_4.jpg') }}" alt="Galería 4"><figcaption class="pc-cap">Educación Legal</figcaption></figure>
-            <figure class="pc-item"><img src="{{ url_for('static', filename='gal_5.jpg') }}" alt="Galería 5"><figcaption class="pc-cap">Acompañamiento</figcaption></figure>
-            <figure class="pc-item"><img src="{{ url_for('static', filename='gal_6.jpg') }}" alt="Galería 6"><figcaption class="pc-cap">Comunidad</figcaption></figure>
-            <figure class="pc-item"><img src="{{ url_for('static', filename='gal_7.jpg') }}" alt="Galería 7"><figcaption class="pc-cap">Observatorio</figcaption></figure>
-            <figure class="pc-item"><img src="{{ url_for('static', filename='gal_8.jpg') }}" alt="Galería 8"><figcaption class="pc-cap">Red de Aliados</figcaption></figure>
-          </div>
-          <button class="pc-arrow pc-next" aria-label="Foto siguiente">›</button>
+      <!-- Alianzas -->
+      <article class="card" id="aliados">
+        <div class="icon" aria-hidden="true">
+          <!-- manos -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M7 12l3 3 7-7" stroke="#e2c995" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M5 19h14" stroke="#c6a56b" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
         </div>
-      </section>
-
-      <!-- OBRAS / PROGRAMAS -->
-      <section class="tendencias" aria-label="Nuestras obras">
-        <h3 class="trend-title">Obras y Programas</h3>
-        <div class="t-row">
-          <div class="inner">
-            <article class="t-card"><strong>Clínica Jurídica</strong><p>Atención a víctimas de VIF y rutas de protección inmediatas.</p></article>
-            <article class="t-card"><strong>Educación Legal</strong><p>Talleres de contratos, familia, consumidor y arrendamientos.</p></article>
-            <article class="t-card"><strong>Conciliación</strong><p>Mesas de acuerdo con acompañamiento profesional y reporte.</p></article>
-            <article class="t-card"><strong>Observatorio</strong><p>Indicadores públicos y boletines trimestrales de acceso a la justicia.</p></article>
-            <!-- duplicados para loop -->
-            <article class="t-card" aria-hidden="true"><strong>Clínica Jurídica</strong><p>Atención a víctimas de VIF y rutas de protección inmediatas.</p></article>
-            <article class="t-card" aria-hidden="true"><strong>Educación Legal</strong><p>Talleres de contratos, familia, consumidor y arrendamientos.</p></article>
-            <article class="t-card" aria-hidden="true"><strong>Conciliación</strong><p>Mesas de acuerdo con acompañamiento profesional y reporte.</p></article>
-            <article class="t-card" aria-hidden="true"><strong>Observatorio</strong><p>Indicadores públicos y boletines trimestrales de acceso a la justicia.</p></article>
-          </div>
+        <div>
+          <h3>Alianzas</h3>
+          <p>Red con universidades, ONGs y sector privado para cobertura nacional y
+             sostenibilidad.</p>
         </div>
-      </section>
-
-      <!-- EQUIPO -->
-      <section class="team" aria-label="Nuestro equipo">
-        <h3 class="section-title">Nuestro equipo</h3>
-        <div class="team-grid">
-          <article class="lawyer-card reveal">
-            <div class="thumb"><img src="{{ url_for('static', filename='equipo_1.jpg') }}" alt="Abogada 1"></div>
-            <div class="lawyer-info">
-              <h3>Laura Gómez</h3>
-              <div class="role">Directora Fundación • Familia</div>
-              <p class="bio">Lidera programas de acceso a la justicia y estrategias de intervención comunitaria.</p>
-              <a class="mini-cta" href="/equipo">Ver perfil</a>
-            </div>
-          </article>
-          <article class="lawyer-card reveal">
-            <div class="thumb"><img src="{{ url_for('static', filename='equipo_2.jpg') }}" alt="Abogado 2"></div>
-            <div class="lawyer-info">
-              <h3>Andrés Pérez</h3>
-              <div class="role">Civil y Contratos</div>
-              <p class="bio">Diseño de rutas legales para hogares y MIPYMES; conciliación y negociación.</p>
-              <a class="mini-cta" href="/equipo">Ver perfil</a>
-            </div>
-          </article>
-          <article class="lawyer-card reveal">
-            <div class="thumb"><img src="{{ url_for('static', filename='equipo_3.jpg') }}" alt="Abogada 3"></div>
-            <div class="lawyer-info">
-              <h3>Paula Rincón</h3>
-              <div class="role">Laboral y Seguridad Social</div>
-              <p class="bio">Defensa de derechos laborales con enfoque de género y población vulnerable.</p>
-              <a class="mini-cta" href="/equipo">Ver perfil</a>
-            </div>
-          </article>
-        </div>
-      </section>
-    </main>
-
-    <footer class="footer">
-      <div>© {{ 2025 }} CLAN | Fundación</div>
-      <div><a href="/lineas-atencion">Líneas de atención</a> · <a href="/privacidad">Privacidad</a></div>
-    </footer>
-  </div>
-
-  <!-- ====== JS ====== -->
-
-  <!-- Slider/Chips + Panel Dinámico -->
-  <script>
-    const track = document.getElementById('chips-track');
-    const slides = Array.from(track.children);
-    const prevBtn = document.querySelector('.prev');
-    const nextBtn = document.querySelector('.next');
-
-    const panelTitle = document.getElementById('panel-title');
-    const panelBody  = document.getElementById('panel-body');
-    const panelCta   = document.getElementById('panel-cta');
-
-    const EXT = 'jpg';
-    const ROUTES = {
-      conocenos:'/acerca',
-      programas_obras:'/fundacion/obras',
-      testimonios:'/fundacion/testimonios',
-      aliados:'/fundacion/aliados',
-      equipo:'/equipo',
-      contactanos:'/lineas-atencion'
-    };
-
-    const contents = [
-      { key:'nuestra_fundacion', route:'conocenos', title:'Conócenos', anim:'kenburns',
-        body:`<p>Somos el brazo social de <strong>CLAN Abogados</strong>. Promovemos <strong>acceso a la justicia</strong> con asesorías pro bono, educación legal y alianzas comunitarias. Priorizamos casos de <em>familia</em>, <em>consumidor</em> y <em>violencia basada en género</em>, midiendo impacto y publicando resultados.</p>` },
-      { key:'obras_programas', route:'programas_obras', title:'Programas y Obras', anim:'tilt',
-        body:`<ul>
-              <li><strong>Clínica jurídica:</strong> orientación inmediata y rutas de protección.</li>
-              <li><strong>Educación:</strong> talleres prácticos en contratos, familia y consumo.</li>
-              <li><strong>Conciliación:</strong> mesas de acuerdo con reporte y seguimiento.</li>
-              <li><strong>Observatorio:</strong> datos abiertos e informes trimestrales.</li>
-            </ul>` },
-      { key:'testimonios', route:'testimonios', title:'Testimonios', anim:'slideup',
-        body:`<p>Historias reales de usuarios y comunidades que acompañamos. <a href="/fundacion/testimonios">Lee más testimonios</a>.</p>` },
-      { key:'aliados', route:'aliados', title:'Aliados', anim:'clipdiag',
-        body:`<p>Trabajamos con universidades, organizaciones sociales y empresas. Si quieres sumar, <a href="/fundacion/aliados">contáctanos</a>.</p>` },
-      { key:'nuestro_equipo', route:'equipo', title:'Nuestro Equipo', anim:'glowscan',
-        body:`<p>Abogadas y abogados con <strong>vocación social</strong>, apoyados por peritos, contadores y psicología jurídica. <a href="/equipo">Conócelos</a>.</p>` },
-      { key:'contacto', route:'contactanos', title:'Contáctanos', anim:'zoomblur',
-        body:`<p>Escríbenos por <strong>WhatsApp, llamada o correo</strong>. Emergencias 24/7 para medidas urgentes. <a href="/lineas-atencion">Líneas de atención</a>.</p>` }
-    ];
-
-    const imgUrl = (name) => `{{ url_for('static', filename='') }}${name}.${EXT}`;
-
-    const slideGap = 20;
-    let index = 0;
-    let slideWidth = slides[0].getBoundingClientRect().width + slideGap;
-
-    function renderPanel(i){
-      const c = contents[i] || contents[0];
-      panelTitle.textContent = c.title;
-      panelBody.innerHTML = `
-        <div class="panel-media">
-          <figure class="holo-card ${c.anim}">
-            <img loading="lazy" src="${imgUrl(c.key)}" alt="${c.title} | CLAN Fundación">
-          </figure>
-        </div>
-        <div class="panel-text">${c.body}</div>`;
-      panelCta.href = ROUTES[c.route] || '#';
-      panelCta.setAttribute('aria-label', `Ver detalle de ${c.title}`);
-
-      panelTitle.classList.remove('animate-enter'); void panelTitle.offsetWidth; panelTitle.classList.add('animate-enter');
-      const kids = Array.from(panelBody.children);
-      kids.forEach(el => { el.classList.remove('stagger-in'); el.style.animationDelay='0s'; });
-      void panelBody.offsetWidth;
-      kids.forEach((el,j)=>{ el.style.animationDelay=`${j*0.08}s`; el.classList.add('stagger-in'); });
-
-      if (matchMedia('(max-width: 768px)').matches){
-        document.getElementById('dynamic-panel').scrollIntoView({behavior:'smooth', block:'start'});
-      }
-    }
-    function moveTo(idx){ track.style.transform = `translateX(-${idx * slideWidth}px)`; }
-    function setActive(idx){ slides.forEach(s=>s.classList.remove('active')); slides[idx]?.classList.add('active'); }
-
-    prevBtn.addEventListener('click', ()=>{ index = (index===0)? slides.length-1 : index-1; moveTo(index); setActive(index); renderPanel(index); restartAuto(); });
-    nextBtn.addEventListener('click', ()=>{ index = (index===slides.length-1)? 0 : index+1; moveTo(index); setActive(index); renderPanel(index); restartAuto(); });
-    slides.forEach((s,i)=> s.addEventListener('click', ()=>{ index=i; moveTo(index); setActive(index); renderPanel(index); restartAuto(); }) );
-
-    let interval = null;
-    const INTERVAL_MS = 3000;
-    function startAuto(){ stopAuto(); interval = setInterval(()=> nextBtn.click(), INTERVAL_MS); }
-    function stopAuto(){ if(interval){ clearInterval(interval); interval = null; } }
-    function restartAuto(){ startAuto(); }
-
-    const ioChips = new IntersectionObserver(([e])=>{ e && e.isIntersecting ? startAuto() : stopAuto(); }, {threshold:0.25});
-    ioChips.observe(document.querySelector('.slider'));
-    document.addEventListener('visibilitychange',()=>{ document.hidden ? stopAuto() : startAuto(); });
-    ['mouseenter','touchstart','focusin'].forEach(ev => track.addEventListener(ev, stopAuto, {passive:true}));
-    ['mouseleave','touchend','focusout'].forEach(ev => track.addEventListener(ev, startAuto, {passive:true}));
-
-    moveTo(index); setActive(index); renderPanel(index); startAuto();
-    addEventListener('resize', ()=>{ slideWidth = slides[0].getBoundingClientRect().width + slideGap; moveTo(index); });
-  </script>
-
-  <!-- Parallax fondo -->
-  <script>
-    const bg = document.querySelector('.bg-image');
-    const overlay = document.querySelector('.bg-overlay');
-    const rootStyle = document.documentElement.style;
-    const ease = t => t*t*(3-2*t);
-    function onScrollEffects(){
-      const doc = document.documentElement;
-      const max = Math.max(1, doc.scrollHeight - innerHeight);
-      const p = Math.min(1, scrollY / max);
-      const a = ease(p) * (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--overlay-max')) || .55);
-      overlay.style.backgroundColor = `rgba(18,20,22, ${a})`;
-      const py = 22 + p * 10;
-      bg.style.backgroundPosition = `center ${py}%`;
-      rootStyle.setProperty('--smoke', Math.min(.9, p * .9));
-    }
-    let ticking=false;
-    addEventListener('scroll',()=>{ if(!ticking){ requestAnimationFrame(()=>{ onScrollEffects(); ticking=false;}); ticking=true; }},{passive:true});
-    addEventListener('load', onScrollEffects);
-    addEventListener('resize', onScrollEffects);
-  </script>
-
-  <!-- Contadores -->
-  <script>
-    const fmt = n => n.toLocaleString('es-CO');
-    function runCounter(el){
-      const target = +el.dataset.count; const dur = 1400; const t0 = performance.now();
-      function tick(now){ const p = Math.min(1,(now-t0)/dur); el.textContent = fmt(Math.floor(target*(0.2+0.8*p))); if(p<1) requestAnimationFrame(tick); }
-      requestAnimationFrame(tick);
-    }
-    const ioM = new IntersectionObserver((entries)=>{ entries.forEach(e=>{ if(e.isIntersecting){ const num=e.target.querySelector('.num'); num&&runCounter(num); ioM.unobserve(e.target);} }); }, {threshold:.6});
-    document.querySelectorAll('.metric').forEach(m=> ioM.observe(m));
-  </script>
-
-  <!-- Testimonios autoplay suave -->
-  <script>
-    const tCarousel = document.getElementById('t-carousel');
-    let tPos = 0;
-    function autoTestimonials(){
-      tPos += 0.6; /* un poco más lento */
-      tCarousel.style.transform = `translateX(-${tPos}px)`;
-      const maxW = tCarousel.scrollWidth - tCarousel.clientWidth;
-      if (tPos >= maxW) tPos = 0;
-      requestAnimationFrame(autoTestimonials);
-    }
-    requestAnimationFrame(autoTestimonials);
-  </script>
-
-  <!-- Aliados marquee -->
-  <script>
-    const alliesTrack = document.getElementById('allies-track');
-    let aPos = 0;
-    function autoAllies(){
-      aPos += 0.4; /* más lento */
-      alliesTrack.style.transform = `translateX(-${aPos}px)`;
-      const maxW = alliesTrack.scrollWidth / 2;
-      if (aPos >= maxW) aPos = 0;
-      requestAnimationFrame(autoAllies);
-    }
-    requestAnimationFrame(autoAllies);
-  </script>
-
-  <!-- Coverflow Carousel JS -->
-  <script>
-    (function(){
-      const track = document.getElementById('pc-track');
-      const items = Array.from(track.querySelectorAll('.pc-item'));
-      const prev  = document.querySelector('.pc-prev');
-      const next  = document.querySelector('.pc-next');
-
-      let i = 0;                          // índice de elemento central
-      const gapX = 140;                   // separación horizontal entre tarjetas
-      const depth = 140;                  // desplazamiento Z para efecto 3D
-      const scaleStep = 0.18;             // escala lateral
-      const rotY =  -18;                  // rotación Y para laterales
-      const fadeStep = .14;               // atenuación lateral
-      const maxSide = 3;                  // cuántos por lado mantienen presencia
-      const autoplayMs = 4500;            // más lento como pediste
-      let timer = null;
-
-      function mod(n, m){ return ((n % m) + m) % m; }
-
-      function render(){
-        const N = items.length;
-        for(let k=0; k<N; k++){
-          const rel = ((k - i + N) % N);          // posición relativa circular
-          let side = rel;                          // 0..N-1
-          if (rel > N/2) side = rel - N;          // ...,-2,-1,0,1,2,...
-
-          const abs = Math.abs(side);
-          const clamped = Math.min(abs, maxSide);
-          const dir = Math.sign(side);
-
-          // Cálculo de transform futurista (coverflow)
-          const tx = dir * (gapX * clamped);
-          const tz = -Math.min(depth * clamped, depth*maxSide);
-          const s  = 1 - (scaleStep * clamped);
-          const ry = dir * rotY * clamped;
-          const op = 1 - (fadeStep * clamped);
-
-          const zIndex = 100 - clamped; // el centro queda arriba
-
-          items[k].style.zIndex = zIndex;
-          items[k].style.opacity = op.toFixed(2);
-          items[k].style.transform =
-            `translate3d(${tx}px, ${clamped*6}px, ${tz}px) rotateY(${ry}deg) scale(${s})`;
-
-          // brillo/halo diferente para el central
-          items[k].style.boxShadow =
-            clamped === 0
-              ? "0 22px 60px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.06), 0 0 0 2px rgba(212,175,55,.25)"
-              : "0 16px 40px rgba(0,0,0,.38), inset 0 0 0 1px rgba(255,255,255,.05)";
-        }
-      }
-
-      function go(n){ i = mod(i + n, items.length); render(); restart(); }
-      function restart(){ clearInterval(timer); timer = setInterval(()=> go(1), autoplayMs); }
-
-      // Interacciones
-      prev.addEventListener('click', ()=> go(-1));
-      next.addEventListener('click', ()=> go(1));
-      items.forEach((el,idx)=> el.addEventListener('click', ()=>{ i = idx; render(); restart(); }));
-
-      // Gestos táctiles
-      let startX = null;
-      track.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, {passive:true});
-      track.addEventListener('touchend', e => {
-        if(startX===null) return;
-        const dx = e.changedTouches[0].clientX - startX;
-        if(Math.abs(dx) > 40){ go(dx<0 ? 1 : -1); }
-        startX = null;
-      }, {passive:true});
-
-      // Teclado
-      addEventListener('keydown', e => {
-        if(e.key === 'ArrowLeft') go(-1);
-        if(e.key === 'ArrowRight') go(1);
-      });
-
-      // Init
-      render(); restart();
-      addEventListener('resize', render);
-    })();
-  </script>
+      </article>
+    </section>
+  </main>
 </body>
 </html>

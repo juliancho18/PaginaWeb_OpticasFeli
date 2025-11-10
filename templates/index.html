@@ -2,7 +2,8 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+
   <title>{{ titulo or "Estudio Jurídico" }}</title>
   <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='imagen-1.ico') }}">
 
@@ -13,8 +14,10 @@
   <link rel="preload" as="image" href="{{ url_for('static', filename='ajedrez.jpg') }}">
   <link rel="preload" as="image" href="{{ url_for('static', filename='claudianinofondo.png') }}">
 
-  <!-- CSS principal -->
+  <!-- CSS principal (escritorio) -->
   <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <!-- CSS mobile/tablet (overrides) -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles-media.css') }}" media="(max-width: 900px)">
 </head>
 <body>
   <!-- Fondo con imagen + cortina -->
