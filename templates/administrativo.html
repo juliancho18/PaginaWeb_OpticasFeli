@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CLAN | Derecho Administrativo y Contratación Pública</title>
+
+  <!-- Preload de la imagen de fondo específica -->
+  <link rel="preload" as="image" href="{{ url_for('static', filename='bg_administrativo_neon.jpg') }}">
+
+  <!-- CSS principal -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='inicio_abogados.css') }}?v=20251120">
+</head>
+
+<body
+  class="inicio-page theme-administrativo"
+  style="--hero-bg: url('{{ url_for('static', filename='bg_administrativo_neon.jpg') }}');"
+>
+  <div class="bg-layer smoke-layer" data-animate="smoke"></div>
+  <div class="bg-layer skyline-glow" data-animate="parallax"></div>
+
+  <main class="wrap service-page administrativo-page">
+    <!-- HERO ADMINISTRATIVO -->
+    <header class="hero service-hero" data-animate="fade-up">
+      <div class="hero-text">
+        <p class="badge badge-administrativo" data-animate="float">
+          Derecho Administrativo · Relación con el Estado y Contratación Pública
+        </p>
+
+        <h1>
+          Estrategia Jurídica frente al <span class="accent">Estado</span>
+        </h1>
+
+        <p class="intro">
+          Asesoramos a empresas, contratistas, ciudadanos y servidores públicos en su
+          interacción con entidades del Estado. Desde licitaciones y sanciones hasta
+          demandas contra actos administrativos ilegales.
+        </p>
+
+        <div class="hero-actions">
+          <a
+            class="btn primary"
+            href="https://wa.me/573222473405?text=Hola%2C%20necesito%20asesor%C3%ADa%20en%20derecho%20administrativo%20y%20contrataci%C3%B3n%20p%C3%BAblica"
+            target="_blank"
+            rel="noopener"
+          >
+            Agendar asesoría administrativa
+          </a>
+
+          <a class="btn ghost" href="{{ url_for('inicio_abogados') }}">
+            Volver
+          </a>
+        </div>
+
+        <ul class="hero-highlights" aria-label="Puntos clave del servicio administrativo">
+          <li data-animate="slide-right">Acompañamiento en licitaciones, concursos y contratación directa.</li>
+          <li data-animate="slide-right" data-delay="0.1s">
+            Defensa frente a multas, caducidades y posibles inhabilidades.
+          </li>
+          <li data-animate="slide-right" data-delay="0.2s">
+            Acciones y demandas ante la jurisdicción contencioso-administrativa.
+          </li>
+        </ul>
+      </div>
+
+      <aside class="hero-visual" aria-hidden="true">
+        <figure class="neo-card float-3d" data-animate="float">
+          <img
+            src="{{ url_for('static', filename='administrativo_edificio_neon.webp') }}"
+            alt="Edificio público futurista"
+            loading="lazy"
+          >
+          <figcaption>
+            Gestión inteligente de riesgos contractuales y decisiones estatales.
+          </figcaption>
+        </figure>
+      </aside>
+    </header>
+
+    <!-- BLOQUE: DERECHO ADMINISTRATIVO -->
+    <section class="section service-section" aria-labelledby="administrativo-general" data-animate="fade-up">
+      <div class="section-header">
+        <h2 id="administrativo-general">Derecho Administrativo</h2>
+        <p>
+          Defendemos tus derechos frente a actuaciones estatales que pueden afectar tu
+          patrimonio, tu reputación o tu proyecto empresarial.
+        </p>
+      </div>
+
+      <div class="grid-two-cols">
+        <article class="text-block">
+          <h3>Contratación Estatal</h3>
+          <ul class="bullet-list">
+            <li>Estudio de viabilidad y estructuración de estrategias de participación.</li>
+            <li>Elaboración y revisión de pliegos, ofertas, observaciones y aclaraciones.</li>
+            <li>Acompañamiento en la ejecución del contrato: actas, modificaciones y garantías.</li>
+            <li>Controversias por multas, declaratoria de incumplimiento y caducidades.</li>
+          </ul>
+        </article>
+
+        <article class="text-block">
+          <h3>Defensa Administrativa</h3>
+          <ul class="bullet-list">
+            <li>Recursos de reposición, apelación y demás actuaciones en vía gubernativa.</li>
+            <li>Procesos disciplinarios y sancionatorios contra servidores y contratistas.</li>
+            <li>Responsabilidad fiscal y actuaciones de órganos de control.</li>
+            <li>Demandas de nulidad y restablecimiento del derecho, reparaciones directas.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- BLOQUE: ENFOQUE ECONÓMICO -->
+    <section class="section service-section" aria-labelledby="enfoque-economico" data-animate="fade-up">
+      <header class="section-header">
+        <h2 id="enfoque-economico">Enfoque Económico</h2>
+        <p>
+          Nuestros servicios administrativos están alineados con la realidad financiera de
+          las empresas y los proyectos que participan en el ecosistema público.
+        </p>
+      </header>
+
+      <div class="cards trio-cards">
+        <article class="card soft-card" data-animate="slide-up">
+          <h3>Optimización de Costos Legales</h3>
+          <p>
+            Diseñamos estrategias que reducen litigios innecesarios, protegen el flujo de
+            caja y priorizan acciones con mayor retorno jurídico.
+          </p>
+        </article>
+
+        <article class="card soft-card" data-animate="slide-up" data-delay="0.1s">
+          <h3>Protección Patrimonial</h3>
+          <p>
+            Defendemos tu patrimonio frente a decisiones desproporcionadas,
+            sanciones injustas o interpretaciones erradas de la normatividad.
+          </p>
+        </article>
+
+        <article class="card soft-card" data-animate="slide-up" data-delay="0.2s">
+          <h3>Apoyo Integral</h3>
+          <p>
+            Acompañamiento continuo en proyectos con el Estado: desde la estructuración,
+            pasando por la ejecución, hasta la liquidación del contrato.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- BLOQUE: NUESTRO COMPROMISO -->
+    <section class="section service-section" aria-labelledby="compromiso-adm" data-animate="fade-up">
+      <header class="section-header">
+        <h2 id="compromiso-adm">Nuestro Compromiso con Usted</h2>
+        <p>
+          Ser un aliado jurídico que entiende tanto el lenguaje de la Administración como
+          la realidad empresarial y ciudadana.
+        </p>
+      </header>
+
+      <div class="cards trio-cards">
+        <article class="card" data-animate="slide-up">
+          <h3>Transparencia</h3>
+          <p>
+            Le explicamos con claridad los escenarios que ofrece la vía gubernativa, la
+            negociación y la vía judicial, con sus tiempos y costos.
+          </p>
+        </article>
+
+        <article class="card" data-animate="slide-up" data-delay="0.1s">
+          <h3>Atención Personalizada</h3>
+          <p>
+            Equipo disponible para resolver dudas en tiempo real y acompañar reuniones con
+            entidades cuando sea necesario.
+          </p>
+        </article>
+
+        <article class="card" data-animate="slide-up" data-delay="0.2s">
+          <h3>Tablero del Caso</h3>
+          <p>
+            Sistema digital para seguir plazos, oficios, respuestas, recursos y estados de
+            procesos ante entidades y juzgados.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="section cta cta-bottom" data-animate="fade-up">
+      <div class="cta-content">
+        <h2>Contáctenos y Proteja sus Intereses frente al Estado</h2>
+        <p>
+          Antes de firmar un contrato, aceptar una sanción o dejar vencer un término,
+          revise su caso con nuestro equipo. Un movimiento estratégico hoy puede evitar
+          inhabilidades y pérdidas significativas mañana.
+        </p>
+
+        <div class="cta-actions">
+          <a
+            class="btn primary"
+            href="https://wa.me/573222473405?text=Hola%2C%20quiero%20revisar%20mi%20situaci%C3%B3n%20frente%20a%20una%20entidad%20p%C3%BAblica"
+            target="_blank"
+            rel="noopener"
+          >
+            Hablar con un abogado administrativo
+          </a>
+
+          <a class="btn ghost" href="{{ url_for('inicio_abogados') }}">
+            Volver
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CLAN | Derecho Civil y Contratos</title>
+
+  <!-- Preload de la imagen de fondo específica -->
+  <link rel="preload" as="image" href="{{ url_for('static', filename='bg_civil_neon.jpg') }}">
+
+  <!-- CSS principal -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='inicio_abogados.css') }}?v=20251120">
+</head>
+
+<body
+  class="inicio-page theme-civil"
+  style="--hero-bg: url('{{ url_for('static', filename='bg_civil_neon.jpg') }}');"
+>
+  <div class="bg-layer smoke-layer" data-animate="smoke"></div>
+  <div class="bg-layer sunset-orbit" data-animate="parallax"></div>
+
+  <main class="wrap service-page civil-page">
+    <!-- HERO CIVIL -->
+    <header class="hero service-hero" data-animate="fade-up">
+      <div class="hero-text">
+        <p class="badge badge-civil" data-animate="float">
+          Derecho Civil · Contratos y Reclamaciones
+        </p>
+
+        <h1>
+          Ordenamos tus <span class="accent">Contratos</span> y
+          Protegemos tu <span class="accent">Patrimonio</span>
+        </h1>
+
+        <p class="intro">
+          Contratos, bienes, deudas y responsabilidad civil. Te ayudamos a prevenir
+          conflictos antes de firmar y a resolverlos cuando ya están sobre la mesa.
+        </p>
+
+        <div class="hero-actions">
+          <a
+            class="btn primary"
+            href="https://wa.me/573222473405?text=Hola%2C%20necesito%20asesor%C3%ADa%20en%20derecho%20civil%20y%20contratos"
+            target="_blank"
+            rel="noopener"
+          >
+            Agendar asesoría civil
+          </a>
+
+          <a class="btn ghost" href="{{ url_for('inicio_abogados') }}">
+            Volver
+          </a>
+        </div>
+
+        <ul class="hero-highlights" aria-label="Puntos clave del servicio civil">
+          <li data-animate="slide-right">Contratos hechos a tu medida, no a la del conflicto.</li>
+          <li data-animate="slide-right" data-delay="0.1s">
+            Defensa en incumplimientos, deudas y responsabilidad civil.
+          </li>
+          <li data-animate="slide-right" data-delay="0.2s">
+            Protección integral de bienes y proyectos patrimoniales.
+          </li>
+        </ul>
+      </div>
+
+      <aside class="hero-visual" aria-hidden="true">
+        <figure class="neo-card float-3d" data-animate="float">
+          <img
+            src="{{ url_for('static', filename='civil_pareja_atardecer_neon.webp') }}"
+            alt="Escena futurista al atardecer representando acuerdos civiles"
+            loading="lazy"
+          >
+          <figcaption>
+            Acuerdos claros hoy, menos demandas y sorpresas mañana.
+          </figcaption>
+        </figure>
+      </aside>
+    </header>
+
+    <!-- BLOQUE: CONTRATOS Y RECLAMACIONES -->
+    <section class="section service-section" aria-labelledby="contratos-reclamaciones" data-animate="fade-up">
+      <div class="section-header">
+        <h2 id="contratos-reclamaciones">Contratos y Reclamaciones</h2>
+        <p>
+          El derecho civil está detrás de casi todas las decisiones económicas de tu vida:
+          vender, comprar, arrendar, prestar, garantizar, asociarte.
+        </p>
+      </div>
+
+      <div class="grid-two-cols">
+        <article class="text-block">
+          <h3>Antes de firmar</h3>
+          <ul class="bullet-list">
+            <li>Redacción y revisión de contratos de compraventa y arrendamiento.</li>
+            <li>Promesas de compraventa, cesiones de posición contractual y acuerdos de pago.</li>
+            <li>Definición de cláusulas de penalidades, intereses, garantías y terminación.</li>
+          </ul>
+          <p class="subtext">
+            Adaptamos cada documento a tu realidad: qué quieres lograr, qué riesgos estás
+            dispuesto a asumir y qué no estás dispuesto a negociar.
+          </p>
+        </article>
+
+        <article class="text-block">
+          <h3>Cuando el conflicto ya estalló</h3>
+          <ul class="bullet-list">
+            <li>Incumplimientos y mora en el pago de obligaciones.</li>
+            <li>Reclamaciones por entrega tardía o defectuosa de bienes o servicios.</li>
+            <li>Conciliaciones, acuerdos extrajudiciales y procesos ante jueces civiles.</li>
+          </ul>
+          <p class="subtext">
+            Calculamos escenarios, tiempos y costos, para que decidas si es mejor negociar,
+            demandar o cerrar el capítulo con la menor pérdida posible.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- BLOQUE: PROPIEDAD Y RESPONSABILIDAD CIVIL -->
+    <section class="section service-section" aria-labelledby="propiedad-responsabilidad" data-animate="fade-up">
+      <header class="section-header">
+        <h2 id="propiedad-responsabilidad">Propiedad y Responsabilidad Civil</h2>
+        <p>
+          Tu patrimonio no son solo bienes: son proyectos, esfuerzo y futuro. Lo
+          protegemos con una lectura completa de títulos, contratos y riesgos.
+        </p>
+      </header>
+
+      <div class="grid-two-cols alt-layout">
+        <aside class="visual-block" aria-hidden="true">
+          <div class="orbit-container orbit-civil" data-animate="orbit">
+            <div class="orbit-ring"></div>
+            <div class="orbit-core">
+              <span>Patrimonio</span>
+              <small>Vista 360°</small>
+            </div>
+            <div class="orbit-item">Bienes</div>
+            <div class="orbit-item">Contratos</div>
+            <div class="orbit-item">Deudas</div>
+            <div class="orbit-item">Riesgos</div>
+          </div>
+
+          <figure class="mini-card glow-edge" data-animate="fade-in">
+            <img
+              src="{{ url_for('static', filename='civil_bienes_neon.webp') }}"
+              alt="Bienes y patrimonio bajo protección jurídica"
+              loading="lazy"
+            >
+            <figcaption>
+              Estrategias para evitar embargos inesperados y litigios interminables.
+            </figcaption>
+          </figure>
+        </aside>
+
+        <article class="text-block">
+          <h3>Lo que hoy firmas impacta tus próximos años</h3>
+          <p>
+            Te mostramos cómo un pagaré, una hipoteca, una garantía o un contrato mal
+            planteado puede terminar en procesos ejecutivos, reportes negativos y pérdida
+            de oportunidades financieras.
+          </p>
+          <p>
+            Organizamos documentos, fechas clave y comunicaciones en un tablero que te
+            permite ver el panorama completo y priorizar decisiones.
+          </p>
+          <ul class="chip-list">
+            <li class="chip">Arrendamientos</li>
+            <li class="chip">Compraventas</li>
+            <li class="chip">Deudas</li>
+            <li class="chip">Responsabilidad civil</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- BLOQUE: NUESTRO COMPROMISO -->
+    <section class="section service-section" aria-labelledby="compromiso-civil" data-animate="fade-up">
+      <header class="section-header">
+        <h2 id="compromiso-civil">Nuestro Compromiso con Usted</h2>
+        <p>
+          Que cada decisión civil esté respaldada por información y estrategia, no por
+          improvisación.
+        </p>
+      </header>
+
+      <div class="cards trio-cards">
+        <article class="card" data-animate="slide-up">
+          <h3>Transparencia</h3>
+          <p>
+            Le indicamos con honestidad qué puede reclamar, qué es difícil ganar y cuáles
+            son las alternativas para reducir riesgos.
+          </p>
+        </article>
+
+        <article class="card" data-animate="slide-up" data-delay="0.1s">
+          <h3>Atención Personalizada</h3>
+          <p>
+            Cada contrato se revisa bajo su contexto particular: familia, negocio,
+            proyección financiera y objetivos de vida.
+          </p>
+        </article>
+
+        <article class="card" data-animate="slide-up" data-delay="0.2s">
+          <h3>Gestión Digital</h3>
+          <p>
+            Archivo organizado de contratos, anexos, comunicaciones y plazos para que
+            tengas siempre a la mano la versión correcta de cada documento.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="section cta cta-bottom" data-animate="fade-up">
+      <div class="cta-content">
+        <h2>Contáctenos y Proteja sus Derechos Civiles</h2>
+        <p>
+          Antes de firmar, demandar o aceptar una propuesta, revisemos juntos tu contrato
+          o conflicto. Una revisión experta hoy puede ahorrarte años de desgaste.
+        </p>
+
+        <div class="cta-actions">
+          <a
+            class="btn primary"
+            href="https://wa.me/573222473405?text=Hola%2C%20quiero%20revisar%20un%20contrato%20o%20un%20conflicto%20civil"
+            target="_blank"
+            rel="noopener"
+          >
+            Hablar con un abogado civil
+          </a>
+
+          <a class="btn ghost" href="{{ url_for('inicio_abogados') }}">
+            Volver
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

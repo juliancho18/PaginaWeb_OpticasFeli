@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CLAN | Derecho Penal Empresarial y de Persona Natural</title>
+
+  <!-- Preload de la imagen de fondo específica -->
+  <link rel="preload" as="image" href="{{ url_for('static', filename='bg_penal_neon.jpg') }}">
+
+  <!-- CSS principal -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='inicio_abogados.css') }}?v=20251120">
+</head>
+
+<body
+  class="inicio-page theme-penal"
+  style="--hero-bg: url('{{ url_for('static', filename='bg_penal_neon.jpg') }}');"
+>
+  <!-- Capas de fondo para animaciones -->
+  <div class="bg-layer smoke-layer" data-animate="smoke"></div>
+  <div class="bg-layer glow-orbit" data-animate="orbits"></div>
+
+  <main class="wrap service-page penal-page">
+    <!-- HERO PENAL -->
+    <header class="hero service-hero" data-animate="fade-up">
+      <div class="hero-text">
+        <p class="badge badge-penal" data-animate="float">
+          Derecho Penal Empresarial y de Persona Natural
+        </p>
+
+        <h1>
+          Estrategias Penales <span class="accent">de Alta Complejidad</span>
+        </h1>
+
+        <p class="intro">
+          Defendemos tu libertad, tu reputación y tu proyecto de vida frente a
+          investigaciones penales complejas. Combinamos litigio estratégico, análisis
+          de datos y un enfoque humano que entiende el impacto de cada decisión en tu
+          familia y en tu empresa.
+        </p>
+
+        <div class="hero-actions">
+          <a
+            class="btn primary"
+            href="https://wa.me/573222473405?text=Hola%2C%20necesito%20asesor%C3%ADa%20en%20derecho%20penal"
+            target="_blank"
+            rel="noopener"
+          >
+            Agendar asesoría penal
+          </a>
+
+          <a class="btn ghost" href="{{ url_for('inicio_abogados') }}">
+            Volver
+          </a>
+        </div>
+
+        <ul class="hero-highlights" aria-label="Puntos clave del servicio penal">
+          <li data-animate="slide-right">Atención urgente 24/7 en capturas y audiencias iniciales.</li>
+          <li data-animate="slide-right" data-delay="0.1s">
+            Estrategias diferenciadas para empresas, directivos y personas naturales.
+          </li>
+          <li data-animate="slide-right" data-delay="0.2s">
+            Organización digital de evidencias: audios, chats, videos y documentos.
+          </li>
+        </ul>
+      </div>
+
+      <!-- Visual principal -->
+      <aside class="hero-visual" aria-hidden="true">
+        <figure class="neo-card float-3d" data-animate="float">
+          <img
+            src="{{ url_for('static', filename='penal_balanza_neon.webp') }}"
+            alt="Balanza futurista representando justicia penal"
+            loading="lazy"
+          >
+          <figcaption>
+            Defensa penal basada en Constitución, Código Penal y jurisprudencia actualizada.
+          </figcaption>
+        </figure>
+      </aside>
+    </header>
+
+    <!-- BLOQUE: DERECHO PENAL EMPRESARIAL / PERSONA NATURAL -->
+    <section class="section service-section" aria-labelledby="penal-empresarial" data-animate="fade-up">
+      <div class="section-header">
+        <h2 id="penal-empresarial">Defensa Penal Empresarial y de Persona Natural</h2>
+        <p>
+          Aplicamos criterios del Código Penal colombiano, la Constitución Política y la
+          jurisprudencia reciente para construir defensas sólidas en escenarios de alta
+          exposición mediática y económica.
+        </p>
+      </div>
+
+      <div class="grid-two-cols">
+        <article class="text-block">
+          <h3>Delitos Económico-Empresariales</h3>
+          <ul class="bullet-list">
+            <li>Corrupción en el sector público y privado.</li>
+            <li>Lavado de activos, enriquecimiento ilícito y testaferrato.</li>
+            <li>Estafa, fraude, administración desleal y abuso de confianza.</li>
+            <li>Delitos informáticos, hackeos, fuga de información y uso indebido de datos.</li>
+            <li>Responsabilidad penal de directivos, juntas y representantes legales.</li>
+          </ul>
+          <p class="subtext">
+            Diseñamos defensas alineadas con la estrategia corporativa, reduciendo impacto
+            reputacional, protegiendo la operación y cuidando los vínculos con aliados,
+            proveedores e inversionistas.
+          </p>
+        </article>
+
+        <article class="text-block">
+          <h3>Delitos de Personas Naturales</h3>
+          <ul class="bullet-list">
+            <li>Violencia intrafamiliar, lesiones personales y delitos contra la vida.</li>
+            <li>Homicidio culposo y accidentes de tránsito.</li>
+            <li>Delitos sexuales y de género.</li>
+            <li>Delitos contra el patrimonio (hurto, daño en bien ajeno, estafa).</li>
+            <li>Acompañamiento a víctimas para lograr reparación integral efectiva.</li>
+          </ul>
+          <p class="subtext">
+            Te explicamos con honestidad tus riesgos reales, opciones de preacuerdos, beneficios
+            punitivos y rutas para reconstruir tu proyecto de vida después del proceso.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- BLOQUE: MARCO LEGAL -->
+    <section class="section service-section" aria-labelledby="marco-penal" data-animate="fade-up">
+      <header class="section-header">
+        <h2 id="marco-penal">Marco Legal y Constitucional Colombiano</h2>
+        <p>
+          Tu defensa no se limita a “contar la historia”. Se sustenta en normas, principios
+          y precedentes que amplían las posibilidades de éxito.
+        </p>
+      </header>
+
+      <div class="cards trio-cards">
+        <article class="card soft-card" data-animate="slide-up">
+          <h3>Constitución Política</h3>
+          <p>
+            Enfoque en derechos fundamentales, debido proceso, presunción de inocencia y
+            dignidad humana como ejes para reclamar libertades y anular actuaciones irregulares.
+          </p>
+        </article>
+
+        <article class="card soft-card" data-animate="slide-up" data-delay="0.1s">
+          <h3>Normativa Actualizada</h3>
+          <p>
+            Seguimiento permanente a reformas penales, lineamientos de Fiscalía, Policía
+            Judicial y tribunales superiores que impactan tu caso.
+          </p>
+        </article>
+
+        <article class="card soft-card" data-animate="slide-up" data-delay="0.2s">
+          <h3>Jurisprudencia y Doctrina</h3>
+          <p>
+            Uso estratégico de sentencias relevantes y doctrina especializada para sustentar
+            solicitudes de nulidad, preclusión, libertad o rebaja de penas.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- BLOQUE: CASOS DE ÉXITO -->
+    <section class="section metrics-section" aria-label="Casos de éxito penal" data-animate="fade-up">
+      <div class="section-header center">
+        <h2>Casos de Éxito y Experiencia Probada</h2>
+        <p>
+          Resultados que respaldan nuestro trabajo en derecho penal y consolidan relaciones
+          de largo plazo con nuestros clientes.
+        </p>
+      </div>
+
+      <div class="metrics-grid glow-border">
+        <div class="metric" data-animate="pulse">
+          <span class="metric-number">150+</span>
+          <span class="metric-label">Litigios Exitosos</span>
+          <p>
+            Decisiones favorables en procesos por delitos económicos, violencia, delitos
+            sexuales y accidentes de tránsito.
+          </p>
+        </div>
+        <div class="metric" data-animate="pulse" data-delay="0.1s">
+          <span class="metric-number">95%</span>
+          <span class="metric-label">Tasa de Efectividad</span>
+          <p>
+            Resoluciones favorables, preacuerdos estratégicos y archivos de investigaciones
+            gracias a teorías del caso consistentes.
+          </p>
+        </div>
+        <div class="metric" data-animate="pulse" data-delay="0.2s">
+          <span class="metric-number">200+</span>
+          <span class="metric-label">Clientes Satisfechos</span>
+          <p>
+            Familias, empresarios y directivos que hoy pueden seguir adelante con sus
+            proyectos personales y corporativos.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOQUE: NUESTRO COMPROMISO -->
+    <section class="section service-section" aria-labelledby="compromiso-penal" data-animate="fade-up">
+      <header class="section-header">
+        <h2 id="compromiso-penal">Nuestro Compromiso con Usted</h2>
+        <p>
+          Convertimos un momento crítico en un proceso guiado, informado y estratégico.
+        </p>
+      </header>
+
+      <div class="cards trio-cards">
+        <article class="card" data-animate="slide-up">
+          <h3>Transparencia y Ética</h3>
+          <p>
+            Le hablamos con sinceridad sobre sus opciones: lo que es viable,
+            lo que es riesgoso y lo que no le recomendamos hacer.
+          </p>
+        </article>
+
+        <article class="card" data-animate="slide-up" data-delay="0.1s">
+          <h3>Atención Personalizada</h3>
+          <p>
+            Línea directa con el equipo penal, actualizaciones periódicas y acompañamiento
+            cercano también a la familia del investigado.
+          </p>
+        </article>
+
+        <article class="card" data-animate="slide-up" data-delay="0.2s">
+          <h3>Tecnología Avanzada</h3>
+          <p>
+            Tableros digitales para seguir actuaciones, vencimientos y evidencia organizada,
+            accesible de forma segura desde cualquier dispositivo.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="section cta cta-bottom" data-animate="fade-up">
+      <div class="cta-content">
+        <h2>Contáctenos y Proteja sus Derechos</h2>
+        <p>
+          Una llamada a tiempo puede cambiar la historia de un proceso penal. Revisamos su
+          situación, proyectamos escenarios y definimos juntos el primer movimiento de la
+          estrategia.
+        </p>
+
+        <div class="cta-actions">
+          <a
+            class="btn primary"
+            href="https://wa.me/573222473405?text=Hola%2C%20necesito%20asesor%C3%ADa%20urgente%20en%20un%20proceso%20penal"
+            target="_blank"
+            rel="noopener"
+          >
+            Hablar con un abogado penalista
+          </a>
+
+          <a class="btn ghost" href="{{ url_for('inicio_abogados') }}">
+            Volver
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

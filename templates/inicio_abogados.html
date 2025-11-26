@@ -3,99 +3,676 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>CLAN | Abogados y Asociados</title>
+  <title>CLAN | Página principal</title>
 
-  <!-- Preload de la imagen de fondo -->
-  <link rel="preload" as="image" href="{{ url_for('static', filename='ajedrez.jpg') }}">
+  <!-- CSS general existente -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}?v=20251120">
 
-  <!-- CSS minimal (en /static) -->
-  <link rel="stylesheet" href="{{ url_for('static', filename='inicio_abogados.css') }}?v=20251109">
+  <!-- Overrides y extras específicos de esta portada -->
+  <style>
+    /* ---------- TÍTULO FUTURISTA ---------- */
+    .home-title-main{
+      display:block;
+      font-family:"Cinzel",serif;
+      font-weight:800;
+      font-size:clamp(2.4rem,3.6vw,3.2rem);
+      line-height:1.05;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      background-image:linear-gradient(
+        120deg,
+        #ffffff,
+        #f6e8c3,
+        #d4af37,
+        #000000,
+        #f6e8c3
+      );
+      background-size:300% 100%;
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+      text-shadow:0 0 18px rgba(0,0,0,.65);
+      animation:titleGlow 18s linear infinite;
+    }
+    @keyframes titleGlow{
+      0%{background-position:0% 50%;}
+      50%{background-position:100% 50%;}
+      100%{background-position:0% 50%;}
+    }
+    .home-title-sub{
+      display:block;
+      margin-top:.6rem;
+      font-family:"Orbitron",system-ui,sans-serif;
+      font-size:clamp(.9rem,1.5vw,1rem);
+      letter-spacing:.14em;
+      text-transform:uppercase;
+      color:#f6e8c3;
+      opacity:.9;
+    }
+
+    /* ---------- HEADER: sin logo rojo ni doble título grande ---------- */
+    .site-header .brand{
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+    .site-header .brand img{
+      display:none; /* aseguramos que no se vea el logo rojo aunque quede en CSS */
+    }
+    .site-header .brand .t1{
+      display:none; /* quitamos el texto grande de cabecera */
+    }
+    .site-header .brand .t2{
+      font-size:.9rem;
+      opacity:.96;
+    }
+
+    /* ---------- HERO: límite de ancho para que no se desborde en 100% zoom ---------- */
+    .home-hero{
+      max-width:1100px;
+      margin:calc(var(--header-h,160px) + 12px) auto 60px;
+      padding:0 20px;
+      display:grid;
+      grid-template-columns:minmax(0,1.1fr) minmax(260px,0.9fr);
+      gap:32px;
+      align-items:center;
+    }
+
+    /* ---------- CARRUSEL SERVICIOS: cartas e imágenes más pequeñas ---------- */
+    .svc-viewport{
+      height:clamp(220px,40vh,300px);
+    }
+    .svc-slide{
+      width:min(260px,55vw); /* antes era más ancho; ahora más compacto */
+    }
+    .svc-media img{
+      height:140px;          /* más bajo que antes */
+      object-fit:cover;
+    }
+
+    /* Cortina de humo: dejamos que JS maneje la opacidad */
+    .bg-overlay{
+      opacity:.35;
+      transition:opacity .4s ease;
+    }
+
+    /* Un poquito de seguridad para que no aparezca scroll horizontal raro */
+    body{
+      overflow-x:hidden;
+    }
+
+    @media (max-width:900px){
+      .home-hero{
+        grid-template-columns:1fr;
+        margin-top:calc(var(--header-h,160px) + 10px);
+      }
+    }
+  </style>
 </head>
-<body class="inicio-page" style="--hero-bg: url('{{ url_for('static', filename='ajedrez.jpg') }}');">
-  <main class="wrap">
-    <!-- Hero -->
-    <header class="hero">
-      <h1>CLAN Abogados <span class="amp">&amp;</span> Asociados</h1>
-      <p class="intro">
-        Defensa estratégica con enfoque humano y tecnología. Asesoría jurídica clara,
-        efectiva y cercana para familias y empresas.
-      </p>
 
-      <!-- Atajos (chips) -->
-      <nav class="shortcuts" aria-label="Atajos">
-        <a class="chip" href="/servicios">Servicios</a>
-        <a class="chip" href="/equipo">Equipo</a>
-        <a class="chip" href="/fundacion">Fundación</a>
-        <a class="chip" href="/ubicanos">Ubícanos</a>
-        <a class="chip" href="/lineas-atencion">Líneas de atención</a>
-      </nav>
+<body>
+  <!-- Fondo + grid + cortina -->
+  <div class="bg">
+    <!-- invertimos: ahora el fondo es abogados_agruapadosD -->
+    <div class="bg-image"
+         style="background-image:url('{{ url_for('static', filename='abogados_agruapadosD.jpg') }}');">
+    </div>
+    <div class="grid"></div>
+    <div class="bg-overlay"></div>
+  </div>
+
+  <div class="site">
+    <!-- HEADER FIJO (simplificado, sin logo rojo y sin título grande) -->
+    <header class="site-header">
+      <div class="brand">
+        <div>
+          <div class="t2">Estrategia jurídica con enfoque humano y datos</div>
+        </div>
+      </div>
     </header>
 
-    <!-- Diferenciales (3 tarjetas) -->
-    <section class="cards" aria-label="Diferenciales">
-      <article class="card">
-        <div class="icon" aria-hidden="true">
-          <!-- tablero/data -->
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-            <rect x="3" y="4" width="18" height="4" rx="1" stroke="#e2c995" stroke-width="1.2"/>
-            <rect x="3" y="10" width="8" height="10" rx="1" stroke="#c6a56b" stroke-width="1.2"/>
-            <rect x="13" y="10" width="8" height="6" rx="1" stroke="#c6a56b" stroke-width="1.2"/>
-            <rect x="13" y="17" width="8" height="3" rx="1" stroke="#e2c995" stroke-width="1.2"/>
-          </svg>
-        </div>
-        <div>
-          <h3>Tablero de tu caso</h3>
-          <p>Seguimiento 24/7 con trazabilidad de actuaciones, vencimientos y documentos
-             en un portal seguro.</p>
-        </div>
-      </article>
+    <main>
+      <!-- ================= HERO FUTURISTA + BARRA LATERAL ================= -->
+      <section class="home-hero" id="top">
+        <div class="home-hero-left">
+          <h1 class="home-title">
+            <span class="home-title-main">
+              CLAN<br>ABOGADOS
+            </span>
+            <span class="home-title-sub">
+              Estrategia, tecnología y defensa humana
+            </span>
+          </h1>
 
-      <article class="card">
-        <div class="icon" aria-hidden="true">
-          <!-- balanza/estrategia -->
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-            <path d="M5 5h14M12 5v12M7 9l-3 6a4 4 0 0 0 8 0L9 9M17 9l-3 6a4 4 0 0 0 8 0l-3-6"
-                  stroke="url(#g1)" stroke-width="1.3" />
-            <defs>
-              <linearGradient id="g1" x1="0" y1="0" x2="24" y2="24">
-                <stop stop-color="#e2c995"/><stop offset="1" stop-color="#c6a56b"/>
-              </linearGradient>
-            </defs>
-          </svg>
-        </div>
-        <div>
-          <h3>Litigio con datos</h3>
-          <p>Priorización de escenarios y riesgos con analítica de precedentes y criterios
-             probatorios claros.</p>
-        </div>
-      </article>
+          <!-- Barra lateral / barra bajo el título -->
+          <nav class="home-rail" aria-label="Secciones principales">
+            <a href="#sec-quienes" class="rail-item">
+              <span class="rail-label">Quiénes somos</span>
+              <span class="rail-dot"></span>
+            </a>
+            <a href="#sec-marco" class="rail-item">
+              <span class="rail-label">Marco legal</span>
+              <span class="rail-dot"></span>
+            </a>
+            <a href="#sec-servicios" class="rail-item">
+              <span class="rail-label">Nuestros servicios</span>
+              <span class="rail-dot"></span>
+            </a>
+            <a href="#sec-contacto" class="rail-item">
+              <span class="rail-label">Contáctanos</span>
+              <span class="rail-dot"></span>
+            </a>
+            <a href="#sec-casos" class="rail-item">
+              <span class="rail-label">Casos de éxito</span>
+              <span class="rail-dot"></span>
+            </a>
+          </nav>
 
-      <article class="card">
-        <div class="icon" aria-hidden="true">
-          <!-- corazón/cercanía -->
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-            <path d="M12 20s-7-4.2-7-9.5A4.5 4.5 0 0 1 12 8a4.5 4.5 0 0 1 7 2.5C19 15.8 12 20 12 20z"
-                  stroke="#e2c995" stroke-width="1.2" fill="none"/>
-          </svg>
-        </div>
-        <div>
-          <h3>Acompañamiento humano</h3>
-          <p>Lenguaje claro, actualizaciones periódicas y disponibilidad real durante todo
-             el proceso.</p>
-        </div>
-      </article>
-    </section>
+          <p class="home-hero-text">
+            Defensa estratégica con enfoque humano y tecnología. Acompañamos a familias,
+            empresas y organizaciones que necesitan claridad jurídica, lectura integral del caso
+            y resultados medibles.
+          </p>
 
-    <!-- CTA -->
-    <section class="cta">
-      <a
-        class="btn"
-        href="https://wa.me/573222473405?text=Hola%2C%20quiero%20agendar%20una%20cita%20jur%C3%ADdica"
-        target="_blank" rel="noopener"
-        aria-label="Agendar cita por WhatsApp">
-        Agendar cita
-      </a>
-    </section>
-  </main>
+          <div class="home-hero-ctas">
+            <a
+              class="btn btn-home-primary"
+              href="https://wa.me/573222473405?text=Hola%2C%20quiero%20agendar%20una%20cita%20jur%C3%ADdica"
+              target="_blank" rel="noopener"
+            >
+              Agendar cita ahora
+            </a>
+            <a class="btn btn-home-ghost" href="#sec-quienes">
+              Ver cómo trabajamos
+            </a>
+          </div>
+        </div>
+
+        <div class="home-hero-right">
+          <div class="home-hero-frame">
+            <!-- tarjeta muestra ajedrez -->
+            <img
+              src="{{ url_for('static', filename='ajedrez.jpg') }}"
+              alt="Estrategia jurídica representada en tablero de ajedrez"
+            >
+            <div class="home-hero-badge">
+              <span class="badge-top">Cartapacio jurídico</span>
+              <span class="badge-bottom">CLAN Legal System</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           SECCIÓN: QUIÉNES SOMOS
+      ======================================================== -->
+      <section id="sec-quienes" class="home-section sec-quienes">
+        <div class="home-section-inner">
+          <header class="home-section-header">
+            <p class="kicker">Quiénes somos</p>
+            <h2>Un equipo jurídico que piensa como tablero, no como expediente</h2>
+            <p>
+              Somos una firma que combina la lectura humana del conflicto con analítica de datos,
+              precedentes y criterios probatorios claros. Diseñamos una <strong>teoría del caso</strong>
+              para cada asunto y acompañamos paso a paso en un lenguaje comprensible.
+            </p>
+          </header>
+
+          <div class="home-grid-2">
+            <!-- Tarjeta animada -->
+            <article class="home-card home-card-lift">
+              <h3>Visión CLAN</h3>
+              <p>
+                Entendemos el derecho como un sistema vivo: territorio, normas, personas y datos.
+                Nuestro trabajo es anticipar escenarios y jugar varias jugadas por delante.
+              </p>
+              <ul class="bullet-list">
+                <li>Lectura integral penal, laboral, familia, administrativo y civil.</li>
+                <li>Enfoque humano, perspectiva de género y lenguaje claro.</li>
+                <li>Decisiones respaldadas en información, no sólo intuición.</li>
+              </ul>
+              <a class="mini-link" href="/quienes_somos_aboga">
+                Conocer más del equipo →
+              </a>
+            </article>
+
+            <!-- Bloque que “respira” -->
+            <article class="home-card home-card-pulse">
+              <h3>Cómo trabajamos</h3>
+              <p>
+                Cada caso se gestiona en un tablero digital con hitos, vencimientos y documentos.
+                Tú sabes, en tiempo real, qué está pasando con tu proceso.
+              </p>
+              <div class="home-steps">
+                <div class="step">
+                  <span class="step-num">01</span>
+                  <span class="step-text">Diagnóstico profundo y mapa de riesgos.</span>
+                </div>
+                <div class="step">
+                  <span class="step-num">02</span>
+                  <span class="step-text">Definición de objetivos jurídicos y humanos.</span>
+                </div>
+                <div class="step">
+                  <span class="step-num">03</span>
+                  <span class="step-text">Estrategia procesal y tablero de seguimiento.</span>
+                </div>
+              </div>
+              <a class="btn btn-home-mini" href="/quienes_somos_aboga">
+                Ir a “Quiénes somos”
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           SECCIÓN: MARCO LEGAL
+      ======================================================== -->
+      <section id="sec-marco" class="home-section sec-marco">
+        <div class="home-section-inner">
+          <header class="home-section-header">
+            <p class="kicker">Marco legal</p>
+            <h2>Respaldados por la norma, orientados a la persona</h2>
+            <p>
+              Trabajamos bajo un marco jurídico sólido, actualizado y acompañado por jurisprudencia
+              relevante. Traducimos lo complejo del derecho en decisiones accionables.
+            </p>
+          </header>
+
+          <div class="home-grid-3">
+            <article class="home-chip-card slide-up">
+              <h3>Actualización permanente</h3>
+              <p>
+                Monitoreamos reformas, sentencias claves y criterios de altas cortes
+                que pueden impactar tu caso.
+              </p>
+              <a class="mini-link" href="/marco_legal">Ver marco legal detallado →</a>
+            </article>
+
+            <article class="home-chip-card rotate-in">
+              <h3>Interpretación estratégica</h3>
+              <p>
+                No sólo citamos normas: las conectamos con tu realidad, tus documentos
+                y tus objetivos vitales o empresariales.
+              </p>
+              <a class="mini-link" href="/marco_legal">Ver doctrina y jurisprudencia →</a>
+            </article>
+
+            <article class="home-chip-card glow-in">
+              <h3>Ética y confidencialidad</h3>
+              <p>
+                Gestionamos la información con protocolos de reserva, seguridad digital
+                y lineamientos éticos estrictos.
+              </p>
+              <a class="btn btn-home-mini" href="/marco_legal">
+                Ir a “Marco legal”
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           SECCIÓN: NUESTROS SERVICIOS + CARRUSEL
+      ======================================================== -->
+      <section id="sec-servicios" class="home-section sec-servicios">
+        <div class="home-section-inner">
+          <header class="home-section-header">
+            <p class="kicker">Nuestros servicios</p>
+            <h2>Estrategia coordinada en cinco frentes clave</h2>
+            <p>
+              Penal, laboral, familia, administrativo y civil. Cada frente tiene un equipo
+              especializado, pero todos se coordinan como un mismo tablero jurídico.
+            </p>
+          </header>
+
+          <!-- Carrusel compacto -->
+          <div class="svc-carousel" aria-label="Carrusel de áreas de práctica">
+            <button class="svc-arrow svc-prev" type="button" aria-label="Anterior">‹</button>
+
+            <div class="svc-viewport">
+              <div class="svc-track">
+                <!-- Penal -->
+                <article class="svc-slide" data-link="{{ url_for('penal') }}">
+                  <div class="svc-media">
+                    <img src="{{ url_for('static', filename='derecho_penal.png') }}"
+                         alt="Defensa penal estratégica">
+                  </div>
+                  <div class="svc-info">
+                    <h3>Penal estratégico</h3>
+                    <p>
+                      Teoría del caso, manejo de medios de prueba y protección reforzada
+                      de tus derechos fundamentales.
+                    </p>
+                    <a class="btn btn-home-mini" href="{{ url_for('penal') }}">Ver área penal</a>
+                  </div>
+                </article>
+
+                <!-- Laboral -->
+                <article class="svc-slide" data-link="{{ url_for('laboral') }}">
+                  <div class="svc-media">
+                    <img src="{{ url_for('static', filename='derecho_laboral.png') }}"
+                         alt="Derecho laboral y seguridad social">
+                  </div>
+                  <div class="svc-info">
+                    <h3>Laboral y seguridad social</h3>
+                    <p>
+                      Despidos, acoso laboral, prestaciones, negociación y reestructuraciones
+                      con lectura integral empresa–persona.
+                    </p>
+                    <a class="btn btn-home-mini" href="{{ url_for('laboral') }}">Ver área laboral</a>
+                  </div>
+                </article>
+
+                <!-- Familia -->
+                <article class="svc-slide" data-link="{{ url_for('familia') }}">
+                  <div class="svc-media">
+                    <img src="{{ url_for('static', filename='derecho_familia.png') }}"
+                         alt="Derecho de familia y niñez">
+                  </div>
+                  <div class="svc-info">
+                    <h3>Familia y niñez</h3>
+                    <p>
+                      Procesos de alimentos, custodia, divorcios y medidas de protección
+                      con enfoque humano y perspectiva de género.
+                    </p>
+                    <a class="btn btn-home-mini" href="{{ url_for('familia') }}">Ver área familia</a>
+                  </div>
+                </article>
+
+                <!-- Administrativo -->
+                <article class="svc-slide" data-link="{{ url_for('administrativo') }}">
+                  <div class="svc-media">
+                    <img src="{{ url_for('static', filename='derecho_administrativo.png') }}"
+                         alt="Derecho administrativo">
+                  </div>
+                  <div class="svc-info">
+                    <h3>Derecho administrativo</h3>
+                    <p>
+                      Demandas contra el Estado, responsabilidad extracontractual
+                      y acompañamiento en actuaciones administrativas complejas.
+                    </p>
+                    <a class="btn btn-home-mini" href="{{ url_for('administrativo') }}">Ver área administrativa</a>
+                  </div>
+                </article>
+
+                <!-- Civil -->
+                <article class="svc-slide" data-link="{{ url_for('civil') }}">
+                  <div class="svc-media">
+                    <img src="{{ url_for('static', filename='derecho_civil.png') }}"
+                         alt="Derecho civil y contractual">
+                  </div>
+                  <div class="svc-info">
+                    <h3>Civil y contractual</h3>
+                    <p>
+                      Contratos, responsabilidad civil, propiedad y recuperación de cartera
+                      con mirada preventiva del conflicto.
+                    </p>
+                    <a class="btn btn-home-mini" href="{{ url_for('civil') }}">Ver área civil</a>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <button class="svc-arrow svc-next" type="button" aria-label="Siguiente">›</button>
+          </div>
+
+          <!-- 5 puntos, porque ahora son 5 slides -->
+          <div class="svc-dots" aria-hidden="true">
+            <button class="svc-dot is-active" type="button"></button>
+            <button class="svc-dot" type="button"></button>
+            <button class="svc-dot" type="button"></button>
+            <button class="svc-dot" type="button"></button>
+            <button class="svc-dot" type="button"></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           SECCIÓN: CONTÁCTANOS
+      ======================================================== -->
+      <section id="sec-contacto" class="home-section sec-contacto">
+        <div class="home-section-inner">
+          <header class="home-section-header">
+            <p class="kicker">Contáctanos</p>
+            <h2>Hablemos de tu caso con claridad y sin tecnicismos</h2>
+            <p>
+              Podemos agendar una reunión presencial o virtual. Cuéntanos qué está pasando
+              y definimos juntos el mejor camino jurídico.
+            </p>
+          </header>
+
+          <div class="home-contact-grid">
+            <article class="home-card home-card-lift">
+              <h3>Agenda una cita</h3>
+              <p>
+                Escríbenos por WhatsApp o déjanos tus datos en el formulario
+                para coordinar fecha, hora y modalidad de la reunión.
+              </p>
+              <a
+                class="btn btn-home-primary"
+                href="https://wa.me/573222473405?text=Hola%2C%20quiero%20agendar%20una%20cita%20jur%C3%ADdica"
+                target="_blank" rel="noopener"
+              >
+                Agendar por WhatsApp
+              </a>
+              <a class="mini-link" href="/contactanos">Ir al formulario completo →</a>
+            </article>
+
+            <article class="home-card home-card-tilt">
+              <h3>Canales directos</h3>
+              <ul class="contact-list">
+                <li><strong>Teléfono:</strong> (57) 322 247 3405</li>
+                <li><strong>Correo:</strong> contacto@clanabogados.com</li>
+                <li><strong>Ubicación:</strong> Bogotá D.C. – Atención a nivel nacional</li>
+              </ul>
+              <!-- AQUÍ CAMBIAMOS: ahora lleva a contactanos -->
+              <a class="btn btn-home-mini" href="/contactanos">
+                Ver ubicación y mapa
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =======================================================
+           SECCIÓN: CASOS DE ÉXITO + ESTADÍSTICAS ANIMADAS
+      ======================================================== -->
+      <section id="sec-casos" class="home-section sec-casos">
+        <div class="home-section-inner">
+          <header class="home-section-header">
+            <p class="kicker">Casos de éxito</p>
+            <h2>Números que representan historias ganadas</h2>
+            <p>
+              Más que sentencias, nos importan las vidas que cambian después de cada decisión
+              judicial o acuerdo. Estas métricas son un resumen de los últimos años.
+            </p>
+          </header>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-num" data-target="180">0</span>
+              <span class="stat-label">Procesos cerrados con resultado favorable</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-num" data-target="95">0</span>
+              <span class="stat-label">% de casos con acuerdos antes de juicio</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-num" data-target="12">0</span>
+              <span class="stat-label">Años combinados de experiencia del equipo</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-num" data-target="24">0</span>
+              <span class="stat-label">Ciudades atendidas en Colombia</span>
+            </div>
+          </div>
+
+          <div class="casos-cta">
+            <a class="btn btn-home-mini" href="/casos_exito">
+              Ver casos de éxito detallados
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>© {{ 2025 }} CLAN Abogados &amp; Asociados. Todos los derechos reservados.</span>
+      <span><a href="/privacidad">Política de privacidad</a></span>
+    </footer>
+  </div>
+
+  <!-- ===================== JS: scroll suave, carrusel, stats y cortina ===================== -->
+  <script>
+    // Scroll suave para la barra lateral
+    document.querySelectorAll('.home-rail a[href^="#"]').forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (!target) return;
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    // Carrusel compacto de servicios
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.svc-slide'));
+      const prevBtn = document.querySelector('.svc-prev');
+      const nextBtn = document.querySelector('.svc-next');
+      const dots    = Array.from(document.querySelectorAll('.svc-dot'));
+
+      if (!slides.length) return;
+
+      let current = 2; // slide central (de 0 a 4)
+      let autoTimer = null;
+      const AUTO_MS = 9000;
+
+      function applyPositions() {
+        slides.forEach((slide, i) => {
+          const offset  = i - current;
+          const clamp   = Math.max(-2, Math.min(2, offset));
+          const dist    = clamp * 220;
+          const scale   = 1 - Math.abs(clamp) * 0.18;
+          const blur    = Math.max(0, Math.abs(clamp) - 0.3) * 1.1;
+          const opacity = 1 - Math.abs(clamp) * 0.25;
+
+          slide.style.transform =
+            `translate(-50%, -50%) translateX(${dist}px) scale(${scale})`;
+          slide.style.filter  = `blur(${blur}px)`;
+          slide.style.opacity = opacity.toFixed(2);
+          slide.style.zIndex  = String(10 - Math.abs(clamp) * 2);
+        });
+
+        dots.forEach((d, i) => d.classList.toggle('is-active', i === current));
+      }
+
+      function goTo(index) {
+        const total = slides.length;
+        current = (index + total) % total;
+        applyPositions();
+        restartAuto();
+      }
+
+      function next() { goTo(current + 1); }
+      function prev() { goTo(current - 1); }
+
+      function restartAuto() {
+        if (autoTimer) clearInterval(autoTimer);
+        autoTimer = setInterval(next, AUTO_MS);
+      }
+
+      if (nextBtn) nextBtn.addEventListener('click', next);
+      if (prevBtn) prevBtn.addEventListener('click', prev);
+
+      slides.forEach((slide, i) => {
+        slide.addEventListener('click', () => {
+          if (i === current) {
+            const link = slide.dataset.link;
+            if (link) window.location.href = link;
+          } else {
+            goTo(i);
+          }
+        });
+      });
+
+      dots.forEach((dot, i) => {
+        dot.addEventListener('click', () => goTo(i));
+      });
+
+      // Swipe móvil
+      let startX = null;
+      const viewport = document.querySelector('.svc-viewport');
+      if (viewport) {
+        viewport.addEventListener('touchstart', (e) => {
+          startX = e.touches[0].clientX;
+        }, { passive: true });
+
+        viewport.addEventListener('touchend', (e) => {
+          if (startX == null) return;
+          const endX = e.changedTouches[0].clientX;
+          const dx   = endX - startX;
+          if (Math.abs(dx) > 40) {
+            if (dx < 0) next(); else prev();
+          }
+          startX = null;
+        }, { passive: true });
+      }
+
+      applyPositions();
+      restartAuto();
+    })();
+
+    // Animación de estadísticas (contador sencillo)
+    (function () {
+      const counters = document.querySelectorAll('.stat-num');
+      if (!counters.length) return;
+
+      function animateCounter(el) {
+        const target = Number(el.dataset.target || '0');
+        let current = 0;
+        const duration = 1800;
+        const start = performance.now();
+
+        function tick(now) {
+          const progress = Math.min(1, (now - start) / duration);
+          current = Math.floor(target * progress);
+          el.textContent = current.toString();
+          if (progress < 1) requestAnimationFrame(tick);
+          else el.textContent = target.toString();
+        }
+        requestAnimationFrame(tick);
+      }
+
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            animateCounter(entry.target);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.6 });
+
+      counters.forEach(c => observer.observe(c));
+    })();
+
+    // Cortina de humo que se oscurece al hacer scroll
+    (function () {
+      const overlay = document.querySelector('.bg-overlay');
+      if (!overlay) return;
+
+      function updateOverlay() {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? window.scrollY / docHeight : 0;
+        const min = 0.35;  // opacidad al inicio
+        const max = 0.9;   // opacidad al final
+        const value = min + (max - min) * progress;
+        overlay.style.opacity = value.toFixed(2);
+      }
+
+      window.addEventListener('scroll', updateOverlay, { passive: true });
+      updateOverlay();
+    })();
+  </script>
 </body>
 </html>

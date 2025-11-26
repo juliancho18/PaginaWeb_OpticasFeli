@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CLAN | Derecho Laboral y Servicios Pensionales</title>
+
+  <!-- Preload de la imagen de fondo específica -->
+  <link rel="preload" as="image" href="{{ url_for('static', filename='bg_laboral_neon.jpg') }}">
+
+  <!-- CSS principal -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='inicio_abogados.css') }}?v=20251120">
+</head>
+
+<body
+  class="inicio-page theme-laboral"
+  style="--hero-bg: url('{{ url_for('static', filename='bg_laboral_neon.jpg') }}');"
+>
+  <div class="bg-layer smoke-layer" data-animate="smoke"></div>
+  <div class="bg-layer gradient-stripes" data-animate="parallax"></div>
+
+  <main class="wrap service-page laboral-page">
+    <!-- HERO LABORAL -->
+    <header class="hero service-hero" data-animate="fade-up">
+      <div class="hero-text">
+        <p class="badge badge-laboral" data-animate="float">
+          Derecho Laboral y Servicios Pensionales
+        </p>
+
+        <h1>
+          Relaciones Laborales <span class="accent">Justas</span> y Pensiones
+          <span class="accent">Protegidas</span>
+        </h1>
+
+        <p class="intro">
+          Acompañamos a trabajadores y empresas en conflictos laborales, reclamaciones
+          económicas y planificación pensional. Transformamos normas complejas en decisiones
+          claras que cuidan el empleo, el clima laboral y el futuro financiero.
+        </p>
+
+        <div class="hero-actions">
+          <a
+            class="btn primary"
+            href="https://wa.me/573222473405?text=Hola%2C%20necesito%20asesor%C3%ADa%20en%20derecho%20laboral%20y%20pensional"
+            target="_blank"
+            rel="noopener"
+          >
+            Agendar asesoría laboral
+          </a>
+
+          <a class="btn ghost" href="{{ url_for('inicio_abogados') }}">
+            Volver
+          </a>
+        </div>
+
+        <ul class="hero-highlights" aria-label="Puntos clave del servicio laboral">
+          <li data-animate="slide-right">Despidos, renuncias y acuerdos de retiro mejor negociados.</li>
+          <li data-animate="slide-right" data-delay="0.1s">
+            Reclamaciones por salarios, prestaciones y horas extra no pagadas.
+          </li>
+          <li data-animate="slide-right" data-delay="0.2s">
+            Revisión integral de historia laboral y régimen pensional.
+          </li>
+        </ul>
+      </div>
+
+      <aside class="hero-visual" aria-hidden="true">
+        <figure class="neo-card float-3d" data-animate="float">
+          <img
+            src="{{ url_for('static', filename='laboral_oficina_neon.webp') }}"
+            alt="Oficina futurista representando derecho laboral"
+            loading="lazy"
+          >
+          <figcaption>
+            Equilibrio entre productividad empresarial y bienestar de las personas.
+          </figcaption>
+        </figure>
+      </aside>
+    </header>
+
+    <!-- BLOQUE: DERECHO LABORAL Y SERVICIOS PENSIONALES -->
+    <section class="section service-section" aria-labelledby="laboral-pensional" data-animate="fade-up">
+      <div class="section-header">
+        <h2 id="laboral-pensional">Derecho Laboral y Servicios Pensionales</h2>
+        <p>
+          Nuestros servicios integran el Código Sustantivo del Trabajo, la normatividad
+          pensional y la realidad económica de trabajadores y empresas.
+        </p>
+      </div>
+
+      <div class="cards trio-cards">
+        <article class="card soft-card" data-animate="slide-up">
+          <h3>Contratos Laborales</h3>
+          <p>
+            Diseño y revisión de contratos indefinidos, a término fijo, por obra, teletrabajo
+            y esquemas híbridos. Evitamos vacíos que luego se convierten en demandas.
+          </p>
+        </article>
+
+        <article class="card soft-card" data-animate="slide-up" data-delay="0.1s">
+          <h3>Reclamaciones Económicas</h3>
+          <p>
+            Cálculo técnico de liquidaciones, salarios, horas extra, vacaciones, recargos
+            y demás conceptos laborales para reclamar lo que corresponde.
+          </p>
+        </article>
+
+        <article class="card soft-card" data-animate="slide-up" data-delay="0.2s">
+          <h3>Régimen Pensional</h3>
+          <p>
+            Asesoría en semanas cotizadas, traslados de régimen, pensión de vejez,
+            invalidez y sobrevivencia, con enfoque en sostenibilidad a largo plazo.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- BLOQUE: TRABAJADORES VS EMPRESAS -->
+    <section class="section service-section" aria-labelledby="trabajadores-empresas" data-animate="fade-up">
+      <div class="grid-two-cols alt-layout">
+        <article class="text-block">
+          <h2 id="trabajadores-empresas">Si eres trabajador o trabajadora</h2>
+          <ul class="bullet-list">
+            <li>Te despidieron y no sabes si hubo justa causa.</li>
+            <li>Sientes acoso laboral, micromachismos o ambientes tóxicos.</li>
+            <li>No te pagan lo pactado, las horas extra o las prestaciones.</li>
+            <li>Estás embarazada o tienes fuero de estabilidad laboral reforzada.</li>
+            <li>Quieres saber si te conviene pensionarte ya o seguir cotizando.</li>
+          </ul>
+          <p class="subtext">
+            Te mostramos los números reales: cuánto podrían deberte, qué tipo de demanda
+            es viable y qué tan conveniente es negociar, conciliar o litigar.
+          </p>
+        </article>
+
+        <article class="text-block">
+          <h3>Si eres empresa o empleador</h3>
+          <ul class="bullet-list">
+            <li>Necesitas estructurar contratos y manuales internos claros.</li>
+            <li>Quieres realizar reestructuraciones o despidos con menor riesgo.</li>
+            <li>Buscas políticas de prevención del acoso laboral y clima sano.</li>
+            <li>Requieres auditoría de nómina, seguridad social y beneficios.</li>
+            <li>Enfrentas demandas laborales o visitas de autoridades administrativas.</li>
+          </ul>
+          <p class="subtext">
+            Transformamos el cumplimiento laboral en ventaja competitiva: menos
+            contingencias, menos rotación y mejor reputación como empleador.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- BLOQUE: NUESTRO COMPROMISO -->
+    <section class="section service-section" aria-labelledby="compromiso-laboral" data-animate="fade-up">
+      <header class="section-header">
+        <h2 id="compromiso-laboral">Nuestro Compromiso con Usted</h2>
+        <p>
+          Un enfoque donde trabajadores y empresas encuentran rutas claras y sostenibles.
+        </p>
+      </header>
+
+      <div class="cards trio-cards">
+        <article class="card" data-animate="slide-up">
+          <h3>Transparencia y Ética</h3>
+          <p>
+            Le decimos qué es viable legalmente y qué no, para evitar falsas expectativas
+            y decisiones apresuradas.
+          </p>
+        </article>
+
+        <article class="card" data-animate="slide-up" data-delay="0.1s">
+          <h3>Atención Personalizada</h3>
+          <p>
+            Acompañamiento cercano, lenguaje sencillo y actualizaciones periódicas sobre
+            cada etapa del proceso.
+          </p>
+        </article>
+
+        <article class="card" data-animate="slide-up" data-delay="0.2s">
+          <h3>Tecnología Avanzada</h3>
+          <p>
+            Herramientas digitales para organizar historias laborales, contratos, nóminas
+            y reclamaciones, todo en un solo tablero.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="section cta cta-bottom" data-animate="fade-up">
+      <div class="cta-content">
+        <h2>Contáctenos y Proteja sus Derechos Laborales</h2>
+        <p>
+          Antes de renunciar, aceptar una liquidación o hacer un traslado pensional,
+          revise su caso con nuestro equipo. Lo que decida hoy impacta directamente
+          su tranquilidad de mañana.
+        </p>
+
+        <div class="cta-actions">
+          <a
+            class="btn primary"
+            href="https://wa.me/573222473405?text=Hola%2C%20quiero%20revisar%20mi%20situaci%C3%B3n%20laboral%20y%20pensional"
+            target="_blank"
+            rel="noopener"
+          >
+            Hablar con un abogado laboral
+          </a>
+
+          <a class="btn ghost" href="{{ url_for('inicio_abogados') }}">
+            Volver
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

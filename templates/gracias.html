@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CLAN | Mensaje enviado</title>
+
+  <link rel="preload" as="image" href="{{ url_for('static', filename='ajedrez.jpg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='contacto_abogados.css') }}?v=20251120">
+</head>
+<body class="contact-page" style="--hero-bg: url('{{ url_for('static', filename='ajedrez.jpg') }}');">
+  <main class="wrap contact-wrap">
+    <section class="thankyou-card">
+      <h1>Gracias, {{ nombre or ' ' }}.</h1>
+      <p>
+        Hemos recibido tu mensaje. Uno de nuestros abogados revisará tu caso y
+        se comunicará contigo en el menor tiempo posible.
+      </p>
+      <a href="{{ url_for('contactanos') }}" class="btn btn-primary">
+        Volver al formulario
+      </a>
+    </section>
+  </main>
+</body>
+</html>
