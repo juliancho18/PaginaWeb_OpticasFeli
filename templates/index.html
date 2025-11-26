@@ -13,11 +13,241 @@
   <!-- Preload -->
   <link rel="preload" as="image" href="{{ url_for('static', filename='ajedrez.jpg') }}">
   <link rel="preload" as="image" href="{{ url_for('static', filename='claudianinofondo.png') }}">
+  <link rel="preload" as="video" href="{{ url_for('static', filename='video_1.mp4') }}">
 
   <!-- CSS principal (escritorio) -->
   <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
   <!-- CSS mobile/tablet (overrides) -->
   <link rel="stylesheet" href="{{ url_for('static', filename='styles-media.css') }}" media="(max-width: 900px)">
+
+  <!-- Estilos del modal legal + video -->
+  <style>
+    /* ---- Modal legal ---- */
+    .legal-modal-backdrop{
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at top, rgba(0,0,0,0.72), rgba(0,0,0,0.92));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .legal-modal-backdrop.is-visible{
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .legal-modal{
+      max-width: 480px;
+      width: 90%;
+      background: rgba(7,7,12,0.96);
+      border-radius: 20px;
+      border: 1px solid rgba(226,201,149,0.5);
+      padding: 1.6rem 1.5rem 1.4rem;
+      box-shadow: 0 24px 70px rgba(0,0,0,0.8);
+      backdrop-filter: blur(18px);
+      text-align: left;
+      color: #f7f3e8;
+    }
+    .legal-modal h2{
+      font-family: "Cinzel", serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 0.7rem;
+    }
+    .legal-modal p{
+      font-size: 0.92rem;
+      line-height: 1.6;
+      margin-bottom: 0.8rem;
+    }
+    .legal-modal a{
+      color: #f6d991;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+    }
+    .legal-modal-footer{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      justify-content: flex-end;
+      margin-top: 0.6rem;
+    }
+    .legal-btn{
+      border-radius: 999px;
+      padding: 0.45rem 1.1rem;
+      font-size: 0.88rem;
+      border: 1px solid rgba(226,201,149,0.7);
+      background: transparent;
+      color: #f7f3e8;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    .legal-btn.primary{
+      background: linear-gradient(135deg, #e2c995, #c6a56b);
+      color: #161616;
+      border-color: transparent;
+      font-weight: 600;
+    }
+    .legal-btn.danger{
+      border-color: rgba(255,90,90,0.8);
+      color: #ff9b9b;
+    }
+    .legal-btn:hover{
+      filter: brightness(1.05);
+    }
+    .legal-modal-note{
+      font-size: 0.76rem;
+      opacity: 0.7;
+      margin-top: 0.3rem;
+    }
+
+    /* ---- Botón "Ver video" sobre la imagen ---- */
+    .hero-media{
+      position: relative;
+    }
+    .video-trigger{
+      position: absolute;
+      right: 0.8rem;
+      bottom: 0.9rem;
+      z-index: 5;
+    }
+    .btn-video{
+      border-radius: 999px;
+      padding: 0.3rem 0.9rem;
+      font-size: 0.8rem;
+      border: 1px solid rgba(226,201,149,0.8);
+      background: rgba(7,7,12,0.85);
+      color: #f7f3e8;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      backdrop-filter: blur(10px);
+    }
+    .btn-video::before{
+      content: "";
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 999px;
+      background: radial-gradient(circle at center, #e2c995, #c6a56b);
+      box-shadow: 0 0 10px rgba(226,201,149,0.8);
+    }
+    .btn-video:hover{
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+
+    /* ---- Overlay de video con “remolino” ---- */
+    .video-overlay{
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, rgba(0,0,0,0.8), rgba(0,0,0,0.96));
+      z-index: 10000;
+      opacity: 0;
+      pointer-events: none;
+      overflow: hidden;
+      transition: opacity 0.4s ease;
+    }
+    .video-overlay.is-visible{
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .video-swell{
+      position: absolute;
+      width: 40vmax;
+      height: 40vmax;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(226,201,149,0.25), transparent 60%),
+        radial-gradient(circle at 70% 70%, rgba(198,165,107,0.25), transparent 60%);
+      border: 1px solid rgba(226,201,149,0.35);
+      opacity: 0;
+      transform: scale(0) rotate(0deg);
+      pointer-events: none;
+    }
+    .video-overlay.is-opening .video-swell{
+      animation: swirl-grow 0.65s ease-out forwards;
+    }
+
+    @keyframes swirl-grow{
+      0%{
+        opacity: 0;
+        transform: scale(0) rotate(0deg);
+      }
+      40%{
+        opacity: 1;
+        transform: scale(1.1) rotate(110deg);
+      }
+      100%{
+        opacity: 0;
+        transform: scale(2.2) rotate(220deg);
+      }
+    }
+
+    .video-modal{
+      position: relative;
+      max-width: 820px;
+      width: 90%;
+      border-radius: 22px;
+      border: 1px solid rgba(226,201,149,0.6);
+      background: radial-gradient(circle at top, rgba(226,201,149,0.12), rgba(7,7,12,0.98));
+      box-shadow: 0 32px 90px rgba(0,0,0,0.9);
+      padding: 1.2rem 1.2rem 1rem;
+      transform: translateY(10px) scale(0.96);
+      opacity: 0;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+      z-index: 1;
+    }
+    .video-overlay.is-visible .video-modal{
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    .video-modal video{
+      width: 100%;
+      max-height: min(70vh, 480px);
+      border-radius: 16px;
+      outline: none;
+      background: #000;
+    }
+
+    .video-close{
+      position: absolute;
+      top: 0.35rem;
+      right: 0.45rem;
+      border: none;
+      background: transparent;
+      color: #f7f3e8;
+      font-size: 1.4rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0.2rem 0.5rem;
+    }
+    .video-close:hover{
+      color: #f6d991;
+    }
+
+    @media (max-width: 768px){
+      .video-modal{
+        padding: 0.9rem 0.8rem 0.8rem;
+      }
+      .video-modal video{
+        max-height: 60vh;
+      }
+      .video-close{
+        font-size: 1.2rem;
+      }
+    }
+  </style>
 </head>
 <body>
   <!-- Fondo con imagen + cortina -->
@@ -78,6 +308,12 @@
             onerror="this.style.display='none'; this.closest('.media-frame').classList.add('noimg');"
           />
         </figure>
+        <!-- Botón ver video -->
+        <div class="video-trigger">
+          <button type="button" class="btn-video" id="btn-ver-video">
+            Ver video
+          </button>
+        </div>
       </div>
 
       <!-- Columna derecha: panel + sellos -->
@@ -95,7 +331,7 @@
               <span>Ver servicios</span>
               <span class="hint">Civil, laboral, penal…</span>
             </a>
-            <a class="btn" href="/fundacion">
+            <a class="btn" href="{{ url_for('fundacion') }}">
               <span>Conoce nuestra fundación</span>
             </a>
           </div>
@@ -128,8 +364,46 @@
 
   <footer>
     <span>© {{ year or 2025 }} {{ marca or "Estudio Jurídico" }}</span>
-    <span><a href="/privacidad">Política de privacidad</a></span>
+    <span><a href="{{ url_for('privacidad') }}">Política de privacidad</a></span>
   </footer>
+
+  <!-- Modal de términos y condiciones -->
+  <div id="legal-modal-backdrop" class="legal-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title">
+    <div class="legal-modal">
+      <h2 id="legal-modal-title">Términos, condiciones y datos personales</h2>
+      <p>
+        Al continuar navegando aceptas el uso y tratamiento de tus datos personales
+        conforme a nuestra <a href="{{ url_for('privacidad') }}" target="_blank">Política de privacidad y marco legal</a>.
+      </p>
+      <p class="legal-modal-note">
+        Usamos la información que nos proporcionas únicamente para gestionar tus consultas
+        jurídicas y la atención de la Fundación, bajo principios de confidencialidad y seguridad.
+      </p>
+      <div class="legal-modal-footer">
+        <button type="button" class="legal-btn danger" id="btn-no-acepto">
+          No acepto
+        </button>
+        <button type="button" class="legal-btn" id="btn-ver-marco-legal">
+          Ver marco legal completo
+        </button>
+        <button type="button" class="legal-btn primary" id="btn-aceptar-terminos">
+          Acepto términos y condiciones
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Overlay de video -->
+  <div id="video-overlay" class="video-overlay" aria-hidden="true">
+    <div class="video-swell"></div>
+    <div class="video-modal" role="dialog" aria-modal="true" aria-label="Video institucional">
+      <button type="button" class="video-close" id="video-close-btn" aria-label="Cerrar video">×</button>
+      <video id="hero-video" controls preload="metadata">
+        <source src="{{ url_for('static', filename='video_1.mp4') }}" type="video/mp4">
+        Tu navegador no soporta video HTML5.
+      </video>
+    </div>
+  </div>
 
   <!-- Tilt parallax suave + ajuste dinámico del header -->
   <script>
@@ -165,12 +439,108 @@
         document.documentElement.style.setProperty('--header-h', h + 'px');
       };
       setHeaderHeight();
-      // Recalcula al cambiar tamaño/zoom (ResizeObserver + resize)
       if('ResizeObserver' in window){
         new ResizeObserver(setHeaderHeight).observe(header);
       }
       window.addEventListener('resize', setHeaderHeight);
       window.addEventListener('orientationchange', setHeaderHeight);
+    })();
+  </script>
+
+  <!-- Lógica del modal de términos -->
+  <script>
+    (function(){
+      const backdrop = document.getElementById('legal-modal-backdrop');
+      const btnAceptar = document.getElementById('btn-aceptar-terminos');
+      const btnVerMarco = document.getElementById('btn-ver-marco-legal');
+      const btnNoAcepto = document.getElementById('btn-no-acepto');
+
+      if(!backdrop || !btnAceptar || !btnVerMarco || !btnNoAcepto) return;
+
+      function mostrarModal(){
+        backdrop.classList.add('is-visible');
+      }
+
+      function ocultarModal(){
+        backdrop.classList.remove('is-visible');
+      }
+
+      // Siempre mostramos el modal al cargar la página
+      document.addEventListener('DOMContentLoaded', function(){
+        mostrarModal();
+      });
+
+      btnAceptar.addEventListener('click', function(){
+        ocultarModal();
+      });
+
+      btnVerMarco.addEventListener('click', function(){
+        window.location.href = "{{ url_for('privacidad') }}";
+      });
+
+      btnNoAcepto.addEventListener('click', function(){
+        window.location.href = "{{ url_for('acceso_denegado') }}";
+      });
+    })();
+  </script>
+
+  <!-- Lógica del video (clic en imagen o botón) -->
+  <script>
+    (function(){
+      const videoOverlay = document.getElementById('video-overlay');
+      const videoEl = document.getElementById('hero-video');
+      const btnVerVideo = document.getElementById('btn-ver-video');
+      const btnCloseVideo = document.getElementById('video-close-btn');
+      const tiltCard = document.getElementById('tilt-card');
+
+      if(!videoOverlay || !videoEl || !btnVerVideo || !btnCloseVideo) return;
+
+      function abrirVideo(){
+        videoOverlay.classList.add('is-visible', 'is-opening');
+        // Intentamos reproducir automáticamente (si el navegador lo permite)
+        try {
+          videoEl.currentTime = 0;
+          videoEl.play().catch(() => {});
+        } catch(e) {}
+        setTimeout(()=> videoOverlay.classList.remove('is-opening'), 700);
+      }
+
+      function cerrarVideo(){
+        try {
+          videoEl.pause();
+        } catch(e) {}
+        videoOverlay.classList.remove('is-visible');
+      }
+
+      btnVerVideo.addEventListener('click', function(e){
+        e.stopPropagation();
+        abrirVideo();
+      });
+
+      if(tiltCard){
+        tiltCard.addEventListener('click', function(){
+          abrirVideo();
+        });
+      }
+
+      btnCloseVideo.addEventListener('click', function(e){
+        e.stopPropagation();
+        cerrarVideo();
+      });
+
+      // Cerrar al hacer clic fuera del cuadro del video
+      videoOverlay.addEventListener('click', function(e){
+        if(e.target === videoOverlay){
+          cerrarVideo();
+        }
+      });
+
+      // Cerrar con ESC
+      document.addEventListener('keydown', function(e){
+        if(e.key === 'Escape' && videoOverlay.classList.contains('is-visible')){
+          cerrarVideo();
+        }
+      });
     })();
   </script>
 </body>

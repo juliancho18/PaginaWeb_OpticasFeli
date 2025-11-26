@@ -31,7 +31,6 @@ def home():
 # =========================
 # INICIO ABOGADOS (CARRUSEL)
 # =========================
-# Esta ruta es la que deben usar los enlaces que llamen a url_for('inicio_abogados')
 @app.route("/inicio-abogados")
 def inicio_abogados():
     return render_template("inicio_abogados.html")
@@ -52,18 +51,31 @@ def fundacion():
     return render_template("fundacion.html")  # ruta original
 
 
-# Ruta adicional (opcional) que también muestra fundación
 @app.route("/fundacion2")
 def fundacion2():
     return render_template("fundacion.html")
 
 
 # =========================
-# PÁGINA DE PRIVACIDAD
+# PÁGINA DE PRIVACIDAD / MARCO LEGAL
 # =========================
+@app.route("/marco-legal")
+def marco_legal():
+    return render_template("marco_legal.html")
+
+
 @app.route("/privacidad")
 def privacidad():
-    return "Política de privacidad (placeholder)."
+    # Alias que apunta al mismo contenido de marco legal
+    return render_template("marco_legal.html")
+
+
+# =========================
+# PÁGINA DE ACCESO DENEGADO
+# =========================
+@app.route("/acceso-denegado")
+def acceso_denegado():
+    return render_template("acceso_denegado.html")
 
 
 # =========================

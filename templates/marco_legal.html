@@ -3,98 +3,402 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>CLAN | Abogados y Asociados</title>
+  <title>CLAN | Marco legal y política de privacidad</title>
 
   <!-- Preload de la imagen de fondo -->
   <link rel="preload" as="image" href="{{ url_for('static', filename='ajedrez.jpg') }}">
 
-  <!-- CSS minimal (en /static) -->
-  <link rel="stylesheet" href="{{ url_for('static', filename='inicio_abogados.css') }}?v=20251109">
+  <!-- CSS general de la línea de inicio de abogados -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='inicio_abogados.css') }}?v=20251126">
+
+  <!-- Estilos específicos de esta página -->
+  <style>
+    body.inicio-page {
+      --hero-bg: url('{{ url_for('static', filename='ajedrez.jpg') }}');
+    }
+
+    .legal-wrapper{
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+      color: #f7f3e8;
+    }
+
+    .legal-header{
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .legal-header h1{
+      font-family: "Cinzel", serif;
+      font-size: clamp(2rem, 3vw, 2.6rem);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.7rem;
+    }
+
+    .legal-header p{
+      max-width: 760px;
+      margin: 0.5rem auto 0;
+      font-size: 0.98rem;
+      line-height: 1.6;
+      opacity: 0.9;
+    }
+
+    .legal-grid{
+      display: grid;
+      grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.2fr);
+      gap: 1.8rem;
+      align-items: flex-start;
+    }
+
+    .legal-main{
+      background: rgba(7, 7, 12, 0.82);
+      border-radius: 18px;
+      border: 1px solid rgba(226, 201, 149, 0.25);
+      padding: 1.7rem 1.6rem 2rem;
+      backdrop-filter: blur(14px);
+      max-height: 70vh;
+      overflow: auto;
+      scrollbar-width: thin;
+      scrollbar-color: #c6a56b rgba(255,255,255,0.04);
+    }
+
+    .legal-main h2{
+      font-family: "Cinzel", serif;
+      font-size: 1.08rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin: 1.8rem 0 0.8rem;
+      color: #f4e3c0;
+    }
+
+    .legal-main h2:first-of-type{
+      margin-top: 0;
+    }
+
+    .legal-main p,
+    .legal-main li{
+      font-size: 0.95rem;
+      line-height: 1.7;
+      margin-bottom: 0.6rem;
+    }
+
+    .legal-main ul{
+      padding-left: 1.2rem;
+      margin: 0.4rem 0 1rem;
+    }
+
+    .legal-main strong{
+      color: #f6d991;
+      font-weight: 600;
+    }
+
+    .legal-aside{
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .legal-chip{
+      background: radial-gradient(circle at top, rgba(226,201,149,0.16), rgba(7,7,12,0.9));
+      border-radius: 18px;
+      border: 1px solid rgba(226,201,149,0.35);
+      padding: 1.1rem 1rem;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .legal-chip h3{
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 0.45rem;
+      color: #f6d991;
+    }
+
+    .legal-chip ul{
+      padding-left: 1.1rem;
+      margin: 0.2rem 0 0;
+    }
+
+    .legal-chip li{
+      margin-bottom: 0.2rem;
+    }
+
+    .legal-cta{
+      margin-top: 0.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.86rem;
+      opacity: 0.9;
+    }
+
+    .legal-cta strong{
+      color: #f6d991;
+    }
+
+    .legal-footer-note{
+      font-size: 0.8rem;
+      opacity: 0.65;
+      margin-top: 1.2rem;
+    }
+
+    .legal-footer-note a{
+      color: #f6d991;
+      text-decoration: none;
+    }
+
+    .legal-footer-note a:hover{
+      text-decoration: underline;
+    }
+
+    @media (max-width: 900px){
+      .legal-wrapper{
+        padding-inline: 1.1rem;
+      }
+      .legal-grid{
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .legal-main{
+        max-height: none;
+      }
+    }
+  </style>
 </head>
-<body class="inicio-page" style="--hero-bg: url('{{ url_for('static', filename='ajedrez.jpg') }}');">
+<body class="inicio-page">
   <main class="wrap">
-    <!-- Hero -->
+    <!-- Hero / encabezado -->
     <header class="hero">
       <h1>CLAN Abogados <span class="amp">&amp;</span> Asociados</h1>
       <p class="intro">
-        Defensa estratégica con enfoque humano y tecnología. Asesoría jurídica clara,
-        efectiva y cercana para familias y empresas.
+        Este documento describe el marco legal, la política de privacidad y el tratamiento
+        de los datos personales de los usuarios de nuestros servicios jurídicos y de la
+        Fundación Colombiana y Latinoamericana de Ayuda al Núcleo Social.
       </p>
 
-      <!-- Atajos (chips) -->
+      <!-- Atajos -->
       <nav class="shortcuts" aria-label="Atajos">
-        <a class="chip" href="/servicios">Servicios</a>
-        <a class="chip" href="/equipo">Equipo</a>
-        <a class="chip" href="/fundacion">Fundación</a>
-        <a class="chip" href="/ubicanos">Ubícanos</a>
-        <a class="chip" href="/lineas-atencion">Líneas de atención</a>
+        <a class="chip" href="{{ url_for('home') }}">Inicio</a>
+        <a class="chip" href="{{ url_for('servicios') }}">Servicios</a>
+        <a class="chip" href="{{ url_for('fundacion') }}">Fundación</a>
+        <a class="chip" href="{{ url_for('contactanos') }}">Contáctanos</a>
       </nav>
     </header>
 
-    <!-- Diferenciales (3 tarjetas) -->
-    <section class="cards" aria-label="Diferenciales">
-      <article class="card">
-        <div class="icon" aria-hidden="true">
-          <!-- tablero/data -->
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-            <rect x="3" y="4" width="18" height="4" rx="1" stroke="#e2c995" stroke-width="1.2"/>
-            <rect x="3" y="10" width="8" height="10" rx="1" stroke="#c6a56b" stroke-width="1.2"/>
-            <rect x="13" y="10" width="8" height="6" rx="1" stroke="#c6a56b" stroke-width="1.2"/>
-            <rect x="13" y="17" width="8" height="3" rx="1" stroke="#e2c995" stroke-width="1.2"/>
-          </svg>
-        </div>
-        <div>
-          <h3>Tablero de tu caso</h3>
-          <p>Seguimiento 24/7 con trazabilidad de actuaciones, vencimientos y documentos
-             en un portal seguro.</p>
-        </div>
-      </article>
+    <!-- Contenido legal -->
+    <section class="legal-wrapper" aria-label="Marco legal y política de privacidad">
+      <div class="legal-header">
+        <h1>Marco legal y Política de Privacidad</h1>
+        <p>
+          En CLAN Abogados &amp; Asociados y en la Fundación Colombiana y Latinoamericana
+          de Ayuda al Núcleo Social protegemos la confidencialidad, integridad y seguridad
+          de la información personal que nos confías. A continuación te explicamos, de manera
+          clara y actualizada, cómo tratamos tus datos personales, tus derechos y los canales
+          para ejercerlos.
+        </p>
+      </div>
 
-      <article class="card">
-        <div class="icon" aria-hidden="true">
-          <!-- balanza/estrategia -->
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-            <path d="M5 5h14M12 5v12M7 9l-3 6a4 4 0 0 0 8 0L9 9M17 9l-3 6a4 4 0 0 0 8 0l-3-6"
-                  stroke="url(#g1)" stroke-width="1.3" />
-            <defs>
-              <linearGradient id="g1" x1="0" y1="0" x2="24" y2="24">
-                <stop stop-color="#e2c995"/><stop offset="1" stop-color="#c6a56b"/>
-              </linearGradient>
-            </defs>
-          </svg>
-        </div>
-        <div>
-          <h3>Litigio con datos</h3>
-          <p>Priorización de escenarios y riesgos con analítica de precedentes y criterios
-             probatorios claros.</p>
-        </div>
-      </article>
+      <div class="legal-grid">
+        <!-- Texto principal -->
+        <article class="legal-main">
+          <h2>1. Responsable del tratamiento de datos personales</h2>
+          <p>
+            <strong>Responsable:</strong> CLAN Abogados &amp; Asociados y la
+            Fundación Colombiana y Latinoamericana de Ayuda al Núcleo Social
+            (en adelante, conjuntamente, el “Responsable”).
+          </p>
+          <p>
+            <strong>Domicilio principal:</strong> {{ "Colombia" }}<br>
+            <strong>Teléfono de contacto:</strong> +57 322 247 3405<br>
+            <strong>Correo electrónico:</strong> <a href="mailto:info@clanabogados.com">info@clanabogados.com</a> (ejemplo editable)
+          </p>
 
-      <article class="card">
-        <div class="icon" aria-hidden="true">
-          <!-- corazón/cercanía -->
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-            <path d="M12 20s-7-4.2-7-9.5A4.5 4.5 0 0 1 12 8a4.5 4.5 0 0 1 7 2.5C19 15.8 12 20 12 20z"
-                  stroke="#e2c995" stroke-width="1.2" fill="none"/>
-          </svg>
-        </div>
-        <div>
-          <h3>Acompañamiento humano</h3>
-          <p>Lenguaje claro, actualizaciones periódicas y disponibilidad real durante todo
-             el proceso.</p>
-        </div>
-      </article>
-    </section>
+          <h2>2. Normatividad aplicable</h2>
+          <p>
+            Esta política se adopta en armonía con la normativa colombiana de protección
+            de datos personales, en especial:
+          </p>
+          <ul>
+            <li>Ley 1581 de 2012 y sus decretos reglamentarios.</li>
+            <li>Decreto 1377 de 2013 y demás normas que la modifiquen o complementen.</li>
+            <li>Constitución Política de Colombia – derecho fundamental al Habeas Data.</li>
+          </ul>
 
-    <!-- CTA -->
-    <section class="cta">
-      <a
-        class="btn"
-        href="https://wa.me/573222473405?text=Hola%2C%20quiero%20agendar%20una%20cita%20jur%C3%ADdica"
-        target="_blank" rel="noopener"
-        aria-label="Agendar cita por WhatsApp">
-        Agendar cita
-      </a>
+          <h2>3. Datos personales que recolectamos</h2>
+          <p>Según la relación que tengas con nosotros, podemos recolectar, entre otros, los siguientes datos:</p>
+          <ul>
+            <li>Datos de identificación: nombres, apellidos, tipo y número de documento.</li>
+            <li>Datos de contacto: teléfonos, dirección, ciudad, país, correo electrónico.</li>
+            <li>Datos profesionales: ocupación, cargo, empresa, actividad económica.</li>
+            <li>
+              Datos relacionados con tu caso o consulta jurídica: información de
+              procesos judiciales o administrativos, antecedentes contractuales,
+              documentos de soporte y demás información necesaria para la adecuada
+              prestación del servicio legal.
+            </li>
+            <li>
+              Datos sensibles o de menores de edad, únicamente cuando sea
+              estrictamente necesario para la prestación del servicio jurídico
+              o para el cumplimiento de obligaciones legales, y siempre con
+              las autorizaciones reforzadas que correspondan.
+            </li>
+          </ul>
+
+          <h2>4. Finalidades del tratamiento</h2>
+          <p>Utilizamos tus datos personales para las siguientes finalidades principales:</p>
+          <ul>
+            <li>Prestar servicios de asesoría, representación y acompañamiento jurídico.</li>
+            <li>Analizar la viabilidad de casos, elaborar conceptos, acciones y estrategias legales.</li>
+            <li>
+              Gestionar la relación contractual y precontractual, facturación,
+              pagos y cumplimiento de obligaciones legales y regulatorias.
+            </li>
+            <li>
+              Mantener comunicación oportuna sobre el estado de tus procesos,
+              vencimientos, audiencias y actuaciones relevantes.
+            </li>
+            <li>
+              Enviar información institucional, educativa o de actualización
+              jurídica, relacionada con nuestros servicios o con la actividad
+              de la Fundación, siempre que cuentes con la autorización para ello.
+            </li>
+            <li>
+              Gestionar solicitudes, peticiones, quejas, reclamos y ejercer
+              la defensa de los derechos del Responsable.
+            </li>
+          </ul>
+
+          <p>
+            Adicionalmente, podremos usar información anonimizada o disociada
+            para fines estadísticos, de mejora de nuestros servicios y de analítica
+            de precedentes, sin que ello implique identificar a los titulares.
+          </p>
+
+          <h2>5. Derechos de los titulares</h2>
+          <p>Como titular de los datos personales tienes, entre otros, los siguientes derechos:</p>
+          <ul>
+            <li>Conocer, actualizar y rectificar tus datos personales frente al Responsable.</li>
+            <li>
+              Solicitar prueba de la autorización otorgada, cuando aplique,
+              salvo en los casos exceptuados por la ley.
+            </li>
+            <li>
+              Ser informado, previa solicitud, respecto del uso que se ha dado
+              a tus datos personales.
+            </li>
+            <li>
+              Presentar quejas ante la Superintendencia de Industria y Comercio
+              por infracciones a la normativa de protección de datos.
+            </li>
+            <li>
+              Revocar la autorización y/o solicitar la supresión de tus datos
+              cuando no exista un deber legal o contractual que lo impida.
+            </li>
+          </ul>
+
+          <h2>6. Autorización del titular</h2>
+          <p>
+            La recolección y tratamiento de datos personales se realiza
+            con base en tu autorización previa, expresa e informada, la cual
+            obtendremos a través de formularios físicos, digitales, mensajes
+            electrónicos, casillas de verificación (“checkbox”) u otros medios
+            equivalentes, incluyendo este sitio web.
+          </p>
+
+          <h2>7. Transferencia y transmisión de datos</h2>
+          <p>
+            Podremos transmitir o transferir tus datos personales a terceros
+            aliados, proveedores tecnológicos, peritos, corresponsales u otros
+            profesionales del derecho, exclusivamente para cumplir las finalidades
+            descritas en esta política, y siempre bajo acuerdos de confidencialidad
+            y protección de datos.
+          </p>
+
+          <h2>8. Medidas de seguridad</h2>
+          <p>
+            Implementamos medidas de seguridad administrativas, físicas y
+            tecnológicas razonables y proporcionales al tipo de dato tratado,
+            con el fin de proteger la información contra acceso no autorizado,
+            pérdida, alteración, uso indebido o fraude.
+          </p>
+
+          <h2>9. Conservación de la información</h2>
+          <p>
+            Conservaremos tus datos personales durante el tiempo necesario
+            para cumplir las finalidades de tratamiento, las obligaciones
+            contractuales y los plazos establecidos por la ley para la
+            conservación de información contable, fiscal, judicial o de archivo.
+          </p>
+
+          <h2>10. Procedimiento para ejercer tus derechos</h2>
+          <p>
+            Podrás ejercer tus derechos de consulta, actualización, rectificación
+            o supresión de datos enviando una solicitud a través de los siguientes
+            canales:
+          </p>
+          <ul>
+            <li>Correo electrónico: <a href="mailto:habeasdata@clanabogados.com">habeasdata@clanabogados.com</a> (editable).</li>
+            <li>WhatsApp o línea de atención: +57 322 247 3405.</li>
+          </ul>
+          <p>
+            Las consultas serán atendidas en un término máximo de quince (15) días
+            hábiles y los reclamos en un término máximo de quince (15) días hábiles
+            prorrogables, de acuerdo con la normativa aplicable.
+          </p>
+
+          <h2>11. Actualizaciones de esta política</h2>
+          <p>
+            Esta política podrá ser modificada o actualizada en cualquier momento.
+            Las versiones vigentes y sus fechas de entrada en vigencia estarán
+            disponibles en la presente sección del sitio web.
+          </p>
+
+          <p class="legal-footer-note">
+            <strong>Fecha de última actualización:</strong> noviembre de 2025.<br>
+            Si tienes dudas sobre el contenido de esta política o sobre el tratamiento
+            de tus datos personales, puedes contactarnos a través de nuestros canales
+            oficiales o del formulario de <a href="{{ url_for('contactanos') }}">contáctanos</a>.
+          </p>
+        </article>
+
+        <!-- Aside / resumen -->
+        <aside class="legal-aside" aria-label="Resumen de la política">
+          <div class="legal-chip">
+            <h3>Principios</h3>
+            <ul>
+              <li>Legalidad y finalidad legítima.</li>
+              <li>Transparencia y veracidad.</li>
+              <li>Seguridad y confidencialidad.</li>
+              <li>Acceso y circulación restringida.</li>
+            </ul>
+          </div>
+
+          <div class="legal-chip">
+            <h3>Tus derechos</h3>
+            <ul>
+              <li>Conocer y actualizar tu información.</li>
+              <li>Rectificar datos inexactos o incompletos.</li>
+              <li>Solicitar la supresión cuando aplique.</li>
+              <li>Revocar la autorización en los casos previstos.</li>
+            </ul>
+            <div class="legal-cta">
+              <strong>Canales:</strong> Correo, WhatsApp y formulario web.
+            </div>
+          </div>
+
+          <div class="legal-chip">
+            <h3>Seguridad de la información</h3>
+            <p>
+              Utilizamos controles tecnológicos, administrativos y contractuales
+              para proteger tus datos. Nadie del equipo solicitará tus claves
+              personales, códigos de verificación bancaria ni información
+              financiera por canales no oficiales.
+            </p>
+          </div>
+        </aside>
+      </div>
     </section>
   </main>
 </body>

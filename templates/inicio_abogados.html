@@ -5,147 +5,541 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>CLAN | Página principal</title>
 
-  <!-- CSS general existente -->
-  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}?v=20251120">
+  <!-- CSS general -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}?v=20251126">
 
   <!-- Overrides y extras específicos de esta portada -->
   <style>
-    /* ---------- TÍTULO FUTURISTA ---------- */
-    .home-title-main{
-      display:block;
+    /* ---------- TITULO GRADIENTE PARA HEADER ---------- */
+    .title-gradient{
       font-family:"Cinzel",serif;
       font-weight:800;
-      font-size:clamp(2.4rem,3.6vw,3.2rem);
-      line-height:1.05;
       text-transform:uppercase;
-      letter-spacing:.08em;
+      letter-spacing:.2em;
       background-image:linear-gradient(
-        120deg,
+        115deg,
         #ffffff,
         #f6e8c3,
         #d4af37,
-        #000000,
         #f6e8c3
       );
-      background-size:300% 100%;
+      background-size:320% 100%;
       -webkit-background-clip:text;
       background-clip:text;
       color:transparent;
-      text-shadow:0 0 18px rgba(0,0,0,.65);
+      text-shadow:0 0 30px rgba(0,0,0,.9);
       animation:titleGlow 18s linear infinite;
     }
     @keyframes titleGlow{
-      0%{background-position:0% 50%;}
-      50%{background-position:100% 50%;}
-      100%{background-position:0% 50%;}
+      0%{background-position:0% 50%; text-shadow:0 0 18px rgba(0,0,0,.8);}
+      50%{background-position:100% 50%; text-shadow:0 0 36px rgba(0,0,0,1);}
+      100%{background-position:0% 50%; text-shadow:0 0 18px rgba(0,0,0,.8);}
     }
-    .home-title-sub{
-      display:block;
-      margin-top:.6rem;
+
+    /* ---------- ANIMACIONES REVEAL (SCROLL) ---------- */
+    .reveal-left,
+    .reveal-right{
+      opacity:0;
+      transform:translate3d(0,0,0);
+      transition:
+        opacity .75s ease-out,
+        transform .75s ease-out;
+      will-change:transform,opacity;
+    }
+    .reveal-left{
+      transform:translate3d(-60px,0,0);
+    }
+    .reveal-right{
+      transform:translate3d(60px,0,0);
+    }
+    .reveal-visible{
+      opacity:1;
+      transform:translate3d(0,0,0);
+    }
+
+    /* ---------- HEADER: MÁS GRANDE Y LLENO ---------- */
+    .site-header{
+      position:fixed;
+      top:0;
+      left:0;
+      right:0;
+      z-index:40;
+      height:130px;
+      display:flex;
+      align-items:center;
+      padding:0 48px;
+      background:radial-gradient(circle at 10% 0%, #020617 0%, #020617 30%, #030712 60%, #020617 100%);
+      backdrop-filter:blur(18px);
+      border-bottom:1px solid rgba(246,232,195,.4);
+      box-shadow:0 14px 40px rgba(0,0,0,.65);
+    }
+    .site-header::after{
+      content:"";
+      position:absolute;
+      left:48px;
+      right:48px;
+      bottom:12px;
+      height:2px;
+      background:linear-gradient(90deg,transparent,#f6e8c3,#d4af37,transparent);
+      opacity:.85;
+      filter:blur(.4px);
+      animation:headerLine 7s ease-in-out infinite;
+    }
+    @keyframes headerLine{
+      0%{transform:scaleX(.2);opacity:.35;}
+      50%{transform:scaleX(1);opacity:1;}
+      100%{transform:scaleX(.2);opacity:.35;}
+    }
+
+    .site-header .brand{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .site-header .brand img{ display:none; }
+    .site-header .brand .t1,
+    .site-header .brand .t2{ display:none; }
+
+    .brand-main-title{
+      font-size:1.5rem;
+      line-height:1.1;
+    }
+    .brand-subtitle{
       font-family:"Orbitron",system-ui,sans-serif;
-      font-size:clamp(.9rem,1.5vw,1rem);
-      letter-spacing:.14em;
+      font-size:.8rem;
+      letter-spacing:.24em;
       text-transform:uppercase;
       color:#f6e8c3;
       opacity:.9;
     }
 
-    /* ---------- HEADER: sin logo rojo ni doble título grande ---------- */
-    .site-header .brand{
-      display:flex;
-      align-items:center;
-      gap:8px;
-    }
-    .site-header .brand img{
-      display:none; /* aseguramos que no se vea el logo rojo aunque quede en CSS */
-    }
-    .site-header .brand .t1{
-      display:none; /* quitamos el texto grande de cabecera */
-    }
-    .site-header .brand .t2{
-      font-size:.9rem;
-      opacity:.96;
-    }
-
-    /* ---------- HERO: límite de ancho para que no se desborde en 100% zoom ---------- */
+    /* ---------- HERO ---------- */
     .home-hero{
       max-width:1100px;
-      margin:calc(var(--header-h,160px) + 12px) auto 60px;
+      margin:calc(130px + 20px) auto 80px;
       padding:0 20px;
       display:grid;
-      grid-template-columns:minmax(0,1.1fr) minmax(260px,0.9fr);
-      gap:32px;
+      grid-template-columns:minmax(0,1.05fr) minmax(260px,0.95fr);
+      gap:26px;
       align-items:center;
     }
 
-    /* ---------- CARRUSEL SERVICIOS: cartas e imágenes más pequeñas ---------- */
+    .home-hero-left > .home-title{
+      display:none;
+    }
+
+    /* ---------- BARRA DE SECCIONES (BOTONES) ---------- */
+    .home-rail{
+      margin-top:.3rem;
+      margin-bottom:1.2rem;
+      display:flex;
+      flex-wrap:wrap;
+      gap:.55rem;
+      padding:.7rem 1rem;
+      border-radius:999px;
+      background:rgba(3,7,18,.9);
+      border:1px solid rgba(246,232,195,.28);
+      backdrop-filter:blur(18px);
+    }
+    .home-rail .rail-item{
+      position:relative;
+      overflow:hidden;
+      display:flex;
+      align-items:center;
+      gap:.4rem;
+      padding:.5rem 1rem;
+      border-radius:999px;
+      font-size:.78rem;
+      font-family:"Orbitron",system-ui,sans-serif;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+      text-decoration:none;
+      color:#f9f5e7;
+      opacity:.78;
+      transition:
+        background .25s ease,
+        transform .25s ease,
+        box-shadow .25s ease,
+        opacity .25s ease,
+        color .25s ease;
+    }
+    .home-rail .rail-item::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      border-radius:inherit;
+      background:linear-gradient(90deg,rgba(250,250,250,.08),rgba(246,232,195,.32));
+      transform-origin:left;
+      transform:scaleX(0);
+      opacity:0;
+      transition:transform .45s ease-out, opacity .45s ease-out;
+      pointer-events:none;
+      z-index:-1;
+    }
+    .home-rail .rail-item:hover{
+      background:rgba(250,250,250,.06);
+      box-shadow:0 0 0 1px rgba(246,232,195,.4),
+                 0 10px 25px rgba(0,0,0,.55);
+      transform:translateY(-1px);
+      opacity:1;
+    }
+    .home-rail .rail-item.is-active{
+      color:#fefcf5;
+      opacity:1;
+      box-shadow:0 0 0 1px rgba(246,232,195,.55),
+                 0 12px 30px rgba(0,0,0,.7);
+    }
+    .home-rail .rail-item.is-active::after{
+      transform:scaleX(1);
+      opacity:1;
+    }
+
+    .home-rail .rail-label{
+      white-space:nowrap;
+    }
+    .home-rail .rail-dot{
+      width:.42rem;
+      height:.42rem;
+      border-radius:999px;
+      border:2px solid rgba(246,232,195,.7);
+      box-shadow:0 0 14px rgba(246,232,195,.9);
+    }
+
+    .home-rail .rail-item:nth-child(1){transition-delay:.05s;}
+    .home-rail .rail-item:nth-child(2){transition-delay:.1s;}
+    .home-rail .rail-item:nth-child(3){transition-delay:.15s;}
+    .home-rail .rail-item:nth-child(4){transition-delay:.2s;}
+    .home-rail .rail-item:nth-child(5){transition-delay:.25s;}
+
+    /* ---------- BOTONES PRINCIPALES UNIFICADOS ---------- */
+    .home-hero-ctas{
+      display:flex;
+      flex-wrap:wrap;
+      gap:.75rem;
+      margin-top:1.1rem;
+    }
+    .btn.btn-home-primary,
+    .btn.btn-home-secondary,
+    .btn.btn-home-ghost{
+      min-width:175px;
+      justify-content:center;
+      text-align:center;
+      border-radius:999px;
+      border:1px solid rgba(246,232,195,.8);
+      background:linear-gradient(135deg,#d4af37,#f6e8c3);
+      color:#111 !important;
+      box-shadow:0 10px 24px rgba(0,0,0,.65);
+    }
+    .btn.btn-home-primary:hover,
+    .btn.btn-home-secondary:hover,
+    .btn.btn-home-ghost:hover{
+      box-shadow:0 14px 32px rgba(0,0,0,.85);
+      transform:translateY(-1px);
+    }
+
+    .btn.btn-home-mini{
+      border-radius:999px;
+      border:1px solid rgba(246,232,195,.8);
+      background:linear-gradient(135deg,#d4af37,#f6e8c3);
+      color:#111 !important;
+      box-shadow:0 8px 20px rgba(0,0,0,.7);
+    }
+
+    /* ---------- HERO: CARTAPACIO CLICKABLE ---------- */
+    .home-hero-right .home-hero-frame{
+      position:relative;
+      cursor:pointer;
+    }
+    .home-hero-right .home-hero-frame img{
+      border-radius:26px;
+      display:block;
+      width:100%;
+      height:auto;
+    }
+    .home-hero-badge{
+      position:absolute;
+      left:22px;
+      top:22px;
+      padding:10px 18px;
+      border-radius:999px;
+      border:1px solid rgba(246,232,195,.85);
+      background:rgba(15,23,42,.84);
+      color:#f9f5e7;
+      font-family:"Orbitron",system-ui,sans-serif;
+      font-size:.68rem;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+      display:flex;
+      flex-direction:column;
+      gap:4px;
+      box-shadow:0 10px 24px rgba(0,0,0,.85);
+    }
+    .home-hero-badge .badge-bottom{
+      font-weight:700;
+      font-size:.65rem;
+      color:#facc6b;
+    }
+
+    /* ---------- CARRUSEL SERVICIOS: GRANDE ---------- */
+    .svc-carousel{
+      position:relative;
+      margin-top:.6rem;
+      display:grid;
+      grid-template-columns:auto minmax(0,1fr) auto;
+      gap:10px;
+      align-items:center;
+    }
+
+    /* +20% de altura aprox */
     .svc-viewport{
-      height:clamp(220px,40vh,300px);
+      position:relative;
+      height:clamp(460px,65vh,580px);
+      overflow:visible;
+    }
+    .svc-track{
+      position:absolute;
+      inset:0;
     }
     .svc-slide{
-      width:min(260px,55vw); /* antes era más ancho; ahora más compacto */
+      position:absolute;
+      top:50%;
+      left:50%;
+      width:min(360px,70vw);
+      transform:translate(-50%,-50%);
+      transition:transform .45s ease, opacity .45s ease, filter .45s ease;
     }
+
+    /* +20% de altura en la imagen */
     .svc-media img{
-      height:140px;          /* más bajo que antes */
+      width:100%;
+      height:380px;
       object-fit:cover;
+      border-radius:18px 18px 0 0;
+    }
+    .svc-info{
+      padding:14px 16px 16px;
+      border-radius:0 0 22px 22px;
+      background:radial-gradient(circle at 20% 0%, rgba(15,23,42,.98), rgba(15,23,42,.95));
+      border:1px solid rgba(248,250,252,.22);
+      border-top:none;
+      box-shadow:0 16px 40px rgba(0,0,0,.8);
+    }
+    .svc-info h3{
+      margin-top:0;
+      margin-bottom:.45rem;
+      font-size:1rem;
+    }
+    .svc-info p{
+      margin:0 0 .6rem 0;
+      font-size:.9rem;
+    }
+    .svc-divider{
+      margin:.35rem 0 .5rem;
+      border:none;
+      border-top:1px solid rgba(246,232,195,.7);
     }
 
-    /* Cortina de humo: dejamos que JS maneje la opacidad */
+    .svc-arrow{
+      width:32px;
+      height:32px;
+      border-radius:999px;
+      border:1px solid rgba(226,201,149,.75);
+      background:rgba(0,0,0,.65);
+      color:#f9f3e0;
+      display:grid;
+      place-items:center;
+      cursor:pointer;
+      box-shadow:0 6px 20px rgba(0,0,0,.75);
+      transition:transform .15s ease, background .2s ease, box-shadow .2s ease;
+    }
+    .svc-arrow:hover{
+      transform:translateY(-1px);
+      background:rgba(0,0,0,.9);
+      box-shadow:0 10px 28px rgba(0,0,0,.9);
+    }
+
+    /* ---------- FONDO: IMAGEN + CORTINA ---------- */
+    .bg{
+      position:fixed;
+      inset:0;
+      z-index:-2;
+      overflow:hidden;
+    }
+    .bg-image{
+      position:absolute;
+      inset:0;
+      background-image:url('{{ url_for('static', filename='balanza_d.jpg') }}');
+      background-size:cover;
+      background-position:center top;
+      background-repeat:no-repeat;
+    }
+    .grid{
+      display:none;
+    }
     .bg-overlay{
-      opacity:.35;
+      position:absolute;
+      inset:0;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(0,0,0,.9), transparent 55%),
+        radial-gradient(circle at 80% 10%, rgba(0,0,0,.9), transparent 55%),
+        linear-gradient(to bottom, rgba(0,0,0,.5), rgba(0,0,0,.95));
+      mix-blend-mode:multiply;
+      opacity:.4;
       transition:opacity .4s ease;
+      pointer-events:none;
     }
 
-    /* Un poquito de seguridad para que no aparezca scroll horizontal raro */
+    /* ---------- SECCIONES: LÍNEA DIVISORIA ---------- */
+    .home-section{
+      position:relative;
+      padding:80px 0 72px;
+    }
+    .home-section::before{
+      content:"";
+      position:absolute;
+      top:0;
+      left:5%;
+      right:5%;
+      height:1px;
+      background:linear-gradient(90deg,transparent,rgba(246,232,195,.45),transparent);
+      opacity:.9;
+    }
+
     body{
       overflow-x:hidden;
     }
 
     @media (max-width:900px){
+      .site-header{
+        height:auto;
+        padding:12px 18px 18px;
+        flex-direction:column;
+        align-items:flex-start;
+      }
+      .site-header::after{
+        left:18px;
+        right:18px;
+      }
+      .brand-main-title{
+        font-size:1.25rem;
+      }
       .home-hero{
         grid-template-columns:1fr;
-        margin-top:calc(var(--header-h,160px) + 10px);
+        margin:150px auto 70px;
       }
+      .home-rail{
+        border-radius:20px;
+      }
+      .home-rail .rail-label{
+        white-space:normal;
+      }
+      .home-hero-ctas{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+      .svc-slide{
+        width:85vw;
+      }
+    }
+
+    /* ---------- MODAL DE VIDEO ---------- */
+    .video-modal-backdrop{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,.65);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      z-index:80;
+      opacity:0;
+      pointer-events:none;
+      transition:opacity .35s ease;
+      backdrop-filter:blur(4px);
+    }
+    .video-modal-backdrop.is-open{
+      opacity:1;
+      pointer-events:auto;
+    }
+    .video-modal{
+      width:min(900px,90vw);
+      background:radial-gradient(circle at 10% 0%, #020617, #020617 40%, #030711 100%);
+      border-radius:26px;
+      padding:18px 18px 24px;
+      box-shadow:0 20px 60px rgba(0,0,0,.9);
+      border:1px solid rgba(212,175,55,.9);
+      position:relative;
+    }
+    .video-modal-backdrop.is-open .video-modal{
+      animation:swirlIn .55s cubic-bezier(.16,.99,.29,1.01) forwards;
+    }
+    .video-modal video{
+      width:100%;
+      display:block;
+      border-radius:18px;
+      outline:none;
+    }
+    .video-modal-title{
+      margin-top:14px;
+      text-align:center;
+      font-family:"Orbitron",system-ui,sans-serif;
+      font-size:.8rem;
+      letter-spacing:.2em;
+      text-transform:uppercase;
+      color:#e5ddc8;
+    }
+    .video-modal-close{
+      position:absolute;
+      top:10px;
+      right:14px;
+      width:32px;
+      height:32px;
+      border-radius:999px;
+      border:1px solid rgba(246,232,195,.85);
+      background:rgba(15,23,42,.95);
+      color:#f9f5e7;
+      display:grid;
+      place-items:center;
+      cursor:pointer;
+      font-size:1.1rem;
+      line-height:1;
+      box-shadow:0 10px 24px rgba(0,0,0,.85);
+      transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+    }
+    .video-modal-close:hover{
+      transform:translateY(-1px);
+      background:rgba(15,23,42,1);
+      box-shadow:0 12px 28px rgba(0,0,0,.9);
+    }
+    @keyframes swirlIn{
+      0%{transform:scale(.7) rotate(-12deg);opacity:0;}
+      60%{transform:scale(1.03) rotate(2deg);opacity:1;}
+      100%{transform:scale(1) rotate(0deg);opacity:1;}
     }
   </style>
 </head>
 
 <body>
-  <!-- Fondo + grid + cortina -->
+  <!-- Fondo + cortina -->
   <div class="bg">
-    <!-- invertimos: ahora el fondo es abogados_agruapadosD -->
-    <div class="bg-image"
-         style="background-image:url('{{ url_for('static', filename='abogados_agruapadosD.jpg') }}');">
-    </div>
+    <div class="bg-image"></div>
     <div class="grid"></div>
     <div class="bg-overlay"></div>
   </div>
 
   <div class="site">
-    <!-- HEADER FIJO (simplificado, sin logo rojo y sin título grande) -->
-    <header class="site-header">
+    <!-- HEADER ANIMADO -->
+    <header class="site-header reveal-left">
       <div class="brand">
-        <div>
-          <div class="t2">Estrategia jurídica con enfoque humano y datos</div>
-        </div>
+        <span class="title-gradient brand-main-title">CLAN ABOGADOS</span>
+        <span class="brand-subtitle">ESTRATEGIA, TECNOLOGÍA Y DEFENSA HUMANA</span>
       </div>
     </header>
 
     <main>
-      <!-- ================= HERO FUTURISTA + BARRA LATERAL ================= -->
+      <!-- ================= HERO ================= -->
       <section class="home-hero" id="top">
-        <div class="home-hero-left">
-          <h1 class="home-title">
-            <span class="home-title-main">
-              CLAN<br>ABOGADOS
-            </span>
-            <span class="home-title-sub">
-              Estrategia, tecnología y defensa humana
-            </span>
-          </h1>
-
-          <!-- Barra lateral / barra bajo el título -->
-          <nav class="home-rail" aria-label="Secciones principales">
+        <div class="home-hero-left reveal-left">
+          <nav class="home-rail">
             <a href="#sec-quienes" class="rail-item">
               <span class="rail-label">Quiénes somos</span>
               <span class="rail-dot"></span>
@@ -176,28 +570,30 @@
 
           <div class="home-hero-ctas">
             <a
-              class="btn btn-home-primary"
+              class="btn btn-home-primary reveal-left"
               href="https://wa.me/573222473405?text=Hola%2C%20quiero%20agendar%20una%20cita%20jur%C3%ADdica"
               target="_blank" rel="noopener"
             >
-              Agendar cita ahora
+              Agendar por WhatsApp
             </a>
-            <a class="btn btn-home-ghost" href="#sec-quienes">
-              Ver cómo trabajamos
+            <a class="btn btn-home-primary reveal-left" href="/contactanos">
+              Agendar por formulario
+            </a>
+            <a class="btn btn-home-primary reveal-left" href="#sec-quienes">
+              Nuestro trabajo
             </a>
           </div>
         </div>
 
-        <div class="home-hero-right">
-          <div class="home-hero-frame">
-            <!-- tarjeta muestra ajedrez -->
+        <div class="home-hero-right reveal-right">
+          <div class="home-hero-frame" id="hero-video-trigger">
             <img
               src="{{ url_for('static', filename='ajedrez.jpg') }}"
               alt="Estrategia jurídica representada en tablero de ajedrez"
             >
             <div class="home-hero-badge">
               <span class="badge-top">Cartapacio jurídico</span>
-              <span class="badge-bottom">CLAN Legal System</span>
+              <span class="badge-bottom">Toca aquí para reproducir video</span>
             </div>
           </div>
         </div>
@@ -207,7 +603,7 @@
            SECCIÓN: QUIÉNES SOMOS
       ======================================================== -->
       <section id="sec-quienes" class="home-section sec-quienes">
-        <div class="home-section-inner">
+        <div class="home-section-inner reveal-left">
           <header class="home-section-header">
             <p class="kicker">Quiénes somos</p>
             <h2>Un equipo jurídico que piensa como tablero, no como expediente</h2>
@@ -219,8 +615,7 @@
           </header>
 
           <div class="home-grid-2">
-            <!-- Tarjeta animada -->
-            <article class="home-card home-card-lift">
+            <article class="home-card home-card-lift reveal-left">
               <h3>Visión CLAN</h3>
               <p>
                 Entendemos el derecho como un sistema vivo: territorio, normas, personas y datos.
@@ -231,13 +626,9 @@
                 <li>Enfoque humano, perspectiva de género y lenguaje claro.</li>
                 <li>Decisiones respaldadas en información, no sólo intuición.</li>
               </ul>
-              <a class="mini-link" href="/quienes_somos_aboga">
-                Conocer más del equipo →
-              </a>
             </article>
 
-            <!-- Bloque que “respira” -->
-            <article class="home-card home-card-pulse">
+            <article class="home-card home-card-pulse reveal-right">
               <h3>Cómo trabajamos</h3>
               <p>
                 Cada caso se gestiona en un tablero digital con hitos, vencimientos y documentos.
@@ -257,8 +648,8 @@
                   <span class="step-text">Estrategia procesal y tablero de seguimiento.</span>
                 </div>
               </div>
-              <a class="btn btn-home-mini" href="/quienes_somos_aboga">
-                Ir a “Quiénes somos”
+              <a class="btn btn-home-primary btn-home-mini" href="/quienes_somos_aboga">
+                Quiénes somos
               </a>
             </article>
           </div>
@@ -269,7 +660,7 @@
            SECCIÓN: MARCO LEGAL
       ======================================================== -->
       <section id="sec-marco" class="home-section sec-marco">
-        <div class="home-section-inner">
+        <div class="home-section-inner reveal-right">
           <header class="home-section-header">
             <p class="kicker">Marco legal</p>
             <h2>Respaldados por la norma, orientados a la persona</h2>
@@ -280,7 +671,7 @@
           </header>
 
           <div class="home-grid-3">
-            <article class="home-chip-card slide-up">
+            <article class="home-chip-card slide-up reveal-left">
               <h3>Actualización permanente</h3>
               <p>
                 Monitoreamos reformas, sentencias claves y criterios de altas cortes
@@ -289,7 +680,7 @@
               <a class="mini-link" href="/marco_legal">Ver marco legal detallado →</a>
             </article>
 
-            <article class="home-chip-card rotate-in">
+            <article class="home-chip-card slide-up reveal-right">
               <h3>Interpretación estratégica</h3>
               <p>
                 No sólo citamos normas: las conectamos con tu realidad, tus documentos
@@ -298,14 +689,14 @@
               <a class="mini-link" href="/marco_legal">Ver doctrina y jurisprudencia →</a>
             </article>
 
-            <article class="home-chip-card glow-in">
+            <article class="home-chip-card slide-up reveal-left">
               <h3>Ética y confidencialidad</h3>
               <p>
                 Gestionamos la información con protocolos de reserva, seguridad digital
                 y lineamientos éticos estrictos.
               </p>
-              <a class="btn btn-home-mini" href="/marco_legal">
-                Ir a “Marco legal”
+              <a class="btn btn-home-primary btn-home-mini" href="/marco_legal.html">
+                Marco legal
               </a>
             </article>
           </div>
@@ -316,7 +707,7 @@
            SECCIÓN: NUESTROS SERVICIOS + CARRUSEL
       ======================================================== -->
       <section id="sec-servicios" class="home-section sec-servicios">
-        <div class="home-section-inner">
+        <div class="home-section-inner reveal-left">
           <header class="home-section-header">
             <p class="kicker">Nuestros servicios</p>
             <h2>Estrategia coordinada en cinco frentes clave</h2>
@@ -326,8 +717,7 @@
             </p>
           </header>
 
-          <!-- Carrusel compacto -->
-          <div class="svc-carousel" aria-label="Carrusel de áreas de práctica">
+          <div class="svc-carousel reveal-right" aria-label="Carrusel de áreas de práctica">
             <button class="svc-arrow svc-prev" type="button" aria-label="Anterior">‹</button>
 
             <div class="svc-viewport">
@@ -344,7 +734,11 @@
                       Teoría del caso, manejo de medios de prueba y protección reforzada
                       de tus derechos fundamentales.
                     </p>
-                    <a class="btn btn-home-mini" href="{{ url_for('penal') }}">Ver área penal</a>
+                    <hr class="svc-divider">
+                    <p style="font-size:.8rem;opacity:.9;margin-bottom:.45rem;">
+                      Este botón te lleva a la página del área penal para ver el detalle de servicios.
+                    </p>
+                    <a class="btn btn-home-primary btn-home-mini" href="{{ url_for('penal') }}">Ver área penal</a>
                   </div>
                 </article>
 
@@ -360,7 +754,11 @@
                       Despidos, acoso laboral, prestaciones, negociación y reestructuraciones
                       con lectura integral empresa–persona.
                     </p>
-                    <a class="btn btn-home-mini" href="{{ url_for('laboral') }}">Ver área laboral</a>
+                    <hr class="svc-divider">
+                    <p style="font-size:.8rem;opacity:.9;margin-bottom:.45rem;">
+                      Este botón te lleva a la página de derecho laboral y seguridad social.
+                    </p>
+                    <a class="btn btn-home-primary btn-home-mini" href="{{ url_for('laboral') }}">Ver área laboral</a>
                   </div>
                 </article>
 
@@ -376,7 +774,11 @@
                       Procesos de alimentos, custodia, divorcios y medidas de protección
                       con enfoque humano y perspectiva de género.
                     </p>
-                    <a class="btn btn-home-mini" href="{{ url_for('familia') }}">Ver área familia</a>
+                    <hr class="svc-divider">
+                    <p style="font-size:.8rem;opacity:.9;margin-bottom:.45rem;">
+                      Este botón te lleva a la página del área de familia y niñez.
+                    </p>
+                    <a class="btn btn-home-primary btn-home-mini" href="{{ url_for('familia') }}">Ver área familia</a>
                   </div>
                 </article>
 
@@ -392,7 +794,11 @@
                       Demandas contra el Estado, responsabilidad extracontractual
                       y acompañamiento en actuaciones administrativas complejas.
                     </p>
-                    <a class="btn btn-home-mini" href="{{ url_for('administrativo') }}">Ver área administrativa</a>
+                    <hr class="svc-divider">
+                    <p style="font-size:.8rem;opacity:.9;margin-bottom:.45rem;">
+                      Este botón te lleva a la página del área administrativa.
+                    </p>
+                    <a class="btn btn-home-primary btn-home-mini" href="{{ url_for('administrativo') }}">Ver área administrativa</a>
                   </div>
                 </article>
 
@@ -408,7 +814,11 @@
                       Contratos, responsabilidad civil, propiedad y recuperación de cartera
                       con mirada preventiva del conflicto.
                     </p>
-                    <a class="btn btn-home-mini" href="{{ url_for('civil') }}">Ver área civil</a>
+                    <hr class="svc-divider">
+                    <p style="font-size:.8rem;opacity:.9;margin-bottom:.45rem;">
+                      Este botón te lleva a la página de derecho civil y contractual.
+                    </p>
+                    <a class="btn btn-home-primary btn-home-mini" href="{{ url_for('civil') }}">Ver área civil</a>
                   </div>
                 </article>
               </div>
@@ -417,7 +827,6 @@
             <button class="svc-arrow svc-next" type="button" aria-label="Siguiente">›</button>
           </div>
 
-          <!-- 5 puntos, porque ahora son 5 slides -->
           <div class="svc-dots" aria-hidden="true">
             <button class="svc-dot is-active" type="button"></button>
             <button class="svc-dot" type="button"></button>
@@ -432,7 +841,7 @@
            SECCIÓN: CONTÁCTANOS
       ======================================================== -->
       <section id="sec-contacto" class="home-section sec-contacto">
-        <div class="home-section-inner">
+        <div class="home-section-inner reveal-right">
           <header class="home-section-header">
             <p class="kicker">Contáctanos</p>
             <h2>Hablemos de tu caso con claridad y sin tecnicismos</h2>
@@ -443,43 +852,43 @@
           </header>
 
           <div class="home-contact-grid">
-            <article class="home-card home-card-lift">
+            <article class="home-card home-card-lift reveal-left">
               <h3>Agenda una cita</h3>
               <p>
                 Escríbenos por WhatsApp o déjanos tus datos en el formulario
                 para coordinar fecha, hora y modalidad de la reunión.
               </p>
-              <a
-                class="btn btn-home-primary"
-                href="https://wa.me/573222473405?text=Hola%2C%20quiero%20agendar%20una%20cita%20jur%C3%ADdica"
-                target="_blank" rel="noopener"
-              >
-                Agendar por WhatsApp
-              </a>
-              <a class="mini-link" href="/contactanos">Ir al formulario completo →</a>
+              <div class="home-hero-ctas">
+                <a
+                  class="btn btn-home-primary"
+                  href="https://wa.me/573222473405?text=Hola%2C%20quiero%20agendar%20una%20cita%20jur%C3%ADdica"
+                  target="_blank" rel="noopener"
+                >
+                  Agendar por WhatsApp
+                </a>
+                <a class="btn btn-home-primary" href="/contactanos">
+                  Contáctanos
+                </a>
+              </div>
             </article>
 
-            <article class="home-card home-card-tilt">
+            <article class="home-card home-card-tilt reveal-right">
               <h3>Canales directos</h3>
               <ul class="contact-list">
                 <li><strong>Teléfono:</strong> (57) 322 247 3405</li>
                 <li><strong>Correo:</strong> contacto@clanabogados.com</li>
                 <li><strong>Ubicación:</strong> Bogotá D.C. – Atención a nivel nacional</li>
               </ul>
-              <!-- AQUÍ CAMBIAMOS: ahora lleva a contactanos -->
-              <a class="btn btn-home-mini" href="/contactanos">
-                Ver ubicación y mapa
-              </a>
             </article>
           </div>
         </div>
       </section>
 
       <!-- =======================================================
-           SECCIÓN: CASOS DE ÉXITO + ESTADÍSTICAS ANIMADAS
+           SECCIÓN: CASOS DE ÉXITO
       ======================================================== -->
       <section id="sec-casos" class="home-section sec-casos">
-        <div class="home-section-inner">
+        <div class="home-section-inner reveal-left">
           <header class="home-section-header">
             <p class="kicker">Casos de éxito</p>
             <h2>Números que representan historias ganadas</h2>
@@ -490,26 +899,26 @@
           </header>
 
           <div class="stats-grid">
-            <div class="stat-card">
+            <div class="stat-card reveal-left">
               <span class="stat-num" data-target="180">0</span>
               <span class="stat-label">Procesos cerrados con resultado favorable</span>
             </div>
-            <div class="stat-card">
+            <div class="stat-card reveal-right">
               <span class="stat-num" data-target="95">0</span>
               <span class="stat-label">% de casos con acuerdos antes de juicio</span>
             </div>
-            <div class="stat-card">
+            <div class="stat-card reveal-left">
               <span class="stat-num" data-target="12">0</span>
               <span class="stat-label">Años combinados de experiencia del equipo</span>
             </div>
-            <div class="stat-card">
+            <div class="stat-card reveal-right">
               <span class="stat-num" data-target="24">0</span>
               <span class="stat-label">Ciudades atendidas en Colombia</span>
             </div>
           </div>
 
-          <div class="casos-cta">
-            <a class="btn btn-home-mini" href="/casos_exito">
+          <div class="casos-cta reveal-right">
+            <a class="btn btn-home-primary btn-home-mini" href="/casos_exito">
               Ver casos de éxito detallados
             </a>
           </div>
@@ -523,9 +932,23 @@
     </footer>
   </div>
 
-  <!-- ===================== JS: scroll suave, carrusel, stats y cortina ===================== -->
+  <!-- MODAL DE VIDEO (oculto al inicio) -->
+  <div id="video-modal" class="video-modal-backdrop" hidden>
+    <div class="video-modal">
+      <button class="video-modal-close" type="button" aria-label="Cerrar video">✕</button>
+      <video id="hero-video" controls>
+        <source src="{{ url_for('static', filename='video_1.mp4') }}" type="video/mp4">
+        Tu navegador no soporta la reproducción de video.
+      </video>
+      <div class="video-modal-title">
+        VIDEO EXPLICATIVO – CARTAPACIO JURÍDICO CLAN
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== JS ===================== -->
   <script>
-    // Scroll suave para la barra lateral
+    // Scroll suave para la barra de secciones
     document.querySelectorAll('.home-rail a[href^="#"]').forEach(function (link) {
       link.addEventListener('click', function (e) {
         e.preventDefault();
@@ -535,7 +958,7 @@
       });
     });
 
-    // Carrusel compacto de servicios
+    // Carrusel grande de servicios (orden secuencial y centrado)
     (function () {
       const slides = Array.from(document.querySelectorAll('.svc-slide'));
       const prevBtn = document.querySelector('.svc-prev');
@@ -544,24 +967,44 @@
 
       if (!slides.length) return;
 
-      let current = 2; // slide central (de 0 a 4)
+      let current = 0; // primer slide coincide con el primer dot
       let autoTimer = null;
       const AUTO_MS = 9000;
 
       function applyPositions() {
+        const total = slides.length;
+
         slides.forEach((slide, i) => {
-          const offset  = i - current;
-          const clamp   = Math.max(-2, Math.min(2, offset));
-          const dist    = clamp * 220;
-          const scale   = 1 - Math.abs(clamp) * 0.18;
-          const blur    = Math.max(0, Math.abs(clamp) - 0.3) * 1.1;
-          const opacity = 1 - Math.abs(clamp) * 0.25;
+          // índice relativo circular (0 = actual)
+          let rel = (i - current + total) % total;
+          let offset;
+
+          if (rel === 0) {
+            offset = 0;
+          } else if (rel === 1) {
+            offset = 1;            // siguiente a la derecha
+          } else if (rel === total - 1) {
+            offset = -1;           // anterior a la izquierda
+          } else if (rel === 2) {
+            offset = 2;            // segundo a la derecha
+          } else if (rel === total - 2) {
+            offset = -2;           // segundo a la izquierda
+          } else {
+            // si hubiera más elementos, los empujamos al fondo
+            offset = rel < total / 2 ? 2 : -2;
+          }
+
+          const dist    = offset * 230;
+          const baseScale = 1.0;
+          const scale   = baseScale - Math.abs(offset) * 0.18;
+          const blur    = Math.max(0, Math.abs(offset) - 0.3) * 1.1;
+          const opacity = 1 - Math.abs(offset) * 0.25;
 
           slide.style.transform =
             `translate(-50%, -50%) translateX(${dist}px) scale(${scale})`;
           slide.style.filter  = `blur(${blur}px)`;
           slide.style.opacity = opacity.toFixed(2);
-          slide.style.zIndex  = String(10 - Math.abs(clamp) * 2);
+          slide.style.zIndex  = String(20 - Math.abs(offset) * 3);
         });
 
         dots.forEach((d, i) => d.classList.toggle('is-active', i === current));
@@ -623,7 +1066,7 @@
       restartAuto();
     })();
 
-    // Animación de estadísticas (contador sencillo)
+    // Animación de estadísticas (contador)
     (function () {
       const counters = document.querySelectorAll('.stat-num');
       if (!counters.length) return;
@@ -664,14 +1107,114 @@
       function updateOverlay() {
         const docHeight = document.documentElement.scrollHeight - window.innerHeight;
         const progress = docHeight > 0 ? window.scrollY / docHeight : 0;
-        const min = 0.35;  // opacidad al inicio
-        const max = 0.9;   // opacidad al final
+        const min = 0.4;
+        const max = 0.9;
         const value = min + (max - min) * progress;
         overlay.style.opacity = value.toFixed(2);
       }
 
       window.addEventListener('scroll', updateOverlay, { passive: true });
       updateOverlay();
+    })();
+
+    // Revelar elementos (derecha / izquierda) al hacer scroll
+    (function () {
+      const revealEls = document.querySelectorAll('.reveal-left, .reveal-right');
+      if (!revealEls.length) return;
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('reveal-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.25 });
+
+      revealEls.forEach(el => observer.observe(el));
+    })();
+
+    // Scrollspy para resaltar botón de sección
+    (function () {
+      const sections = document.querySelectorAll('#sec-quienes, #sec-marco, #sec-servicios, #sec-contacto, #sec-casos');
+      const links = Array.from(document.querySelectorAll('.home-rail .rail-item'));
+
+      if (!sections.length || !links.length) return;
+
+      const byId = {};
+      links.forEach(link => {
+        const href = link.getAttribute('href');
+        if (href && href.startsWith('#')) {
+          byId[href.slice(1)] = link;
+        }
+      });
+
+      if (sections[0] && byId[sections[0].id]) {
+        byId[sections[0].id].classList.add('is-active');
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            links.forEach(l => l.classList.remove('is-active'));
+            if (byId[id]) {
+              byId[id].classList.add('is-active');
+            }
+          }
+        });
+      }, {
+        threshold: 0.35,
+        rootMargin: "-35% 0px -55% 0px"
+      });
+
+      sections.forEach(sec => observer.observe(sec));
+    })();
+
+    // ---------- MODAL VIDEO: abrir/cerrar ----------
+    (function () {
+      const trigger = document.getElementById('hero-video-trigger');
+      const modal   = document.getElementById('video-modal');
+      if (!trigger || !modal) return;
+
+      const video   = modal.querySelector('video');
+      const closeBtn = modal.querySelector('.video-modal-close');
+
+      function openModal() {
+        modal.removeAttribute('hidden');
+        modal.classList.add('is-open');
+        if (video) {
+          try {
+            video.currentTime = 0;
+            video.play().catch(()=>{});
+          } catch (e) {}
+        }
+      }
+
+      function closeModal() {
+        modal.classList.remove('is-open');
+        if (video) {
+          video.pause();
+        }
+        modal.setAttribute('hidden','hidden');
+      }
+
+      trigger.addEventListener('click', openModal);
+      if (closeBtn) closeBtn.addEventListener('click', closeModal);
+
+      // Cerrar al hacer clic fuera del cuadro
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          closeModal();
+        }
+      });
+
+      // Cerrar con ESC
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+          closeModal();
+        }
+      });
     })();
   </script>
 </body>
