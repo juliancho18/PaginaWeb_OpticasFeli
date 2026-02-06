@@ -224,11 +224,14 @@
       justify-content:center;
       text-align:center;
       border-radius:999px;
-      border:1px solid rgba(251,236,198,.8);
-      background:linear-gradient(135deg,#D6A228,#FBECC6);
-      color:#050403 !important;
+      border:1px solid rgba(251,236,198,.85);
+      background:linear-gradient(135deg,#0B2A4A,#02142A);
+      color:#FFFFFF !important;            /* 👈 TEXTO BLANCO */
+      font-weight:600;
+      letter-spacing:.04em;
       box-shadow:0 10px 24px rgba(0,0,0,.65);
     }
+
     .btn.btn-home-primary:hover,
     .btn.btn-home-secondary:hover,
     .btn.btn-home-ghost:hover{
@@ -240,9 +243,10 @@
       border-radius:999px;
       border:1px solid rgba(251,236,198,.8);
       background:linear-gradient(135deg,#D6A228,#FBECC6);
-      color:#050403 !important;
+      color:#ffffff !important;   /* ✅ BLANCO */
       box-shadow:0 8px 20px rgba(0,0,0,.7);
     }
+
 
     /* ---------- HERO: CARTAPACIO CLICKABLE ---------- */
     .home-hero-right .home-hero-frame{
@@ -518,6 +522,51 @@
       60%{transform:scale(1.03) rotate(2deg);opacity:1;}
       100%{transform:scale(1) rotate(0deg);opacity:1;}
     }
+    .home-rail .rail-item{
+      color:#ffffff;              /* BLANCO REAL */
+      opacity:1;                  /* NUNCA MENOS */
+    }
+
+    .home-rail{
+      background:rgba(2,20,42,.75); /* baja opacidad aquí, no en el texto */
+    }
+
+    /* =========================
+      TEXTO BLANCO GLOBAL CONTROLADO
+      ========================= */
+
+    body{
+      color:#ffffff;
+    }
+
+    /* Secciones principales */
+    .home-section,
+    .home-section p,
+    .home-section h1,
+    .home-section h2,
+    .home-section h3,
+    .home-section h4,
+    .home-section h5,
+    .home-section li,
+    .home-section span{
+      color:#ffffff;
+    }
+
+    /* Textos específicos */
+    .home-hero-text,
+    .kicker,
+    .stat-label,
+    .contact-list li,
+    .step-text{
+      color:#ffffff;
+    }
+
+    /* Links que NO son botones */
+    .home-section a:not(.btn){
+      color:#ffffff;
+    }
+
+
   </style>
 </head>
 
@@ -574,7 +623,7 @@
           <div class="home-hero-ctas">
             <a
               class="btn btn-home-primary reveal-left"
-              href="https://wa.me/573222473405?text=Hola%2C%20quiero%20agendar%20una%20cita%20jur%C3%ADdica"
+              href="https://wa.me/573115755626?text=Hola%2C%20quiero%20agendar%20una%20cita%20jur%C3%ADdica"
               target="_blank" rel="noopener"
             >
               Agendar por WhatsApp
@@ -864,7 +913,7 @@
               <div class="home-hero-ctas">
                 <a
                   class="btn btn-home-primary"
-                  href="https://wa.me/573222473405?text=Hola%2C%20quiero%20agendar%20una%20cita%20jur%C3%ADdica"
+                  href="https://wa.me/573142900563?text=Hola%2C%20quiero%20agendar%20una%20cita%20jur%C3%ADdica"
                   target="_blank" rel="noopener"
                 >
                   Agendar por WhatsApp
@@ -878,7 +927,7 @@
             <article class="home-card home-card-tilt reveal-right">
               <h3>Canales directos</h3>
               <ul class="contact-list">
-                <li><strong>Teléfono:</strong> (57) 322 247 3405</li>
+                <li><strong>Teléfono:</strong> (57) 314 290 0563</li>
                 <li><strong>Correo:</strong> contacto@clanabogados.com</li>
                 <li><strong>Ubicación:</strong> Bogotá D.C. – Atención a nivel nacional</li>
               </ul>
