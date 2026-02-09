@@ -5,8 +5,8 @@
     --background-light: #f7dede;
     --background-mid: #f2c6c6;
     --background-dark: #e9aeb0;
-    --text: #2f2f2f;
-    --text-soft: #555;
+    --text: #2a2a2a;
+    --text-soft: #5a5a5a;
 }
 
 /* RESET */
@@ -33,9 +33,9 @@ body {
    HEADER
 ========================= */
 .header {
-    padding: 24px 48px;
+    padding: 26px 52px;
     background: white;
-    border-bottom: 1px solid rgba(0,0,0,.06);
+    border-bottom: 1px solid rgba(0,0,0,.05);
 }
 
 .header-logos {
@@ -45,21 +45,22 @@ body {
 }
 
 .header-logos img {
-    transition: transform .3s ease;
+    transition: transform .25s ease, filter .25s ease;
 }
 
 .header-logos img:hover {
-    transform: scale(1.03);
+    transform: scale(1.04);
+    filter: drop-shadow(0 6px 10px rgba(0,0,0,.15));
 }
 
 /* Logo CLAN */
 .header-logos img:first-child {
-    height: 88px;
+    height: 90px;
 }
 
 /* Logo Campo Alto */
 .header-logos img:last-child {
-    height: 56px;
+    height: 58px;
 }
 
 /* =========================
@@ -68,14 +69,14 @@ body {
 .hero {
     display: flex;
     align-items: center;
-    gap: 60px;
-    padding: 80px 60px;
-    margin: 50px;
+    gap: 70px;
+    padding: 90px 70px;
+    margin: 60px;
     background: white;
-    border-radius: 32px;
+    border-radius: 36px;
     box-shadow: 
-        0 20px 40px rgba(182, 58, 58, 0.18),
-        0 8px 20px rgba(0,0,0,.05);
+        0 30px 60px rgba(182, 58, 58, 0.22),
+        0 10px 30px rgba(0,0,0,.08);
 }
 
 .hero-text {
@@ -83,58 +84,59 @@ body {
 }
 
 .hero-text h1 {
-    font-size: 48px;
+    font-size: 50px;
     font-weight: 800;
-    line-height: 1.12;
+    line-height: 1.1;
     color: var(--primary);
-    margin-bottom: 24px;
+    margin-bottom: 26px;
 }
 
 .hero-subtitle {
-    font-size: 19px;
+    font-size: 20px;
     color: var(--text-soft);
-    margin-bottom: 30px;
-    max-width: 520px;
+    margin-bottom: 34px;
+    max-width: 540px;
 }
 
 /* BENEFICIOS */
 .benefits {
     list-style: none;
-    margin-bottom: 36px;
+    margin-bottom: 40px;
 }
 
 .benefits li {
     position: relative;
-    padding-left: 26px;
-    margin-bottom: 14px;
-    font-size: 16px;
+    padding-left: 30px;
+    margin-bottom: 16px;
+    font-size: 16.5px;
 }
 
 .benefits li::before {
     content: "✔";
     position: absolute;
     left: 0;
+    top: 1px;
     color: var(--primary);
-    font-weight: 700;
+    font-weight: 800;
 }
 
 /* CTA */
 .cta-button {
     display: inline-block;
-    padding: 16px 38px;
-    background: linear-gradient(135deg, var(--primary), #d04a4a);
+    padding: 18px 44px;
+    background: linear-gradient(135deg, var(--primary), #d14c4c);
     color: white;
     text-decoration: none;
-    font-weight: 700;
-    font-size: 16px;
-    border-radius: 40px;
-    box-shadow: 0 14px 30px rgba(182, 58, 58, 0.45);
+    font-weight: 800;
+    font-size: 16.5px;
+    border-radius: 44px;
+    box-shadow: 0 18px 36px rgba(182, 58, 58, 0.45);
     transition: all .3s ease;
 }
 
 .cta-button:hover {
     transform: translateY(-4px);
-    box-shadow: 0 20px 40px rgba(182, 58, 58, 0.6);
+    box-shadow: 0 26px 52px rgba(182, 58, 58, 0.6);
 }
 
 /* BOTÓN SECUNDARIO */
@@ -152,78 +154,81 @@ body {
 
 /* IMAGEN HERO */
 .hero-image img {
-    width: 440px;
-    border-radius: 24px;
-    box-shadow: 0 18px 35px rgba(0,0,0,.2);
+    width: 460px;
+    border-radius: 28px;
+    box-shadow: 0 22px 45px rgba(0,0,0,.25);
 }
 
 /* =========================
    PROGRAMAS
 ========================= */
 .programs {
-    padding: 90px 50px;
+    padding: 100px 60px;
     text-align: center;
 }
 
 .programs h2 {
-    font-size: 34px;
-    margin-bottom: 40px;
+    font-size: 36px;
+    margin-bottom: 46px;
     color: var(--primary);
 }
 
 .programs-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
+    gap: 28px;
 }
 
 .programs-grid span {
     background: white;
-    padding: 20px;
-    border-radius: 20px;
-    font-weight: 600;
-    box-shadow: 0 10px 25px rgba(0,0,0,.08);
+    padding: 24px;
+    border-radius: 24px;
+    font-weight: 700;
+    font-size: 16px;
+    box-shadow: 0 14px 30px rgba(0,0,0,.1);
     transition: all .25s ease;
 }
 
 .programs-grid span:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 18px 35px rgba(182, 58, 58, 0.25);
+    transform: translateY(-8px);
+    box-shadow: 0 24px 45px rgba(182, 58, 58, 0.28);
 }
 
 /* =========================
    CONTACTO
 ========================= */
 .contact {
-    padding: 80px 50px;
-    margin: 50px;
+    padding: 90px 60px;
+    margin: 60px;
     background: white;
-    border-radius: 32px;
-    box-shadow: 0 18px 35px rgba(0,0,0,.12);
+    border-radius: 36px;
+    box-shadow: 0 24px 45px rgba(0,0,0,.14);
     text-align: center;
 }
 
 .contact h2 {
     color: var(--primary);
-    margin-bottom: 18px;
+    margin-bottom: 20px;
+    font-size: 32px;
 }
 
 .contact-info {
-    margin-top: 24px;
+    margin-top: 28px;
     font-size: 18px;
     color: var(--text-soft);
+    line-height: 1.6;
 }
 
 /* =========================
    FOOTER
 ========================= */
 .footer {
-    padding: 24px;
+    padding: 26px;
     background: #111;
     color: white;
     text-align: center;
     font-size: 14px;
-    opacity: .9;
+    opacity: .92;
 }
 
 /* =========================
@@ -233,7 +238,7 @@ body {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.6);
+    background: rgba(0, 0, 0, 0.65);
     justify-content: center;
     align-items: center;
     z-index: 999;
@@ -244,44 +249,107 @@ body {
 ========================= */
 .modal-content {
     background: white;
-    padding: 34px;
+    padding: 42px 38px 36px;
     width: 100%;
-    max-width: 420px;
-    border-radius: 22px;
+    max-width: 440px;
+    border-radius: 30px;
     text-align: center;
-    box-shadow: 0 25px 50px rgba(182, 58, 58, 0.35);
+    box-shadow: 
+        0 30px 60px rgba(182, 58, 58, 0.35),
+        0 10px 25px rgba(0,0,0,.15);
     animation: modalIn .35s ease;
 }
 
-@keyframes modalIn {
-    from {
-        opacity: 0;
-        transform: translateY(24px) scale(.95);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
+.modal-content h2 {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 28px;
+}
+
+.modal-content form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.modal-content input,
+.modal-content select {
+    padding: 16px 18px;
+    border-radius: 20px;
+    border: 1.5px solid #e1e1e1;
+    font-size: 15px;
+    background: #fafafa;
+    transition: all .25s ease;
+}
+
+.modal-content input:focus,
+.modal-content select:focus {
+    outline: none;
+    background: white;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(182,58,58,.15);
+}
+
+/* BOTONES MODAL */
+.modal-buttons {
+    display: flex;
+    gap: 16px;
+    margin-top: 14px;
+}
+
+.btn-send {
+    flex: 1;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--primary), #d14c4c);
+    color: white;
+    border: none;
+    border-radius: 32px;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 16px 32px rgba(182,58,58,.45);
+    transition: all .25s ease;
+}
+
+.btn-send:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 22px 44px rgba(182,58,58,.6);
+}
+
+.btn-cancel {
+    flex: 1;
+    padding: 16px;
+    background: transparent;
+    color: var(--text-soft);
+    border: 1.5px solid #ddd;
+    border-radius: 32px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+.btn-cancel:hover {
+    background: #f4f4f4;
 }
 
 /* =========================
-   MODAL ALIADOS (CORREGIDO)
+   MODAL ALIADOS
 ========================= */
 .modal-allies {
     position: relative;
     padding: 0;
-    max-width: 600px;   /* 👈 más pequeño */
+    max-width: 620px;
     width: 90%;
     background: transparent;
-    box-shadow: none;
 }
 
 .modal-allies img {
     width: 100%;
-    max-height: 75vh;   /* 👈 evita imagen gigante */
+    max-height: 75vh;
     object-fit: contain;
-    border-radius: 20px;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+    border-radius: 24px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.4);
 }
 
 /* BOTÓN CERRAR */
@@ -292,15 +360,27 @@ body {
     background: var(--primary);
     color: white;
     border: none;
-    width: 42px;
-    height: 42px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
     font-size: 24px;
     cursor: pointer;
-    box-shadow: 0 10px 25px rgba(182,58,58,.5);
+    box-shadow: 0 12px 28px rgba(182,58,58,.55);
     transition: transform .2s ease;
 }
 
 .close-x:hover {
-    transform: scale(1.1);
+    transform: scale(1.12);
+}
+
+/* ANIMACIÓN */
+@keyframes modalIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }
