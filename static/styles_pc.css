@@ -1,0 +1,125 @@
+:root {
+    --primary: #b63a3a;
+    --secondary: #f2e6e6;
+    --text: #333;
+    --bg: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Montserrat', sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* HEADER */
+.header {
+    padding: 20px 40px;
+    border-bottom: 1px solid #eee;
+}
+
+.header-logos {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-logos img {
+    height: 60px;
+}
+
+/* HERO */
+.hero {
+    display: flex;
+    align-items: center;
+    padding: 60px 40px;
+    gap: 40px;
+}
+
+.hero-text {
+    flex: 1;
+}
+
+.hero-text h1 {
+    font-size: 42px;
+    color: var(--primary);
+    margin-bottom: 20px;
+}
+
+.hero-subtitle {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.benefits {
+    list-style: none;
+    margin-bottom: 30px;
+}
+
+.benefits li {
+    margin-bottom: 10px;
+}
+
+.cta-button {
+    display: inline-block;
+    padding: 14px 30px;
+    background: var(--primary);
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 30px;
+}
+
+.hero-image img {
+    width: 420px;
+    border-radius: 20px;
+}
+
+/* PROGRAMS */
+.programs {
+    padding: 60px 40px;
+    background: var(--secondary);
+    text-align: center;
+}
+
+.programs h2 {
+    margin-bottom: 30px;
+    color: var(--primary);
+}
+
+.programs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.programs-grid span {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    font-weight: 500;
+}
+
+/* CONTACT */
+.contact {
+    padding: 60px 40px;
+    text-align: center;
+}
+
+.contact-info {
+    margin-top: 20px;
+    font-size: 18px;
+}
+
+/* FOOTER */
+.footer {
+    padding: 20px;
+    background: #111;
+    color: white;
+    text-align: center;
+}
