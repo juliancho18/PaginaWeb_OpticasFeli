@@ -37,9 +37,15 @@
             <li>✔ Ruta clara: postulación, entrevista y formación</li>
         </ul>
 
-        <a href="#contacto" class="cta-button">
+        <a href="javascript:void(0)" class="cta-button" onclick="openModal()">
             Inscríbete ahora
         </a>
+        <div style="margin-top: 16px;">
+        <a href="javascript:void(0)" class="cta-button secondary-button" onclick="openAllies()">
+        Conoce nuestros aliados
+        </a>
+        </div>
+
     </div>
 
     <div class="hero-image">
@@ -62,7 +68,7 @@
 
 <section class="contact" id="contacto">
     <h2>Matrículas abiertas</h2>
-    <p>Escanea el QR o contáctanos para iniciar tu proceso</p>
+    <p>Contáctanos para iniciar tu proceso</p>
 
     <div class="contact-info">
         <p>📧 fundaclan7@gmail.com</p>
@@ -73,6 +79,60 @@
 <footer class="footer">
     <p>© Fundación CLAN – Todos los derechos reservados</p>
 </footer>
+    <!-- MODAL INSCRIPCIÓN -->
+    <div class="modal" id="modalInscripcion">
+        <div class="modal-content">
+            <h2>Inscripción</h2>
+
+            <form method="POST" action="{{ url_for('enviar_inscripcion') }}">
+                <input type="text" name="nombre" placeholder="Nombre y apellidos" required>
+                <input type="email" name="correo" placeholder="Correo electrónico" required>
+
+                <select name="programa" required>
+                    <option value="">Programa de interés</option>
+                    <option>Auxiliar en Enfermería</option>
+                    <option>Auxiliar en Farmacia</option>
+                    <option>Auxiliar Administrativo</option>
+                    <option>Administrativo en Salud</option>
+                    <option>Cocina</option>
+                    <option>Mercadeo y Ventas</option>
+                </select>
+
+                <div class="modal-buttons">
+                    <button type="submit" class="btn-send">Enviar</button>
+                    <button type="button" class="btn-cancel" onclick="closeModal()">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script>
+    function openModal() {
+        document.getElementById("modalInscripcion").style.display = "flex";
+    }
+
+    function closeModal() {
+        document.getElementById("modalInscripcion").style.display = "none";
+    }
+    </script>
+    <!-- MODAL ALIADOS -->
+    <div class="modal" id="modalAllies">
+        <div class="modal-content modal-allies">
+            <button class="close-x" onclick="closeAllies()">×</button>
+            <img 
+                src="{{ url_for('static', filename='alays.jpeg') }}" 
+                alt="Aliados Fundación CLAN"
+            >
+        </div>
+    </div>
+    <script>
+    function openAllies() {
+        document.getElementById("modalAllies").style.display = "flex";
+    }
+
+    function closeAllies() {
+        document.getElementById("modalAllies").style.display = "none";
+    }
+    </script>
 
 </body>
 </html>

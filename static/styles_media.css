@@ -1,21 +1,154 @@
 @media (max-width: 900px) {
 
+    /* =========================
+       HEADER
+    ========================= */
+    .header {
+        padding: 20px;
+    }
+
+    .header-logos {
+        flex-direction: row;
+        justify-content: center;
+        gap: 24px;
+    }
+
+    .header-logos img {
+        height: 52px;
+    }
+
+    /* =========================
+       HERO
+    ========================= */
     .hero {
         flex-direction: column;
         text-align: center;
+        padding: 40px 24px;
+        margin: 24px;
+        gap: 32px;
+        border-radius: 26px;
     }
 
-    .hero-image img {
+    .hero-text h1 {
+        font-size: 34px;
+        line-height: 1.2;
+    }
+
+    .hero-subtitle {
+        font-size: 17px;
+        margin-bottom: 22px;
+    }
+
+    .benefits {
+        text-align: left;
+        max-width: 340px;
+        margin: 0 auto 28px;
+    }
+
+    .cta-button {
         width: 100%;
         max-width: 320px;
+        padding: 18px;
+        font-size: 17px;
+        border-radius: 36px;
+    }
+
+    /* =========================
+       IMAGEN HERO
+    ========================= */
+    .hero-image img {
+        width: 100%;
+        max-width: 280px;
+        border-radius: 22px;
+    }
+
+    /* =========================
+       PROGRAMAS
+    ========================= */
+    .programs {
+        padding: 60px 24px;
+    }
+
+    .programs h2 {
+        font-size: 28px;
+        margin-bottom: 28px;
     }
 
     .programs-grid {
         grid-template-columns: 1fr;
+        gap: 18px;
     }
 
-    .header-logos {
+    .programs-grid span {
+        padding: 18px;
+        font-size: 16px;
+        border-radius: 18px;
+    }
+
+    /* =========================
+       CONTACTO
+    ========================= */
+    .contact {
+        margin: 24px;
+        padding: 50px 24px;
+        border-radius: 26px;
+    }
+
+    .contact-info {
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+    /* =========================
+       FOOTER
+    ========================= */
+    .footer {
+        font-size: 13px;
+        padding: 20px;
+    }
+
+    /* =========================
+       MODAL
+    ========================= */
+    .modal-content {
+        margin: 20px;
+        padding: 28px;
+        border-radius: 20px;
+    }
+
+    .modal-content h2 {
+        font-size: 22px;
+    }
+
+    .modal-content input,
+    .modal-content select {
+        font-size: 15px;
+        padding: 14px;
+    }
+
+    .modal-buttons {
         flex-direction: column;
-        gap: 15px;
+        gap: 14px;
+    }
+
+    .btn-send,
+    .btn-cancel {
+        padding: 16px;
+        font-size: 16px;
+        border-radius: 28px;
+    }
+}
+@media (max-width: 900px) {
+
+    .modal-allies {
+        margin: 20px;
+    }
+
+    .close-x {
+        top: -14px;
+        right: -14px;
+        width: 36px;
+        height: 36px;
+        font-size: 22px;
     }
 }

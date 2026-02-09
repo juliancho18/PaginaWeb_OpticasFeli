@@ -1,10 +1,15 @@
 :root {
     --primary: #b63a3a;
-    --secondary: #f2e6e6;
-    --text: #333;
-    --bg: #ffffff;
+    --primary-dark: #9f2f2f;
+    --secondary: #f5dcdc;
+    --background-light: #f7dede;
+    --background-mid: #f2c6c6;
+    --background-dark: #e9aeb0;
+    --text: #2f2f2f;
+    --text-soft: #555;
 }
 
+/* RESET */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -12,15 +17,25 @@
     font-family: 'Montserrat', sans-serif;
 }
 
+/* BODY */
 body {
-    background: var(--bg);
+    background: radial-gradient(
+        circle at top,
+        var(--background-light) 0%,
+        var(--background-mid) 45%,
+        var(--background-dark) 100%
+    );
     color: var(--text);
+    min-height: 100vh;
 }
 
-/* HEADER */
+/* =========================
+   HEADER
+========================= */
 .header {
-    padding: 20px 40px;
-    border-bottom: 1px solid #eee;
+    padding: 24px 48px;
+    background: white;
+    border-bottom: 1px solid rgba(0,0,0,.06);
 }
 
 .header-logos {
@@ -30,15 +45,37 @@ body {
 }
 
 .header-logos img {
-    height: 60px;
+    transition: transform .3s ease;
 }
 
-/* HERO */
+.header-logos img:hover {
+    transform: scale(1.03);
+}
+
+/* Logo CLAN */
+.header-logos img:first-child {
+    height: 88px;
+}
+
+/* Logo Campo Alto */
+.header-logos img:last-child {
+    height: 56px;
+}
+
+/* =========================
+   HERO
+========================= */
 .hero {
     display: flex;
     align-items: center;
-    padding: 60px 40px;
-    gap: 40px;
+    gap: 60px;
+    padding: 80px 60px;
+    margin: 50px;
+    background: white;
+    border-radius: 32px;
+    box-shadow: 
+        0 20px 40px rgba(182, 58, 58, 0.18),
+        0 8px 20px rgba(0,0,0,.05);
 }
 
 .hero-text {
@@ -46,80 +83,224 @@ body {
 }
 
 .hero-text h1 {
-    font-size: 42px;
+    font-size: 48px;
+    font-weight: 800;
+    line-height: 1.12;
     color: var(--primary);
-    margin-bottom: 20px;
+    margin-bottom: 24px;
 }
 
 .hero-subtitle {
-    font-size: 18px;
-    margin-bottom: 20px;
+    font-size: 19px;
+    color: var(--text-soft);
+    margin-bottom: 30px;
+    max-width: 520px;
 }
 
+/* BENEFICIOS */
 .benefits {
     list-style: none;
-    margin-bottom: 30px;
+    margin-bottom: 36px;
 }
 
 .benefits li {
-    margin-bottom: 10px;
+    position: relative;
+    padding-left: 26px;
+    margin-bottom: 14px;
+    font-size: 16px;
 }
 
+.benefits li::before {
+    content: "✔";
+    position: absolute;
+    left: 0;
+    color: var(--primary);
+    font-weight: 700;
+}
+
+/* CTA */
 .cta-button {
     display: inline-block;
-    padding: 14px 30px;
-    background: var(--primary);
+    padding: 16px 38px;
+    background: linear-gradient(135deg, var(--primary), #d04a4a);
     color: white;
     text-decoration: none;
-    font-weight: 600;
-    border-radius: 30px;
+    font-weight: 700;
+    font-size: 16px;
+    border-radius: 40px;
+    box-shadow: 0 14px 30px rgba(182, 58, 58, 0.45);
+    transition: all .3s ease;
 }
 
+.cta-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(182, 58, 58, 0.6);
+}
+
+/* BOTÓN SECUNDARIO */
+.secondary-button {
+    background: transparent;
+    color: var(--primary);
+    border: 2px solid var(--primary);
+    box-shadow: none;
+}
+
+.secondary-button:hover {
+    background: var(--primary);
+    color: white;
+}
+
+/* IMAGEN HERO */
 .hero-image img {
-    width: 420px;
-    border-radius: 20px;
+    width: 440px;
+    border-radius: 24px;
+    box-shadow: 0 18px 35px rgba(0,0,0,.2);
 }
 
-/* PROGRAMS */
+/* =========================
+   PROGRAMAS
+========================= */
 .programs {
-    padding: 60px 40px;
-    background: var(--secondary);
+    padding: 90px 50px;
     text-align: center;
 }
 
 .programs h2 {
-    margin-bottom: 30px;
+    font-size: 34px;
+    margin-bottom: 40px;
     color: var(--primary);
 }
 
 .programs-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
+    gap: 24px;
 }
 
 .programs-grid span {
     background: white;
-    padding: 15px;
-    border-radius: 12px;
-    font-weight: 500;
+    padding: 20px;
+    border-radius: 20px;
+    font-weight: 600;
+    box-shadow: 0 10px 25px rgba(0,0,0,.08);
+    transition: all .25s ease;
 }
 
-/* CONTACT */
+.programs-grid span:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 35px rgba(182, 58, 58, 0.25);
+}
+
+/* =========================
+   CONTACTO
+========================= */
 .contact {
-    padding: 60px 40px;
+    padding: 80px 50px;
+    margin: 50px;
+    background: white;
+    border-radius: 32px;
+    box-shadow: 0 18px 35px rgba(0,0,0,.12);
     text-align: center;
+}
+
+.contact h2 {
+    color: var(--primary);
+    margin-bottom: 18px;
 }
 
 .contact-info {
-    margin-top: 20px;
+    margin-top: 24px;
     font-size: 18px;
+    color: var(--text-soft);
 }
 
-/* FOOTER */
+/* =========================
+   FOOTER
+========================= */
 .footer {
-    padding: 20px;
+    padding: 24px;
     background: #111;
     color: white;
     text-align: center;
+    font-size: 14px;
+    opacity: .9;
+}
+
+/* =========================
+   MODAL BASE
+========================= */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+/* =========================
+   MODAL FORMULARIO
+========================= */
+.modal-content {
+    background: white;
+    padding: 34px;
+    width: 100%;
+    max-width: 420px;
+    border-radius: 22px;
+    text-align: center;
+    box-shadow: 0 25px 50px rgba(182, 58, 58, 0.35);
+    animation: modalIn .35s ease;
+}
+
+@keyframes modalIn {
+    from {
+        opacity: 0;
+        transform: translateY(24px) scale(.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* =========================
+   MODAL ALIADOS (CORREGIDO)
+========================= */
+.modal-allies {
+    position: relative;
+    padding: 0;
+    max-width: 600px;   /* 👈 más pequeño */
+    width: 90%;
+    background: transparent;
+    box-shadow: none;
+}
+
+.modal-allies img {
+    width: 100%;
+    max-height: 75vh;   /* 👈 evita imagen gigante */
+    object-fit: contain;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+}
+
+/* BOTÓN CERRAR */
+.close-x {
+    position: absolute;
+    top: -18px;
+    right: -18px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(182,58,58,.5);
+    transition: transform .2s ease;
+}
+
+.close-x:hover {
+    transform: scale(1.1);
 }
