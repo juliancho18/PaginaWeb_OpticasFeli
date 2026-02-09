@@ -40,6 +40,12 @@
         <a href="javascript:void(0)" class="cta-button" onclick="openModal()">
             Inscríbete ahora
         </a>
+        <a href="javascript:void(0)" 
+        class="cta-button secondary-button"
+        onclick="openBrochure()">
+         Conoce los beneficios
+        </a>
+
         <div style="margin-top: 16px;">
         <a href="javascript:void(0)" class="cta-button secondary-button" onclick="openAllies()">
         Conoce nuestros aliados
@@ -131,6 +137,27 @@
 
     function closeAllies() {
         document.getElementById("modalAllies").style.display = "none";
+    }
+    </script>
+    <!-- MODAL BROCHURE -->
+    <div class="modal" id="modalBrochure">
+        <div class="modal-content modal-brochure">
+            <button class="close-x" onclick="closeBrochure()">×</button>
+
+            <iframe 
+                src="{{ url_for('static', filename='Brochure_tecnico_laboral.pdf') }}"
+                title="Brochure Técnico Laboral"
+                loading="lazy">
+            </iframe>
+        </div>
+    </div>
+    <script>
+    function openBrochure() {
+        document.getElementById("modalBrochure").style.display = "flex";
+    }
+
+    function closeBrochure() {
+        document.getElementById("modalBrochure").style.display = "none";
     }
     </script>
 

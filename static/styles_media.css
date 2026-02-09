@@ -45,12 +45,18 @@
         margin: 0 auto 26px;
     }
 
-    .cta-button {
+    /* BOTONES HERO */
+    .hero-text .cta-button {
         width: 100%;
         max-width: 320px;
         padding: 18px;
         font-size: 17px;
         border-radius: 36px;
+        margin-bottom: 16px;
+    }
+
+    .hero-text .cta-button.secondary-button {
+        margin-bottom: 0;
     }
 
     /* =========================
@@ -115,7 +121,7 @@
     }
 
     /* =========================
-       MODAL FORMULARIO (🔥 ROJITO 🔥)
+       MODAL FORMULARIO (ROJITO)
     ========================= */
     .modal-content {
         margin: 0;
@@ -123,7 +129,7 @@
         border-radius: 30px;
         background: linear-gradient(
             180deg,
-            #fff 0%,
+            #ffffff 0%,
             #fdeeee 100%
         );
         box-shadow: 
@@ -162,7 +168,7 @@
     .modal-content input:focus,
     .modal-content select:focus {
         outline: none;
-        background: white;
+        background: #ffffff;
         border-color: var(--primary);
         box-shadow: 0 0 0 4px rgba(182,58,58,.2);
     }
@@ -216,9 +222,19 @@
         max-height: 65vh;
     }
 
+    /* =========================
+       MODAL BROCHURE (PDF)
+    ========================= */
+    .modal-brochure {
+        width: 100%;
+        height: 90vh;
+        border-radius: 22px;
+    }
+
+    /* BOTÓN CERRAR */
     .close-x {
-        top: -14px;
-        right: -14px;
+        top: 12px;
+        right: 12px;
         width: 36px;
         height: 36px;
         font-size: 22px;

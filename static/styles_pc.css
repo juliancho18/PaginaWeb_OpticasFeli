@@ -384,3 +384,37 @@ body {
         transform: translateY(0) scale(1);
     }
 }
+
+/* =========================
+   MODAL BROCHURE PDF
+========================= */
+.modal-brochure {
+    position: relative;
+    width: 90%;
+    max-width: 900px;
+    height: 85vh;
+    padding: 0;
+    background: white;
+    border-radius: 26px;
+    overflow: hidden;
+    box-shadow: 0 30px 60px rgba(0,0,0,.35);
+}
+
+.modal-brochure iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+/* =========================
+   AJUSTE CLOSE-X MODAL PDF (DESKTOP)
+========================= */
+.modal-brochure .close-x {
+    top: 14px;
+    right: 14px;
+    width: 42px;
+    height: 42px;
+    font-size: 24px;
+    background: var(--primary);
+    box-shadow: 0 10px 25px rgba(182,58,58,.5);
+    z-index: 10;
+}
