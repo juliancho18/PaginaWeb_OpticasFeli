@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Auxiliar en Enfermería | Fundación CLAN</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles_pc.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles_media.css') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <div class="fx-blob fx-blob-1" aria-hidden="true"></div>
+  <div class="fx-blob fx-blob-2" aria-hidden="true"></div>
+
+  <header class="header">
+    <div class="header-logos">
+      <div class="brand">
+        <img src="{{ url_for('static', filename='assets/logo-clan.png') }}" alt="Fundación CLAN">
+        <div class="brand-text">
+          <div class="brand-title">Fundación CLAN</div>
+          <div class="brand-subtitle">Información del programa</div>
+        </div>
+      </div>
+
+      <a class="nav-link" href="{{ url_for('home') }}#programas">Volver</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Auxiliar en Enfermería</h1>
+      <p class="hero-subtitle">
+        Programa orientado al apoyo en tareas básicas del área de salud, con énfasis en servicio, cuidado y
+        organización. Fundación CLAN te acompaña en el proceso y el aliado académico suministra la formación.
+      </p>
+
+      <ul class="benefits">
+        <li>✔ Perfil recomendado: vocación de servicio, respeto y responsabilidad</li>
+        <li>✔ Enfoque: apoyo, atención al usuario y prácticas de orden e higiene</li>
+        <li>✔ Ruta CLAN: inscripción → orientación → inicio de formación</li>
+      </ul>
+
+      <div class="cta-row">
+        <a class="cta-button"
+           href="{{ url_for('home', programa='Auxiliar en Enfermería', open='inscripcion') }}">
+          Inscribirme a este programa
+        </a>
+        <a class="cta-button secondary-button"
+           href="{{ url_for('home', open='brochure') }}">
+          Ver brochure
+        </a>
+      </div>
+
+      <div class="microcopy">
+        Si tienes dudas sobre requisitos, te orientamos antes de iniciar.
+      </div>
+    </div>
+
+    <div class="hero-image">
+      <img src="{{ url_for('static', filename='assets/est1.png') }}" alt="Programa Enfermería">
+      <div class="hero-badge">Programa disponible</div>
+    </div>
+  </section>
+
+  <section class="how">
+    <h2>¿Qué aprenderás? (visión general)</h2>
+    <div class="how-grid">
+      <div class="how-card">
+        <div class="how-num">1</div>
+        <h3>Atención y apoyo</h3>
+        <p>Apoyo en procesos básicos, trato al usuario y orientación general.</p>
+      </div>
+      <div class="how-card">
+        <div class="how-num">2</div>
+        <h3>Buenas prácticas</h3>
+        <p>Orden, higiene y hábitos esenciales para entornos de salud.</p>
+      </div>
+      <div class="how-card">
+        <div class="how-num">3</div>
+        <h3>Empleabilidad</h3>
+        <p>Disciplina, presentación y trabajo en equipo para el mundo laboral.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact">
+    <h2>¿Listo para comenzar?</h2>
+    <p>Fundación CLAN te acompaña en el proceso</p>
+
+    <div class="contact-info">
+      <p>📧 fundaclan7@gmail.com</p>
+      <p>📞 311 575 5626 · 314 290 0563</p>
+    </div>
+
+    <div class="contact-actions">
+      <a class="cta-button" href="{{ url_for('home', programa='Auxiliar en Enfermería', open='inscripcion') }}">Inscribirme</a>
+      <a class="cta-button secondary-button" href="{{ url_for('home', open='brochure') }}">Brochure</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© Fundación CLAN – Todos los derechos reservados</p>
+  </footer>
+</body>
+</html>

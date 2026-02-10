@@ -1,140 +1,203 @@
 @media (max-width: 900px) {
 
-    /* =========================
-       HEADER
-    ========================= */
-    .header {
-        padding: 18px;
-    }
+    .header { padding: 18px; }
 
     .header-logos {
         flex-direction: row;
-        justify-content: center;
-        gap: 22px;
+        justify-content: space-between;
+        gap: 12px;
     }
 
-    .header-logos img {
-        height: 50px;
-    }
+    .brand { gap: 12px; }
+    .brand img { height: 54px; }
 
-    /* =========================
-       HERO
-    ========================= */
+    .brand-title { font-size: 15px; }
+    .brand-subtitle { font-size: 11.5px; max-width: 220px; }
+
+    .header-icons { gap: 8px; }
+    .icon-btn { width: 40px; height: 40px; border-radius: 12px; }
+    .icon-btn svg { width: 20px; height: 20px; }
+
+    /* HERO */
     .hero {
         flex-direction: column;
         text-align: center;
         padding: 38px 22px;
         margin: 22px;
-        gap: 30px;
+        gap: 22px;
         border-radius: 26px;
     }
 
-    .hero-text h1 {
-        font-size: 33px;
+    .title-dynamic {
+        font-size: 28px;
         line-height: 1.2;
+        margin-bottom: 14px;
+    }
+    .title-accent {
+        margin-left: 0;
+        margin-top: 8px;
+        display: inline-block;
     }
 
     .hero-subtitle {
-        font-size: 17px;
-        margin-bottom: 20px;
+        font-size: 16px;
+        margin-bottom: 14px;
+    }
+
+    .info-contacts {
+        justify-content: center;
+        margin: 12px 0 18px;
+    }
+    .contact-chip {
+        font-size: 13px;
+        padding: 10px 12px;
     }
 
     .benefits {
         text-align: left;
         max-width: 340px;
-        margin: 0 auto 26px;
+        margin: 0 auto 18px;
     }
 
-    /* BOTONES HERO */
+    .cta-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
     .hero-text .cta-button {
         width: 100%;
         max-width: 320px;
         padding: 18px;
         font-size: 17px;
         border-radius: 36px;
-        margin-bottom: 16px;
+        margin: 0 auto;
+        justify-content: center;
     }
 
-    .hero-text .cta-button.secondary-button {
-        margin-bottom: 0;
-    }
-
-    /* =========================
-       IMAGEN HERO
-    ========================= */
     .hero-image img {
         width: 100%;
         max-width: 270px;
         border-radius: 22px;
     }
 
-    /* =========================
-       PROGRAMAS
-    ========================= */
-    .programs {
-        padding: 56px 22px;
+    .hero-badge {
+        right: 10px;
+        bottom: 10px;
+        padding: 8px 12px;
+        border-radius: 16px;
+        font-size: 12px;
     }
 
-    .programs h2 {
+    .microcopy { font-size: 12.5px; margin-top: 12px; }
+
+    /* BROCHURE */
+    .brochure-info {
+        padding: 10px 22px 10px;
+    }
+    .brochure-info h2 {
         font-size: 27px;
-        margin-bottom: 26px;
+        margin-bottom: 10px;
     }
-
-    .programs-grid {
+    .brochure-stepsbar {
         grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    .brochure-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        margin-top: 18px;
+    }
+    .benefit-grid {
+        grid-template-columns: 1fr;
+    }
+    .econ-row {
+        grid-template-columns: 1fr;
+    }
+    .meter-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+    .meter-val { text-align: left; }
+
+    /* CÓMO FUNCIONA */
+    .how { padding: 56px 22px 10px; }
+    .how h2 { font-size: 27px; margin-bottom: 10px; }
+    .how-grid { grid-template-columns: 1fr; gap: 16px; margin-top: 18px; }
+    .how-card { border-radius: 22px; padding: 20px 18px; }
+
+    /* PROGRAMAS */
+    .programs { padding: 56px 22px; }
+    .programs h2 { font-size: 27px; margin-bottom: 10px; }
+    .section-subtitle { font-size: 14.5px; line-height: 1.55; }
+    .programs-grid { grid-template-columns: 1fr; gap: 14px; margin-top: 20px; }
+    .program-btn { padding: 18px; font-size: 16px; border-radius: 18px; }
+
+    /* ALIADO */
+    .ally { padding: 10px 22px 56px; }
+    .ally-top {
+        grid-template-columns: 1fr;
+        padding: 28px 22px;
+        border-radius: 26px;
         gap: 18px;
     }
+    .ally h2 { font-size: 24px; }
 
-    .programs-grid span {
-        padding: 18px;
-        font-size: 16px;
-        border-radius: 18px;
+    .ally-actions { flex-direction: column; gap: 12px; }
+    .ally-actions .cta-button {
+        width: 100%;
+        border-radius: 34px;
+        padding: 16px;
+        text-align: center;
+        justify-content: center;
     }
 
-    /* =========================
-       CONTACTO
-    ========================= */
-    .contact {
-        margin: 22px;
-        padding: 46px 22px;
-        border-radius: 26px;
+    .ally-card { border-radius: 22px; padding: 16px; }
+    .ally-logo { width: 96px; }
+    .ally-mini { border-radius: 22px; padding: 16px; }
+
+    /* UBICACIÓN */
+    .location { padding: 10px 22px 56px; }
+    .location h2 { font-size: 27px; margin-bottom: 10px; }
+    .location-grid { grid-template-columns: 1fr; gap: 16px; margin-top: 20px; }
+    .location-card { border-radius: 26px; padding: 22px; }
+    .location-map { border-radius: 26px; }
+    .location-map iframe { min-height: 300px; }
+    .location-cta { flex-direction: column; gap: 12px; }
+    .location-cta .cta-button {
+        width: 100%;
+        text-align: center;
+        padding: 16px;
+        border-radius: 34px;
+        justify-content: center;
     }
 
-    .contact-info {
-        font-size: 16px;
-        line-height: 1.6;
+    /* CONTACTO */
+    .contact { margin: 22px; padding: 46px 22px; border-radius: 26px; }
+    .contact-info { font-size: 16px; line-height: 1.6; }
+    .contact-actions { flex-direction: column; gap: 12px; margin-top: 18px; }
+    .contact-actions .cta-button {
+        width: 100%;
+        max-width: 320px;
+        margin: 0 auto;
+        text-align: center;
+        padding: 16px;
+        border-radius: 34px;
+        justify-content: center;
     }
 
-    /* =========================
-       FOOTER
-    ========================= */
-    .footer {
-        font-size: 13px;
-        padding: 20px;
-    }
+    /* FOOTER */
+    .footer { font-size: 13px; padding: 20px; }
 
-    /* =========================
-       MODAL BASE
-    ========================= */
-    .modal {
-        padding: 12px;
-    }
+    /* MODAL */
+    .modal { padding: 12px; }
 
-    /* =========================
-       MODAL FORMULARIO (ROJITO)
-    ========================= */
     .modal-content {
         margin: 0;
         padding: 34px 24px 28px;
         border-radius: 30px;
-        background: linear-gradient(
-            180deg,
-            #ffffff 0%,
-            #fdeeee 100%
-        );
-        box-shadow: 
-            0 26px 50px rgba(182,58,58,.45),
-            0 10px 25px rgba(0,0,0,.15);
+        background: linear-gradient(180deg, #ffffff 0%, #fdeeee 100%);
+        box-shadow: 0 26px 50px rgba(182,58,58,.45), 0 10px 25px rgba(0,0,0,.15);
     }
 
     .modal-content h2 {
@@ -144,13 +207,8 @@
         font-weight: 800;
     }
 
-    .modal-content form {
-        display: flex;
-        flex-direction: column;
-        gap: 18px;
-    }
+    .modal-content form { display: flex; flex-direction: column; gap: 18px; }
 
-    /* INPUTS */
     .modal-content input,
     .modal-content select {
         font-size: 16px;
@@ -161,9 +219,7 @@
         transition: all .25s ease;
     }
 
-    .modal-content input::placeholder {
-        color: #b77777;
-    }
+    .modal-content input::placeholder { color: #b77777; }
 
     .modal-content input:focus,
     .modal-content select:focus {
@@ -173,9 +229,6 @@
         box-shadow: 0 0 0 4px rgba(182,58,58,.2);
     }
 
-    /* =========================
-       BOTONES MODAL
-    ========================= */
     .modal-buttons {
         display: flex;
         flex-direction: column;
@@ -192,11 +245,6 @@
         box-shadow: 0 18px 36px rgba(182,58,58,.55);
     }
 
-    .btn-send:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 24px 48px rgba(182,58,58,.7);
-    }
-
     .btn-cancel {
         padding: 16px;
         font-size: 15px;
@@ -206,32 +254,11 @@
         border: 1.5px solid #e2b2b2;
     }
 
-    .btn-cancel:hover {
-        background: #fdeeee;
-    }
+    .modal-allies { max-width: 92%; margin: 0; }
+    .modal-allies img { max-height: 65vh; }
 
-    /* =========================
-       MODAL ALIADOS
-    ========================= */
-    .modal-allies {
-        max-width: 92%;
-        margin: 0;
-    }
+    .modal-brochure { width: 100%; height: 90vh; border-radius: 22px; }
 
-    .modal-allies img {
-        max-height: 65vh;
-    }
-
-    /* =========================
-       MODAL BROCHURE (PDF)
-    ========================= */
-    .modal-brochure {
-        width: 100%;
-        height: 90vh;
-        border-radius: 22px;
-    }
-
-    /* BOTÓN CERRAR */
     .close-x {
         top: 12px;
         right: 12px;
@@ -239,4 +266,10 @@
         height: 36px;
         font-size: 22px;
     }
+
+    /* PROGRAM PAGES */
+    .program-page { padding: 10px 22px 56px; }
+    .program-hero { padding: 22px; border-radius: 26px; }
+    .program-hero h1 { font-size: 24px; }
+    .program-grid { grid-template-columns: 1fr; }
 }
