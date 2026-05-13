@@ -9,9 +9,6 @@ app = Flask(
     template_folder="templates"
 )
 
-# =========================
-# CONFIG DEV (sin caché)
-# =========================
 app.config.update(
     TEMPLATES_AUTO_RELOAD=True,
     SEND_FILE_MAX_AGE_DEFAULT=0
@@ -25,82 +22,53 @@ def disable_cache(response):
     return response
 
 
-# =========================
-# HOME / LANDING
-# =========================
 @app.route("/")
 def home():
     return render_template("index.html")
 
 
-# =========================
-# RUTAS PROGRAMAS (TEMPLATES)
-# =========================
-@app.route("/programas/enfermeria")
-def programa_enfermeria():
-    return render_template("enfermeria.html")
-
-@app.route("/programas/farmacia")
-def programa_farmacia():
-    return render_template("farmacia.html")
-
-@app.route("/programas/aux-administrativo")
-def programa_aux_admin():
-    return render_template("aux-admin.html")
-
-@app.route("/programas/administrativo-salud")
-def programa_admin_salud():
-    return render_template("admin-salud.html")
-
-@app.route("/programas/cocina")
-def programa_cocina():
-    return render_template("cocina.html")
-
-@app.route("/programas/mercadeo-ventas")
-def programa_mercadeo_ventas():
-    return render_template("mercadeo-ventas.html")
-
-
-# =========================
-# ENVÍO DE INSCRIPCIÓN (MODAL)
-# =========================
-@app.route("/enviar-inscripcion", methods=["POST"])
-def enviar_inscripcion():
+@app.route("/enviar-contacto", methods=["POST"])
+def enviar_contacto():
     nombre = request.form.get("nombre", "").strip()
     correo = request.form.get("correo", "").strip()
-    programa = request.form.get("programa", "").strip()
+    telefono = request.form.get("telefono", "").strip()
+    servicio = request.form.get("servicio", "").strip()
+    mensaje = request.form.get("mensaje", "").strip()
 
-    # Validación mínima
-    if not nombre or not correo or not programa:
+    if not nombre or not correo:
         return redirect(url_for("home"))
 
-    # Config SMTP desde variables de entorno
     SMTP_HOST = os.getenv("SMTP_HOST")
     SMTP_PORT = int(os.getenv("SMTP_PORT", "587"))
     SMTP_USER = os.getenv("SMTP_USER")
     SMTP_PASS = os.getenv("SMTP_PASS")
 
     if not all([SMTP_HOST, SMTP_USER, SMTP_PASS]):
-        # En dev, simplemente no enviamos correo
-        print("⚠️ SMTP no configurado (variables SMTP_HOST/SMTP_USER/SMTP_PASS)")
+        print("⚠️ SMTP no configurado.")
+        print("Nombre:", nombre)
+        print("Correo:", correo)
+        print("Teléfono:", telefono)
+        print("Servicio:", servicio)
+        print("Mensaje:", mensaje)
         return redirect(url_for("home"))
 
-    # Construcción del correo
     msg = EmailMessage()
-    msg["Subject"] = "Nueva inscripción – Fundación CLAN"
+    msg["Subject"] = "Nuevo contacto desde página web - Óptica Feli"
     msg["From"] = SMTP_USER
-    msg["To"] = "wmartinez0.01666@gmail.com"
+    msg["To"] = SMTP_USER
     msg["Reply-To"] = correo
 
-    msg.set_content(
-        f"""
-Nueva inscripción desde la landing Fundación CLAN
+    msg.set_content(f"""
+Nuevo contacto desde la página web de Óptica Feli
 
 Nombre: {nombre}
 Correo: {correo}
-Programa de interés: {programa}
-"""
-    )
+Teléfono: {telefono}
+Servicio de interés: {servicio}
+
+Mensaje:
+{mensaje}
+""")
 
     try:
         with smtplib.SMTP(SMTP_HOST, SMTP_PORT, timeout=25) as server:
@@ -113,17 +81,11 @@ Programa de interés: {programa}
     return redirect(url_for("home"))
 
 
-# =========================
-# HEALTH CHECK
-# =========================
 @app.route("/health")
 def health():
     return {"status": "ok"}
 
 
-# =========================
-# MAIN
-# =========================
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))
     app.run(host="0.0.0.0", port=port, debug=True)
